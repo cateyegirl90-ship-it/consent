@@ -42,7 +42,7 @@
   .topbar .title{font-size:17px; font-weight:700; flex:1}
   .icon-btn{
     width:36px; height:36px; border-radius:12px; display:flex; align-items:center; justify-content:center;
-    background:#fff; box-shadow:0 1px 4px rgba(70,50,35,.08); font-size:16px;
+    background:#fff; box-shadow:0 1px 4px rgba(70,50,35,.08); font-size:16px; flex:0 0 auto;
   }
   .icon-btn:active{transform:scale(.96)}
   .pill{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:700; padding:4px 9px; border-radius:999px}
@@ -64,6 +64,7 @@
   .btn.primary:disabled{opacity:.45; box-shadow:none}
   .btn.ghost{background:transparent; border-color:transparent; color:var(--muted)}
   .btn.danger{color:var(--warn); border-color:#F0D6CF}
+  .btn.tiny-btn{width:auto; padding:8px 12px; font-size:12.5px; border-radius:10px}
   .row{display:flex; gap:10px}
   .field{margin-top:14px}
   .field label{display:block; font-size:12.5px; font-weight:700; color:var(--muted); margin-bottom:7px}
@@ -76,6 +77,7 @@
   textarea.input{resize:vertical; min-height:70px}
   .divider{height:1px; background:var(--line); margin:18px 0}
   .badge-dot{width:7px; height:7px; border-radius:50%; background:currentColor; display:inline-block}
+  .fnote{font-size:11.5px; color:var(--muted); margin-top:6px; line-height:1.5}
 
   /* ---------- 잠금 ---------- */
   #screen-lock .app{padding-top:0}
@@ -135,7 +137,7 @@
   .step{flex:1; display:flex; flex-direction:column; gap:6px}
   .step .bar{height:4px; border-radius:99px; background:#E4D9CB}
   .step.on .bar{background:var(--accent)}
-  .step .lb{font-size:11px; color:var(--muted); font-weight:700}
+  .step .lb{font-size:10.5px; color:var(--muted); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .step.on .lb{color:var(--accent-deep)}
 
   /* ---------- 작성 ---------- */
@@ -152,6 +154,8 @@
   .tcard .tag{font-size:11px; color:var(--muted)}
   .tcard.sel{border-color:var(--accent); background:#FFF9F4; box-shadow:0 6px 18px rgba(179,131,106,.16)}
   .tcard.sel .tag{color:var(--accent-deep)}
+  .tcard.std{border-style:solid}
+  .tcard .stdtag{font-size:9.5px; font-weight:800; color:var(--ok); background:var(--ok-soft); padding:2px 6px; border-radius:6px; align-self:flex-start}
 
   .check{
     display:flex; gap:11px; align-items:flex-start; padding:12px 13px; border-radius:12px;
@@ -183,6 +187,7 @@
   details.acc[open] summary::after{content:"▴"}
   details.acc .body{padding:0 14px 14px; font-size:12.8px; color:#5A4A3D}
   details.acc .body ul{margin:0; padding-left:16px}
+  details.acc .body li{margin:4px 0; line-height:1.5}
 
   .footnav{
     position:sticky; bottom:0; display:flex; gap:10px; padding:14px 18px calc(14px + env(safe-area-inset-bottom));
@@ -192,15 +197,61 @@
   .footnav .btn{flex:1}
   .footnav .btn.primary{flex:2}
 
+  /* ---------- 건강상태 확인서 ---------- */
+  .form-tag{display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:800; color:var(--accent-deep); background:var(--accent-soft); border-radius:6px; padding:2px 7px; margin-bottom:8px}
+  .q{border:1px solid var(--line); border-radius:14px; background:#fff; padding:13px; margin-bottom:9px}
+  .q .qn{font-size:13px; font-weight:600; line-height:1.5; display:flex; gap:7px}
+  .q .qn .no{flex:0 0 auto; color:var(--accent-deep); font-weight:800; font-variant-numeric:tabular-nums}
+  .q .qx{font-size:11px; color:var(--muted); margin-top:4px; line-height:1.45; padding-left:19px}
+  .q .seg{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:10px}
+  .seg button{
+    padding:10px; border-radius:10px; border:1px solid var(--line); background:#fff;
+    font-size:13px; font-weight:700; color:var(--muted);
+  }
+  .seg button.on[data-yn="예"]{background:var(--warn-soft); border-color:#EFCDBF; color:var(--warn)}
+  .seg button.on[data-yn="아니오"]{background:var(--ok-soft); border-color:#CFE3D6; color:var(--ok)}
+  .q .qdetail{margin-top:9px}
+  .q.alert-on{border-color:#E7B4A4; background:#FFF8F5}
+  .q .qalert{font-size:10.5px; font-weight:800; color:var(--warn); margin-top:7px; display:none}
+  .q.alert-on .qalert{display:block}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+  .chip{
+    padding:8px 11px; border-radius:999px; border:1px solid var(--line); background:#fff;
+    font-size:12px; font-weight:600; color:var(--muted);
+  }
+  .chip.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-deep)}
+  .alertcard{
+    background:var(--warn-soft); border:1.5px solid #E9BCAD; border-radius:14px; padding:14px; margin-top:12px;
+  }
+  .alertcard .hd{font-size:13px; font-weight:800; color:var(--warn); display:flex; gap:7px; align-items:center}
+  .alertcard .bd{font-size:12.5px; color:#7A4034; margin-top:6px; line-height:1.5}
+  .alertcard .who{font-size:11.5px; color:#7A4034; margin-top:8px; background:#fff; border-radius:9px; padding:8px 10px}
+  .softcard{background:#FDF6EF; border:1px solid #F0E2D2; border-radius:14px; padding:12px 13px; margin-top:10px; font-size:12px; color:#6B5A4B}
+  .softcard b{color:#B4543F}
+  .confirmcheck{display:flex; gap:10px; align-items:flex-start; margin-top:11px; background:#fff; border:1px solid #E9BCAD; border-radius:11px; padding:11px}
+  .confirmcheck input{appearance:none; -webkit-appearance:none; width:19px; height:19px; border-radius:6px; border:1.5px solid #D6A292; flex:0 0 auto; margin-top:1px; background:#fff; position:relative}
+  .confirmcheck input:checked{background:var(--warn); border-color:var(--warn)}
+  .confirmcheck input:checked::after{content:""; position:absolute; left:5.5px; top:2px; width:5px; height:10px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg)}
+  .confirmcheck .t{font-size:12.5px; font-weight:700; color:#7A4034; line-height:1.45}
+
   /* ---------- 서명 ---------- */
+  .sigblock{margin-bottom:14px}
+  .sigblock .hd{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px}
+  .sigblock .hd .lb{font-size:13px; font-weight:700}
+  .sigblock .hd .req{font-size:10.5px; font-weight:800; color:var(--warn)}
   .sigwrap{background:#fff; border:1.5px dashed #D9C9B8; border-radius:16px; overflow:hidden; position:relative; touch-action:none}
-  .sigwrap canvas{display:block; width:100%; height:190px; touch-action:none}
+  .sigwrap canvas{display:block; width:100%; height:150px; touch-action:none}
   .sigwrap .hint{
     position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
     color:#C9B9A8; font-size:13px; pointer-events:none;
   }
-  .sig-foot{display:flex; justify-content:space-between; align-items:center; margin-top:8px}
+  .sig-foot{display:flex; justify-content:space-between; align-items:center; margin-top:6px}
   .sig-foot button{font-size:12.5px; font-weight:700; color:var(--muted); padding:6px 8px}
+  .namecheck{display:flex; gap:9px; align-items:flex-start; padding:11px 12px; border-radius:11px; background:#FDFBF8; border:1px solid var(--line); margin-top:8px}
+  .namecheck input{appearance:none; -webkit-appearance:none; width:19px; height:19px; border-radius:6px; border:1.5px solid #CFC0B0; flex:0 0 auto; margin-top:1px; background:#fff; position:relative}
+  .namecheck input:checked{background:var(--accent); border-color:var(--accent)}
+  .namecheck input:checked::after{content:""; position:absolute; left:5.5px; top:2px; width:5px; height:10px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg)}
+  .namecheck .t{font-size:12.5px; line-height:1.45}
 
   /* ---------- 문서 ---------- */
   .doc-hero{padding:18px; text-align:center}
@@ -215,21 +266,42 @@
   .doc-head .shop{font-size:12px; letter-spacing:.14em; color:var(--accent-deep); font-weight:800}
   .doc-head h3{font-size:18px; margin-top:6px}
   .doc-head .no{font-size:11px; color:var(--muted); margin-top:4px; font-variant-numeric:tabular-nums}
-  .kv{display:flex; gap:10px; padding:5px 0; font-size:13px}
-  .kv .k{width:74px; color:var(--muted); flex:0 0 auto}
-  .kv .v{flex:1; font-weight:600}
+  .kv{display:flex; gap:10px; padding:5px 0; font-size:13px; border-bottom:1px dashed #F2EAE1}
+  .kv:last-child{border-bottom:0}
+  .kv .k{width:78px; color:var(--muted); flex:0 0 auto}
+  .kv .v{flex:1; font-weight:600; word-break:break-all}
   .doc h4{font-size:12.5px; color:var(--accent-deep); margin:16px 0 7px; padding-bottom:5px; border-bottom:1px dashed #EDE3D7}
   .doc .agree-line{display:flex; gap:8px; font-size:12.5px; padding:4px 0; color:#3A332D}
   .doc .agree-line .mk{color:var(--ok); font-weight:800; flex:0 0 auto}
   .doc .agree-line.opt .mk{color:#C3B5A6}
   .doc .agree-line span.t{flex:1}
+  .doc .hitem{display:flex; gap:8px; font-size:12.2px; padding:3px 0; line-height:1.45}
+  .doc .hitem .mk{flex:0 0 auto; font-weight:800; color:var(--ok)}
+  .doc .hitem.yes .mk{color:var(--warn)}
+  .doc .hitem .dt{color:var(--muted); font-size:11px}
   .sigbox{border:1px solid var(--line); border-radius:12px; padding:10px; text-align:center; margin-top:8px; background:#FFFDFB}
-  .sigbox img{max-width:100%; height:86px; object-fit:contain}
+  .sigbox img{max-width:100%; height:70px; object-fit:contain}
   .sigbox .stamp{font-size:10.5px; color:var(--muted); margin-top:4px; font-variant-numeric:tabular-nums}
+  .sigcols{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px}
+  .sigcols .sigbox{margin-top:0}
   .hashbox{background:#F7F4EF; border:1px solid #EDE6DC; border-radius:10px; padding:9px 10px; margin-top:10px; font-size:10.5px; color:#7A6E62; word-break:break-all; font-variant-numeric:tabular-nums}
   .hashbox b{color:#4A403A}
   .verify{display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; margin-top:8px}
   .verify.ok{color:var(--ok)} .verify.bad{color:var(--warn)}
+  .legal{font-size:12px; line-height:1.6; color:#3A332D; background:#FBF8F3; border:1px solid #EFE7DC; border-radius:12px; padding:12px; margin-top:10px}
+
+  /* 기록지 작성 */
+  .rform{border:1px solid var(--line); border-radius:14px; padding:13px; background:#FFFDFB; margin-top:10px}
+  .rform .rhead{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .rform .rhead b{font-size:13px}
+  .rgroup{margin-top:12px}
+  .rgroup .gt{font-size:11.5px; font-weight:800; color:var(--accent-deep); margin-bottom:6px}
+  .r2{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+  .r2 label{display:flex; flex-direction:column; gap:3px; font-size:10.5px; color:var(--muted); font-weight:700}
+  .r2 input{padding:8px 9px; font-size:12.5px; border-radius:8px; border:1px solid var(--line); background:#fff; width:100%}
+  .r2 input:focus{border-color:var(--accent); outline:none}
+  .ritem{border:1px dashed #E7DDD1; border-radius:11px; padding:9px; margin-bottom:7px}
+  .ritem .rh{font-size:11px; font-weight:800; color:var(--muted); margin-bottom:6px}
 
   .photos{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
   .photo{width:82px; height:82px; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:#F4EEE7; position:relative}
@@ -254,29 +326,38 @@
   .setrow:last-child{border-bottom:0}
   .setrow .k{flex:1; font-size:14px; font-weight:600}
   .setrow .v{font-size:13px; color:var(--muted)}
-  .setrow input{width:110px; text-align:center; padding:9px 10px; border-radius:10px; border:1px solid var(--line); background:#FDFBF8}
+  .setrow input{width:150px; text-align:right; padding:9px 10px; border-radius:10px; border:1px solid var(--line); background:#FDFBF8}
 
   /* ---------- 인쇄 ---------- */
   #print-area{display:none}
   @media print{
     body{background:#fff}
     .app, .topbar, .footnav, .toast{display:none !important}
-    #print-area{display:block !important; font-size:11.5px; color:#000}
-    #print-area .p-doc{max-width:680px; margin:0 auto; padding:10px 4px}
-    #print-area h1{font-size:17px; text-align:center; letter-spacing:2px}
-    #print-area .p-sub{text-align:center; font-size:10px; margin-top:3px; color:#444}
-    #print-area .p-no{text-align:right; font-size:9.5px; margin-top:8px; color:#333}
-    #print-area table{width:100%; border-collapse:collapse; margin-top:10px}
-    #print-area th,#print-area td{border:1px solid #999; padding:5px 6px; font-size:10.5px; vertical-align:top; text-align:left}
-    #print-area th{background:#F2EEE8; width:86px; font-weight:600}
-    #print-area h2{font-size:11.5px; margin:14px 0 5px; border-bottom:1px solid #999; padding-bottom:3px}
-    #print-area .li{font-size:10.5px; padding:2px 0; line-height:1.5}
-    #print-area .li .mk{display:inline-block; width:14px}
-    #print-area .sigrow{display:flex; gap:14px; align-items:flex-end; margin-top:12px}
-    #print-area .sigimg{border:1px solid #999; padding:4px; text-align:center; width:200px}
-    #print-area .sigimg img{max-width:100%; height:76px; object-fit:contain}
-    #print-area .p-meta{font-size:9px; color:#333; margin-top:10px; border-top:1px dashed #999; padding-top:6px; word-break:break-all}
-    @page{size:A4; margin:14mm}
+    #print-area{display:block !important; font-size:10.5px; color:#000}
+    #print-area .p-doc{max-width:100%; margin:0 auto; padding:0}
+    #print-area h1{font-size:16px; text-align:center; letter-spacing:3px; margin:0}
+    #print-area .p-sub{text-align:center; font-size:9.5px; margin-top:3px; color:#333}
+    #print-area .p-form{text-align:right; font-size:9px; color:#444; margin-top:2px}
+    #print-area .p-no{text-align:right; font-size:9px; margin-top:6px; color:#333}
+    #print-area table{width:100%; border-collapse:collapse; margin-top:8px}
+    #print-area th,#print-area td{border:1px solid #777; padding:4px 5px; font-size:9.5px; vertical-align:top; text-align:left}
+    #print-area th{background:#F2EEE8; width:74px; font-weight:600}
+    #print-area h2{font-size:10.8px; margin:12px 0 4px; border-bottom:1px solid #777; padding-bottom:2px}
+    #print-area .li{font-size:9.5px; padding:1.5px 0; line-height:1.45}
+    #print-area .li .mk{display:inline-block; width:13px}
+    #print-area .sigrow{display:flex; gap:10px; align-items:flex-end; margin-top:10px}
+    #print-area .sigimg{border:1px solid #777; padding:3px; text-align:center; width:190px}
+    #print-area .sigimg img{max-width:100%; height:64px; object-fit:contain}
+    #print-area .p-meta{font-size:8.5px; color:#333; margin-top:8px; border-top:1px dashed #777; padding-top:5px; word-break:break-all}
+    #print-area .p-warn{border:1.2px solid #000; padding:6px 8px; font-size:9.5px; margin-top:8px; font-weight:700}
+    #print-area .p-page{page-break-after:always; padding-bottom:6px}
+    #print-area .p-page:last-child{page-break-after:auto}
+    #print-area .p-head{display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #000; padding-bottom:4px}
+    #print-area .p-head .l{font-size:10px; font-weight:700}
+    #print-area .p-head .r{font-size:8.5px; color:#333}
+    #print-area ul.p-ul{margin:4px 0 0; padding-left:15px}
+    #print-area ul.p-ul li{font-size:9.5px; line-height:1.5; margin:2px 0}
+    @page{size:A4; margin:12mm}
   }
 
   /* toast */
@@ -360,88 +441,236 @@
       <div class="title">새 동의서 <span class="pill brand" style="margin-left:6px">고객 모드</span></div>
     </div>
     <div class="steps">
-      <div class="step on" data-s="1"><div class="bar"></div><div class="lb">1 시술·고객</div></div>
-      <div class="step" data-s="2"><div class="bar"></div><div class="lb">2 동의 항목</div></div>
-      <div class="step" data-s="3"><div class="bar"></div><div class="lb">3 서명</div></div>
+      <div class="step on" data-s="1"><div class="bar"></div><div class="lb">1 시술·이용자</div></div>
+      <div class="step" data-s="2"><div class="bar"></div><div class="lb">2 건강상태</div></div>
+      <div class="step" data-s="3"><div class="bar"></div><div class="lb">3 설명·동의</div></div>
+      <div class="step" data-s="4"><div class="bar"></div><div class="lb">4 서명</div></div>
     </div>
 
     <!-- step 1 -->
     <div id="step1">
       <div class="section">
         <h2>받으실 시술을 선택해 주세요</h2>
-        <div class="sub">시술에 맞는 동의 항목과 주의사항이 자동으로 준비됩니다.</div>
+        <div class="sub">반영구·두피문신은 「문신 시술 표준 지침」 서식이, 그 밖의 시술은 미용 동의서가 자동 적용됩니다.</div>
         <div class="tgrid" id="treatmentGrid"></div>
       </div>
+
+      <div class="section" id="tattooBanner" style="margin-top:16px; display:none">
+        <div class="notice" style="background:var(--ok-soft); border-color:#CFE3D6; color:#2F5D45">
+          <h4 style="color:#2F5D46">📋 문신 시술 표준 지침 적용</h4>
+          <div class="tiny" style="line-height:1.6">문신사법 제19조에 따른 <b>문신행위 동의서[서식 제1호]</b>, <b>이용자 건강상태 확인서[서식 제4호]</b> 13문항, <b>문신행위 기록지[서식 제2호]</b>, 미성년자 보호자 동의[서식 제3호]가 함께 작성·보관됩니다.</div>
+        </div>
+      </div>
+
       <div class="section">
-        <h2>고객 정보</h2>
-        <div class="sub">동의서에 기록되는 최소한의 정보만 받습니다.</div>
+        <h2>이용자 정보</h2>
+        <div class="sub" id="custSub">동의서에 기록되는 정보만 받습니다.</div>
         <div class="field">
-          <label>고객명 <span class="req">*</span></label>
+          <label>성명 <span class="req">*</span></label>
           <input class="input" id="cusName" placeholder="예: 김민지" autocomplete="off" />
+        </div>
+        <div class="row" style="gap:10px">
+          <div class="field" style="flex:1">
+            <label>생년월일 <span class="req" id="reqBirth" style="display:none">*</span></label>
+            <input class="input" id="cusBirth" placeholder="1994-03-21" inputmode="numeric" autocomplete="off" />
+          </div>
+          <div class="field" style="flex:1" id="genderField">
+            <label>성별 <span class="req" id="reqGender" style="display:none">*</span></label>
+            <select class="input" id="cusGender">
+              <option value="">선택</option>
+              <option value="여성">여성</option>
+              <option value="남성">남성</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
         </div>
         <div class="field">
           <label>연락처 <span class="req">*</span></label>
           <input class="input" id="cusPhone" placeholder="010-0000-0000" inputmode="tel" autocomplete="off" />
         </div>
-        <div class="field">
-          <label>생년월일 (선택)</label>
-          <input class="input" id="cusBirth" placeholder="1990-08-31" inputmode="numeric" autocomplete="off" />
+        <div class="field tattoo-only" style="display:none">
+          <label>주소 <span class="req">*</span></label>
+          <input class="input" id="cusAddr" placeholder="청주시 흥덕구 송정동" autocomplete="off" />
         </div>
+
+        <div class="tattoo-only" style="display:none">
+          <div class="field">
+            <label>시술 부위 <span class="req">*</span></label>
+            <input class="input" id="procSite" placeholder="예: 눈썹 양쪽" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label>시술(예정)일 <span class="req">*</span></label>
+            <input class="input" id="procDate" inputmode="numeric" autocomplete="off" />
+          </div>
+          <div class="divider"></div>
+          <label style="display:block; font-size:12.5px; font-weight:700; color:var(--muted); margin-bottom:7px">응급 시 연락처 <span class="req">*</span></label>
+          <div class="row" style="gap:10px">
+            <div class="field" style="flex:1; margin-top:0">
+              <label>성명</label>
+              <input class="input" id="emName" placeholder="성명" autocomplete="off" />
+            </div>
+            <div class="field" style="flex:1; margin-top:0">
+              <label>전화번호</label>
+              <input class="input" id="emPhone" placeholder="010-0000-0000" inputmode="tel" autocomplete="off" />
+            </div>
+          </div>
+          <div class="field">
+            <label>관계</label>
+            <select class="input" id="emRelation">
+              <option value="">선택</option>
+              <option value="부모">부모</option>
+              <option value="배우자">배우자</option>
+              <option value="자녀">자녀</option>
+              <option value="친척">친척</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+          <div class="field hidden" id="emRelationEtcWrap">
+            <label>기타 관계</label>
+            <input class="input" id="emRelationEtc" placeholder="예: 친구" autocomplete="off" />
+          </div>
+        </div>
+
         <div class="field">
           <label>알레르기 · 복용 약물 · 병력 메모 (선택)</label>
           <textarea class="input" id="cusMemo" placeholder="예: 마취크림 알레르기, 항응고제 복용 중"></textarea>
         </div>
       </div>
+
+      <div class="section tattoo-only" style="display:none; margin-top:16px" id="minorBox">
+        <h2>미성년자 보호자 동의 <span class="pill warn">법 제22조</span></h2>
+        <div class="sub">만 19세 미만은 보호자 동의 없이 시술할 수 없습니다.</div>
+        <div class="notice" id="minorNotice" style="background:var(--warn-soft); border-color:#E9BCAD; color:#7A4034">
+          <h4 style="color:var(--warn)">보호자 동의 없는 미성년자 문신행위는 금지됩니다</h4>
+          <div class="tiny" style="line-height:1.6">친권자 또는 법정대리인의 <b>서면 동의</b>와 <b>신분증 사본</b>이 필요하며, 보호자 동의가 확인되지 않으면 시술을 진행할 수 없습니다. 생년월일을 입력하면 자동으로 판단합니다.</div>
+        </div>
+        <div id="guardianFields" class="hidden">
+          <div class="field">
+            <label>보호자 성명 <span class="req">*</span></label>
+            <input class="input" id="gdName" placeholder="보호자 성명" autocomplete="off" />
+          </div>
+          <div class="row" style="gap:10px">
+            <div class="field" style="flex:1">
+              <label>보호자 생년월일</label>
+              <input class="input" id="gdBirth" placeholder="1970-01-01" inputmode="numeric" autocomplete="off" />
+            </div>
+            <div class="field" style="flex:1">
+              <label>관계 <span class="req">*</span></label>
+              <select class="input" id="gdRelation">
+                <option value="">선택</option>
+                <option value="부">부</option>
+                <option value="모">모</option>
+                <option value="법정대리인">법정대리인</option>
+                <option value="기타">기타</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>보호자 연락처 <span class="req">*</span></label>
+            <input class="input" id="gdPhone" placeholder="010-0000-0000" inputmode="tel" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label>보호자 주소</label>
+            <input class="input" id="gdAddr" placeholder="보호자 주소" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label>첨부서류 확인 <span class="req">*</span></label>
+            <label class="check" style="margin-bottom:6px"><input type="checkbox" id="gdDoc1" /><span class="txt">미성년자 신분증(학생증·여권·청소년증·주민등록증 등) 사본</span></label>
+            <label class="check" style="margin-bottom:6px"><input type="checkbox" id="gdDoc2" /><span class="txt">보호자 신분증(주민등록증·운전면허증·여권 등) 사본</span></label>
+            <label class="check" style="margin-bottom:0"><input type="checkbox" id="gdDoc3" /><span class="txt">가족관계증명서(또는 후견등기사항증명서 등)</span></label>
+          </div>
+        </div>
+      </div>
+
       <div class="footnav">
-        <button class="btn primary" id="btnStep1Next">동의 항목 확인하기 →</button>
+        <button class="btn primary" id="btnStep1Next">건강상태 확인하기 →</button>
       </div>
     </div>
 
     <!-- step 2 -->
     <div id="step2" class="hidden">
       <div class="section">
-        <h2 id="tTitle2">동의 항목</h2>
-        <div class="sub" id="tSub2">천천히 읽어 보시고, 해당되는 항목과 동의 항목을 체크해 주세요.</div>
+        <div class="form-tag" id="healthTag">건강 상태 확인</div>
+        <h2 id="tTitle2">건강 상태 확인</h2>
+        <div class="sub" id="tSub2">해당되는 항목이 있으면 체크해 주세요.</div>
       </div>
-      <div class="section">
-        <div class="notice" id="precautionBox"></div>
+      <div class="section" id="tattooHealthHead" style="display:none">
+        <div class="softcard" style="display:flex; gap:8px; align-items:center; justify-content:space-between">
+          <div>13개 항목 모두 답해 주세요. 해당되는 항목은 <b>예</b>를 눌러 주세요.</div>
+          <button class="btn tiny-btn" id="btnAllNo" style="flex:0 0 auto">모두 '아니오'로</button>
+        </div>
       </div>
-      <div class="section" style="margin-top:18px">
-        <h2>건강 상태 확인</h2>
-        <div class="sub">해당되는 항목이 있으면 체크해 주세요. 원장님이 상담에서 다시 확인합니다.</div>
+      <div class="section" style="margin-top:14px">
         <div id="healthList"></div>
+        <div id="healthAlerts"></div>
       </div>
-      <div class="section" style="margin-top:18px">
-        <h2>동의 항목</h2>
-        <div class="sub">필수 항목에 동의하지 않으면 시술을 진행할 수 없습니다.</div>
-        <div id="agreeList"></div>
-      </div>
-      <div class="section">
+      <div class="section" id="precautionSection" style="margin-top:18px">
         <details class="acc">
-          <summary>시술 후 주의사항 다시 보기</summary>
-          <div class="body"><ul id="aftercareList"></ul></div>
+          <summary>시술 전 확인해야 할 금기사항</summary>
+          <div class="body"><ul id="contraList"></ul></div>
         </details>
       </div>
       <div class="footnav">
         <button class="btn" id="btnStep2Back">← 이전</button>
-        <button class="btn primary" id="btnStep2Next">서명하러 가기 →</button>
+        <button class="btn primary" id="btnStep2Next">설명·동의로 →</button>
       </div>
     </div>
 
     <!-- step 3 -->
     <div id="step3" class="hidden">
       <div class="section">
+        <div class="form-tag" id="agreeTag">설명 확인 및 동의</div>
+        <h2 id="tTitle3">설명 확인 및 동의</h2>
+        <div class="sub" id="tSub3">시술자에게 설명을 듣고 이해한 항목을 체크해 주세요.</div>
+      </div>
+      <div class="section">
+        <div id="agreeList"></div>
+      </div>
+      <div class="section" style="margin-top:14px">
+        <details class="acc" id="careAcc">
+          <summary>사후관리 안내문 다시 보기</summary>
+          <div class="body">
+            <div class="tiny" style="font-weight:800; color:var(--accent-deep); margin:4px 0 4px">공통 (문신 시술 표준 지침)</div>
+            <ul id="careList"></ul>
+            <div class="tiny" style="font-weight:800; color:var(--accent-deep); margin:10px 0 4px">부위별 권고사항</div>
+            <ul id="siteCareList"></ul>
+            <div class="tiny" style="font-weight:800; color:var(--warn); margin:10px 0 4px">의료기관 즉시 방문 증상</div>
+            <ul id="emgList"></ul>
+          </div>
+        </details>
+      </div>
+      <div class="footnav">
+        <button class="btn" id="btnStep3Back">← 이전</button>
+        <button class="btn primary" id="btnStep3Next">서명하러 가기 →</button>
+      </div>
+    </div>
+
+    <!-- step 4 -->
+    <div id="step4" class="hidden">
+      <div class="section">
         <h2>마지막으로 서명해 주세요</h2>
         <div class="sub">손가락으로 서명란에 이름을 써 주세요. 서명과 함께 서명 일시가 자동으로 기록됩니다.</div>
-        <div class="sigwrap">
-          <canvas id="sigCanvas"></canvas>
-          <div class="hint" id="sigHint">여기에 서명</div>
+
+        <div class="sigblock" data-sig="user" id="sigUserBlock">
+          <div class="hd"><div class="lb">이용자 서명 <span class="req">필수</span></div><button class="sigclear" data-clear="user">다시 서명</button></div>
+          <div class="sigwrap"><canvas data-canvas="user"></canvas><div class="hint">이용자 서명</div></div>
         </div>
-        <div class="sig-foot">
-          <button id="btnSigClear">다시 서명하기</button>
-          <span class="tiny muted">서명 일시 자동 기록 · 제출 후 수정 불가</span>
+
+        <div class="sigblock hidden" data-sig="guardian" id="sigGuardianBlock">
+          <div class="hd"><div class="lb">보호자 서명 <span class="req">필수(미성년자)</span></div><button class="sigclear" data-clear="guardian">다시 서명</button></div>
+          <div class="sigwrap"><canvas data-canvas="guardian"></canvas><div class="hint">보호자 서명</div></div>
+        </div>
+
+        <div class="sigblock" data-sig="operator" id="sigOperatorBlock">
+          <div class="hd"><div class="lb">시술자 서명 <span class="tiny muted" style="font-weight:400">(또는 원장명 확인)</span></div><button class="sigclear" data-clear="operator">다시 서명</button></div>
+          <div class="sigwrap"><canvas data-canvas="operator"></canvas><div class="hint">시술자 서명</div></div>
+          <label class="namecheck">
+            <input type="checkbox" id="operatorNameCheck" />
+            <span class="t">서명 대신 <b>원장명(<span id="ownerNameInline">이연주</span>)</b>으로 확인합니다.</span>
+          </label>
         </div>
       </div>
+
       <div class="section" style="margin-top:18px">
         <div class="card pad">
           <div class="small muted">제출하면 아래 내용으로 동의서가 잠깁니다.</div>
@@ -450,7 +679,7 @@
             <div id="sumTreatment" style="font-weight:700">—</div>
           </div>
           <div class="field" style="margin-top:10px">
-            <label>고객</label>
+            <label>이용자</label>
             <div id="sumCustomer" style="font-weight:700">—</div>
           </div>
           <div class="field" style="margin-top:10px">
@@ -460,7 +689,7 @@
         </div>
       </div>
       <div class="footnav">
-        <button class="btn" id="btnStep3Back">← 이전</button>
+        <button class="btn" id="btnStep4Back">← 이전</button>
         <button class="btn primary" id="btnSubmit">동의하고 제출하기</button>
       </div>
     </div>
@@ -487,18 +716,36 @@
       <div class="title">설정</div>
     </div>
     <div class="section">
+      <h2>매장 정보</h2>
+      <div class="sub">동의서·기록지·인쇄물에 그대로 표시됩니다.</div>
       <div class="card pad">
         <div class="setrow">
-          <div class="k">매장 이름</div>
-          <input class="input" id="setShop" style="width:150px; text-align:right" />
+          <div class="k">매장(상호) 이름</div>
+          <input class="input" id="setShop" />
         </div>
         <div class="setrow">
-          <div class="k">원장님 성함</div>
-          <input class="input" id="setOwner" style="width:150px; text-align:right" />
+          <div class="k">대표자(원장) 성명</div>
+          <input class="input" id="setOwner" />
+        </div>
+        <div class="setrow">
+          <div class="k">시술자 성명</div>
+          <input class="input" id="setOperator" placeholder="원장과 같으면 비워 두세요" />
+        </div>
+        <div class="setrow">
+          <div class="k">면허번호 · 임시개설등록번호</div>
+          <input class="input" id="setLicense" placeholder="예: 제2027-000호" style="width:170px" />
+        </div>
+        <div class="setrow">
+          <div class="k">업소 주소</div>
+          <input class="input" id="setAddr" placeholder="청주시 흥덕구 …" style="width:190px" />
+        </div>
+        <div class="setrow">
+          <div class="k">업소 연락처</div>
+          <input class="input" id="setPhone" placeholder="043-000-0000" style="width:170px" />
         </div>
         <div class="setrow">
           <div class="k">동의서 보관 기간</div>
-          <div class="v"><span id="setYears">5</span>년</div>
+          <div class="v"><span id="setYears">5</span>년 (문신사법 제18조)</div>
         </div>
       </div>
     </div>
@@ -527,8 +774,8 @@
         </div>
       </div>
       <div class="small muted" style="margin-top:14px; line-height:1.6">
-        이 화면은 데이터를 이 기기 브라우저(localStorage)에만 저장합니다. 실제 운영에서는 서버(Supabase 등) 저장과
-        로그인·링크 발송이 필요하며, 여러 기기에서 같은 기록을 보려면 서버 저장으로 확장해야 합니다.
+        이 화면은 데이터를 이 기기 브라우저(localStorage)에만 저장합니다. 문신사법 제18조는 시술 기록의 <b>5년 보관</b>과 위조·변조 방지를 요구하므로,
+        중요한 동의서는 작성 후 <b>PDF로 인쇄·저장</b>하거나 주기적으로 <b>JSON 백업</b>을 받아 두시길 권합니다.
       </div>
     </div>
   </div>
@@ -539,61 +786,159 @@
 
 <script>
 /* ============================================================
-   여니뷰티 시술 동의서·상담기록 MVP
+   여니뷰티 시술 동의서 · 상담기록
+   - 문신(반영구·두피문신): 보건복지부·KHEPI 「문신 시술 표준 지침(2026.7.)」
+     서식 제1호(동의서) · 제2호(기록지) · 제3호(미성년자) · 제4호(건강상태)
+   - 속눈썹펌·왁싱·네일: 기존 미용 동의서
    단일 파일 / localStorage / Canvas 전자서명 / 인쇄(PDF)
    ============================================================ */
 const DB_KEY = 'yeoni_consent_records_v1';
 const SET_KEY = 'yeoni_consent_settings_v1';
 
-const DEFAULT_SETTINGS = { pin:'1234', shop:'여니뷰티', owner:'이연주', years:5 };
+const DEFAULT_SETTINGS = {
+  pin:'1234', shop:'여니뷰티', owner:'이연주', operator:'', license:'', address:'', phone:'', years:5
+};
 
+/* ---------- 문신 시술 표준 지침: 사후관리 ---------- */
+const AFTERCARE_STD = [
+  '24시간 이내 물 접촉 금지',
+  '1~2주일간 사우나·찜질방·수영·음주 금지',
+  '시술 부위 긁기·딱지 제거 금지',
+  '시술 부위는 생리식염수로 세척',
+  '안내받은 보호연고(일반의약품)만 사용',
+  '시술 부위 면적과 삼출물 정도에 따라 드레싱·보호필름 적용',
+  '시술 부위의 적절한 보습 유지',
+  '6개월간 헌혈 제한',
+  '통증·발적·가려움·고름 발생 시 즉시 의료기관 방문'
+];
+
+const SITE_CARE = {
+  서화:['직사광선 노출 주의','강한 마찰 금지','딱지 강제 제거 금지','수영·사우나 자제'],
+  눈썹:['강한 마찰 금지','각질 강제 제거 금지'],
+  아이라인:['눈 비비기 금지','렌즈 착용 주의'],
+  입술:['자극성 음식, 음주 및 흡연 자제'],
+  두피:['과도한 발한 주의','두피 마찰 주의']
+};
+
+const EMERGENCY_SYMPTOMS = [
+  '38도 이상의 발열이 지속되는 경우',
+  '강한 통증 또는 점차 악화되는 통증',
+  '고름 배출·심한 발적 등 감염 의심 증상',
+  '전신 발열·오한 등 전신 증상',
+  '급격한 색 변화 또는 통증·발적이 동반되는 경우',
+  '시술 부위 괴사 등이 의심되는 경우'
+];
+
+/* ---------- [서식 제4호] 이용자 건강상태 확인서 13문항 ---------- */
+const HEALTH_FORM = [
+  { key:'tattoo_exp', q:'문신을 받은 경험이 있습니까? 그렇다면 해당 부위와 시술 연도를 적어 주십시오.', detail:'부위·시술 연도', ph:'예: 눈썹, 2021년' },
+  { key:'reaction', q:'문신 후 이상 증상(시술 부위에 염증이 생기거나, 붓거나, 피부색이 변하는 등)이 나타난 적이 있습니까?', detail:'이상반응', ph:'예: 부기 3일' },
+  { key:'ink_allergy', q:'문신용 염료에 알레르기 반응(발진, 가려움, 부기 등)을 경험한 적이 있습니까?', detail:'색상', ph:'예: 검정 염료' },
+  { key:'site_skin', q:'문신을 시술받을 부위에 상처, 염증, 발진 또는 기타 피부 이상이 있습니까?', detail:'부위·증상', ph:'예: 눈썹 위 여드름' },
+  { key:'derm_3m', q:'최근 3개월 이내 피부과 치료(염증, 건선, 습진, 아토피 등)를 받은 적이 있습니까?', detail:'내용', ph:'예: 아토피 연고' },
+  { key:'keloid', q:'흉터가 붉게 부풀어 오르거나(켈로이드) 피부가 잘 붓거나 과민반응을 보인 경험이 있습니까?', detail:'내용', ph:'예: 귀걸이 부위 켈로이드' },
+  { key:'allergy_sub', q:'알레르기가 있는 물질(금속·약·알코올·라텍스·클로르헥시딘)이 있습니까?', detail:'물질', ph:'예: 라텍스, 페니실린' },
+  { key:'disease', type:'multi', q:'다음과 같은 질병으로 진단을 받았거나, 현재 약물 치료 중이십니까?',
+    options:['뇌졸중(중풍)','심근경색/협심증','고혈압','당뇨병','고지혈증','폐결핵','기타','해당없음'] },
+  { key:'blood', q:'현재 타인에게 전파될 우려가 있는 혈액매개감염병(B형·C형 간염, 후천성면역결핍증(AIDS) 등)으로 진단받았거나 치료 중이십니까?', detail:'병명', ph:'예: B형 간염 보유자', alert:true },
+  { key:'neuro', q:'몸이 갑자기 떨리거나 의식을 잃은(실신) 적이 있거나, 뇌전증 등 뇌신경계질환이 있습니까?', detail:'내용', ph:'예: 3년 전 실신 1회', alert:true },
+  { key:'fever', q:'오늘 아픈 곳이 있거나, 발열·오한·심한 피로감 등 증상이 있습니까?', detail:'증상', ph:'예: 37.8도 발열' },
+  { key:'meds', q:'현재 복용 중인 약물(항응고제, 아스피린, 면역억제제 등)이 있습니까?', detail:'약 종류', ph:'예: 아스피린 100mg', alert:true },
+  { key:'alcohol', q:'최근 24시간 이내에 술을 마신 적이 있습니까?', detail:'음주 시각·양', ph:'예: 어제 22시 소주 2잔' }
+];
+const HARD_ALERTS = ['blood','neuro','meds'];
+
+/* ---------- 공통 동의(미용 시술) ---------- */
 const COMMON_AGREES = [
   { key:'privacy', req:true, tag:'필수', title:'개인정보 수집·이용 동의',
     body:'성명, 연락처, 생년월일(선택), 시술 부위 사진을 시술 상담·이력 관리·사후관리 안내·분쟁 대응 증빙 목적으로 수집합니다. 보관 기간은 시술일로부터 {years}년이며, 기간이 지나면 파기합니다. 동의를 거부할 수 있으나 이 경우 시술 진행이 어려울 수 있습니다.' },
   { key:'sensitive', req:true, tag:'필수', title:'민감정보(건강정보) 처리 동의',
     body:'알레르기, 병력, 복용 약물 등 건강 관련 정보를 시술 안전 확인과 사후관리 목적으로 수집·이용합니다. 이 정보는 시술을 위한 목적 외에는 사용하지 않습니다.' },
-  { key:'photo_keep', req:true, tag:'필수', title:'시술 전·후 사진 촬영 및 보관 동의',
-    body:'시술 전·후 상태 기록, 사후관리, 분쟁 대비 증빙을 위해 시술 부위 사진을 촬영·보관합니다. 보관 기간은 시술일로부터 {years}년이며 제3자에게 제공하지 않습니다.' },
+  { key:'photo_keep', req:false, tag:'선택', title:'시술 전·후 사진 촬영 및 보관 동의',
+    body:'시술 전·후 상태 기록, 사후관리, 분쟁 대비 증빙을 위해 시술 부위 사진을 촬영·보관합니다. 제3자에게 제공하지 않으며 언제든 철회할 수 있습니다.' },
   { key:'photo_marketing', req:false, tag:'선택', title:'사진 활용(홍보) 동의',
     body:'인스타그램·블로그 등 매장 홍보물에 사진을 활용하는 데 동의합니다. 얼굴이 드러나지 않는 형태로 사용하며, 언제든지 철회할 수 있습니다. 동의하지 않아도 시술에는 영향이 없습니다.' },
   { key:'procedure', req:true, tag:'필수', title:'시술 동의 및 주의사항 확인',
     body:'금기사항에 해당하지 않음을 확인했고, 시술 후 주의사항과 결과에 개인차가 있을 수 있음을 안내받았습니다.' }
 ];
 
+/* ---------- [서식 제1호] 문신행위 동의서: 5개 필수 항목 ---------- */
+function tattooAgrees(){
+  return [
+    { key:'explain_method', req:true, tag:'필수', title:'문신행위의 방법 및 과정에 대하여 시술자로부터 충분한 설명을 들었습니다.', body:'시술 방법, 사용 장비·바늘, 염료, 소요 시간, 시술 횟수와 보완(터치) 일정을 설명 들었습니다.' },
+    { key:'explain_side', req:true, tag:'필수', title:'문신행위 후 발생 가능한 부작용, 후유증, 사후관리에 대하여 시술자로부터 충분한 설명을 들었습니다.', body:'붓기·발적·통증·감염·알레르기·색소 번짐·켈로이드 등 부작용과 사후관리 방법을 설명 들었습니다.' },
+    { key:'explain_caution', req:true, tag:'필수', title:'문신행위 전후 이용자가 준수하여야 할 유의사항에 대하여 시술자로부터 충분한 설명을 들었습니다.', body:'24시간 물 접촉 금지, 1~2주 사우나·수영·음주 금지, 딱지 제거 금지, 6개월간 헌혈 제한 등을 안내받았습니다.' },
+    { key:'voluntary', req:true, tag:'필수', title:'문신행위는 이용자의 자발적 의사에 따릅니다.', body:'강요나 권유에 의한 것이 아니라 본인의 의사로 결정하였습니다.' },
+    { key:'privacy5', req:true, tag:'필수', title:'성명, 연락처 등 개인정보를 수집·이용하는 것에 동의하며, 해당 정보를 관련 법령에 따라 일정 기간(5년) 보관해야 함을 설명 들었습니다.', body:'「문신사법」 제18조에 따라 시술 기록을 5년간 보관하며, 목적 외 사용과 제3자 제공을 하지 않습니다.' },
+    { key:'photo_keep', req:false, tag:'선택', title:'시술 전·후 사진 촬영 및 보관 동의', body:'시술 전·후 상태 기록과 분쟁 대비 증빙 목적으로 시술 부위 사진을 촬영·보관합니다. 언제든 철회할 수 있습니다.' },
+    { key:'photo_marketing', req:false, tag:'선택', title:'사진 활용(홍보) 동의', body:'매장 홍보물에 사진을 활용하는 데 동의합니다. 얼굴이 드러나지 않는 형태로 사용하며, 동의하지 않아도 시술에는 영향이 없습니다.' }
+  ];
+}
+
+const TATTOO_LEGAL = '본인은 「문신사법」 제19조 및 같은 법 시행규칙 제18조에 따라 문신의 부작용, 후유증, 사후관리, 유의사항 등에 대하여 충분한 설명을 들어 이해하였으므로 위와 같이 문신행위를 하는 것에 자발적 의사로 동의합니다.';
+const GUARDIAN_LEGAL = '본인은 「문신사법」 제22조 및 같은 법 시행규칙 제18조에 따라 해당 문신행위의 영구성, 제거의 어려움 및 잠재적 부작용에 대하여 충분한 설명을 듣고 이해하였습니다. 이에 본인은 미성년자의 보호자로서 미성년자에 대하여 문신행위를 하는 것에 동의합니다.';
+const COPY_NOTICE = '이용자는 문신행위 동의서 사본의 발급을 요청할 수 있으며, 시술자는 정당한 사유가 없으면 이를 거부할 수 없습니다.';
+
+/* ---------- 시술 목록 ---------- */
 const TREATMENTS = {
   brow: {
-    name:'반영구 눈썹', tag:'반영구', em:'✏️', minutes:'약 2시간',
-    sub:'눈썹 반영구(눈썹·입술·아이라인 공통)',
+    name:'반영구 눈썹', tag:'문신·반영구', em:'✏️', minutes:'약 2시간', tattoo:true, site:'눈썹',
+    sub:'눈썹 반영구 · 「문신 시술 표준 지침」 서식 적용',
     contra:[
       '임신 중이거나 수유 중인 경우',
-      '혈액 응고 질환 또는 항응고제 복용 중인 경우',
+      '혈액매개감염병(B·C형 간염, HIV) 병력이 있는 경우',
+      '뇌전증·뇌졸중 등 뇌신경계 질환이 있는 경우',
+      '항응고제·아스피린 등 출혈 위험 약물을 복용 중인 경우',
       '시술 부위에 피부염·아토피·심한 여드름이 있는 경우',
       '켈로이드 체질이거나 흉터가 잘 생기는 경우',
-      '최근 2주 내 시술 부위에 레이저·필링·보톡스 시술을 받은 경우',
+      '최근 3개월 내 시술 부위에 레이저·필링 시술을 받은 경우',
       '항암 치료 중이거나 면역억제제를 복용 중인 경우'
-    ],
-    health:[
-      '임신 또는 수유 중입니다',
-      '마취크림·색소 알레르기 경험이 있습니다',
-      '입술 주변 물집(헤르페스) 병력이 있습니다',
-      '눈 시술의 경우 렌즈를 착용 중입니다',
-      '지혈이 잘 되지 않는 편입니다',
-      '최근 2주 내 시술 부위에 다른 시술을 받았습니다'
-    ],
-    aftercare:[
-      '시술 후 7일간 사우나·찜질방·수영장·과도한 운동을 피해 주세요.',
-      '시술 부위에 화장품·손을 대지 말고, 안내받은 연고만 사용해 주세요.',
-      '딱지가 생기면 뜯지 말고 자연스럽게 떨어지게 해 주세요.',
-      '4주 안팎에 1회 무료 보완(터치)을 권장하며, 그 이후 보완은 별도 비용이 발생합니다.',
-      '피부 상태에 따라 색소 유지 기간과 발색에 개인차가 있습니다.'
-    ],
-    extra:[
-      '반영구는 색소를 피부에 넣는 시술로, 발색과 유지 기간에 개인차가 있음을 이해했습니다.',
-      '무료 보완(터치) 시기와 이후 보완 비용을 안내받았습니다.'
+    ]
+  },
+  liner: {
+    name:'반영구 아이라인', tag:'문신·반영구', em:'👁️', minutes:'약 1시간 30분', tattoo:true, site:'아이라인',
+    sub:'아이라인 반영구 · 「문신 시술 표준 지침」 서식 적용',
+    contra:[
+      '안검염·결막염 등 눈 주위 염증이 있는 경우',
+      '최근 안과 수술을 받았거나 치료 중인 경우',
+      '혈액매개감염병(B·C형 간염, HIV) 병력이 있는 경우',
+      '뇌전증·뇌졸중 등 뇌신경계 질환이 있는 경우',
+      '항응고제·아스피린 등 출혈 위험 약물을 복용 중인 경우',
+      '임신 중이거나 수유 중인 경우',
+      '염료·마취크림 알레르기가 있는 경우',
+      '켈로이드 체질이거나 흉터가 잘 생기는 경우'
+    ]
+  },
+  lip: {
+    name:'반영구 입술', tag:'문신·반영구', em:'👄', minutes:'약 2시간', tattoo:true, site:'입술',
+    sub:'입술 반영구 · 「문신 시술 표준 지침」 서식 적용',
+    contra:[
+      '구순포진(헤르페스) 병력이 있거나 최근 재발한 경우',
+      '입술 주위 염증·상처·피부질환이 있는 경우',
+      '혈액매개감염병(B·C형 간염, HIV) 병력이 있는 경우',
+      '뇌전증·뇌졸중 등 뇌신경계 질환이 있는 경우',
+      '항응고제·아스피린 등 출혈 위험 약물을 복용 중인 경우',
+      '임신 중이거나 수유 중인 경우',
+      '염료·마취크림 알레르기가 있는 경우',
+      '켈로이드 체질이거나 흉터가 잘 생기는 경우'
+    ]
+  },
+  smp: {
+    name:'두피문신 SMP', tag:'두피타투', em:'🎯', minutes:'약 2~3시간', tattoo:true, site:'두피',
+    sub:'두피문신(SMP)·두피타투 · 「문신 시술 표준 지침」 서식 적용',
+    contra:[
+      '두피염·지루성 피부염·건선·두피 감염이 있는 경우',
+      '두피에 상처·염증이 있는 경우',
+      '혈액매개감염병(B·C형 간염, HIV) 병력이 있는 경우',
+      '뇌전증·뇌졸중 등 뇌신경계 질환이 있는 경우',
+      '항응고제·아스피린 등 출혈 위험 약물을 복용 중인 경우',
+      '항암 치료 중이거나 혈액 질환이 있는 경우',
+      '임신 중인 경우',
+      '염료 알레르기 병력이 있는 경우'
     ]
   },
   lash: {
-    name:'속눈썹펌', tag:'속눈썹', em:'👁️', minutes:'약 60분',
+    name:'속눈썹펌', tag:'속눈썹', em:'🦋', minutes:'약 60분', tattoo:false,
     sub:'속눈썹펌·속눈썹 연장 공통',
     contra:[
       '임신 초기이거나 눈 주위에 염증·다래끼가 있는 경우',
@@ -602,56 +947,17 @@ const TREATMENTS = {
       '녹내장 등 안구 질환으로 치료 중인 경우',
       '눈꺼풀 피부염이나 눈이 충혈된 상태인 경우'
     ],
-    health:[
-      '콘택트렌즈를 착용 중입니다',
-      '눈 주위 알레르기나 염증이 있습니다',
-      '임신 중입니다',
-      '최근 1개월 내 눈 수술을 받았습니다',
-      '펌액·글루 알레르기 경험이 있습니다'
-    ],
+    health:['콘택트렌즈를 착용 중입니다','눈 주위 알레르기나 염증이 있습니다','임신 중입니다','최근 1개월 내 눈 수술을 받았습니다','펌액·글루 알레르기 경험이 있습니다'],
     aftercare:[
       '시술 후 24시간은 물·화장·마스카라를 사용하지 마세요.',
       '3일간 사우나·찜질방·수영장 이용을 피해 주세요.',
       '속눈썹 연장(글루)은 펌 후 최소 1주 뒤에 받는 것을 권장합니다.',
       '유지 기간은 약 4~6주이며 개인차가 있습니다.'
     ],
-    extra:[
-      '시술 후 24시간 동안 물·화장을 하지 않겠습니다.',
-      '펌 유지 기간(약 4~6주)과 개인차를 안내받았습니다.'
-    ]
-  },
-  smp: {
-    name:'두피문신 SMP', tag:'두피타투', em:'🎯', minutes:'약 2~3시간',
-    sub:'두피문신(SMP)·두피타투',
-    contra:[
-      '두피에 염증·건선·지루성 피부염·상처가 있는 경우',
-      '항암 치료 중이거나 혈액 질환이 있는 경우',
-      '임신 중인 경우',
-      '색소 알레르기 병력이 있는 경우',
-      '출혈성 질환 또는 항응고제 복용 중인 경우'
-    ],
-    health:[
-      '두피에 염증이나 상처가 있습니다',
-      '색소 알레르기 경험이 있습니다',
-      '항응고제를 복용 중입니다',
-      '임신 중입니다',
-      '지루성 피부염·건선 진단을 받은 적이 있습니다'
-    ],
-    aftercare:[
-      '시술 후 3일간 두피를 강하게 씻거나 긁지 마세요.',
-      '1주간 사우나·수영장·과도한 음주를 피해 주세요.',
-      '자외선 노출을 줄이고 외출 시 모자나 자외선 차단제를 사용하세요.',
-      '2주 간격으로 2~3회 시술을 권장하며 회차별 비용이 발생합니다.',
-      '시술 후 붉어짐·각질·가려움이 나타날 수 있고 보통 며칠 내 가라앉습니다.'
-    ],
-    extra:[
-      'SMP는 모발이 아닌 두피에 색소를 넣어 모발 밀도를 시각적으로 보완하는 시술임을 이해했습니다.',
-      '회차별 비용과 시술 간격(2주)을 안내받았습니다.',
-      '시술 후 두피 관리 방법을 안내받았습니다.'
-    ]
+    extra:['시술 후 24시간 동안 물·화장을 하지 않겠습니다.','펌 유지 기간(약 4~6주)과 개인차를 안내받았습니다.']
   },
   wax: {
-    name:'왁싱', tag:'제모', em:'🪶', minutes:'약 30~60분',
+    name:'왁싱', tag:'제모', em:'🪶', minutes:'약 30~60분', tattoo:false,
     sub:'페이스·바디 왁싱',
     contra:[
       '시술 부위에 상처·피부염·발진이 있는 경우',
@@ -659,44 +965,31 @@ const TREATMENTS = {
       '임신 중이거나 면역억제제를 복용 중인 경우',
       '피부가 매우 예민하거나 최근 일광화상을 입은 경우'
     ],
-    health:[
-      '시술 부위에 상처나 염증이 있습니다',
-      '레이저·필링을 최근 2주 내 받았습니다',
-      '피부가 매우 예민합니다',
-      '임신 중입니다'
-    ],
+    health:['시술 부위에 상처나 염증이 있습니다','레이저·필링을 최근 2주 내 받았습니다','피부가 매우 예민합니다','임신 중입니다'],
     aftercare:[
       '시술 후 24시간 사우나·수영·과도한 운동을 피해 주세요.',
       '시술 부위를 긁거나 때수건을 사용하지 마세요.',
       '각질 제거는 1주일 후부터 해 주세요.',
       '생리 기간이나 피부가 예민한 날은 시술이 어려울 수 있습니다.'
     ],
-    extra:[
-      '왁싱 후 일시적인 붉어짐·모공 자극이 생길 수 있음을 이해했습니다.'
-    ]
+    extra:['왁싱 후 일시적인 붉어짐·모공 자극이 생길 수 있음을 이해했습니다.']
   },
   nail: {
-    name:'네일', tag:'네일아트', em:'💅', minutes:'약 60~90분',
+    name:'네일', tag:'네일아트', em:'💅', minutes:'약 60~90분', tattoo:false,
     sub:'젤네일·네일아트',
     contra:[
       '손톱·손 피부에 상처·염증·곰팡이 감염이 있는 경우',
       '아크릴·젤 알레르기 반응이 있었던 경우',
       '손톱이 심하게 손상된 상태인 경우'
     ],
-    health:[
-      '손톱에 염증이나 곰팡이 감염이 있습니다',
-      '젤·아크릴 알레르기 경험이 있습니다',
-      '손톱이 얇아지거나 갈라진 상태입니다'
-    ],
+    health:['손톱에 염증이나 곰팡이 감염이 있습니다','젤·아크릴 알레르기 경험이 있습니다','손톱이 얇아지거나 갈라진 상태입니다'],
     aftercare:[
       '젤 네일 제거 후 손톱 표면이 얇아질 수 있습니다.',
       '4주 이상 방치하면 손톱 손상이 생길 수 있으니 주기를 지켜 주세요.',
       '손톱에 통증·발적·부기가 있으면 바로 알려 주세요.',
       '손톱 관리(오일·영양제)를 함께 해 주시면 좋습니다.'
     ],
-    extra:[
-      '시술 후 손톱 상태 변화(얇아짐 등)가 생길 수 있음을 이해했습니다.'
-    ]
+    extra:['시술 후 손톱 상태 변화(얇아짐 등)가 생길 수 있음을 이해했습니다.']
   }
 };
 
@@ -708,10 +1001,10 @@ const uid = () => 'r' + Date.now().toString(36) + Math.random().toString(36).sli
 function loadJSON(key, fallback){
   try{
     const raw = localStorage.getItem(key);
-    if(!raw) return structuredClone(fallback);
+    if(!raw) return JSON.parse(JSON.stringify(fallback));
     const v = JSON.parse(raw);
-    return (v && typeof v === 'object') ? v : structuredClone(fallback);
-  }catch(e){ return structuredClone(fallback); }
+    return (v && typeof v === 'object') ? v : JSON.parse(JSON.stringify(fallback));
+  }catch(e){ return JSON.parse(JSON.stringify(fallback)); }
 }
 function saveRecords(){ localStorage.setItem(DB_KEY, JSON.stringify(state.records)); }
 function saveSettings(){ localStorage.setItem(SET_KEY, JSON.stringify(state.settings)); }
@@ -728,7 +1021,25 @@ function fmtDate(iso){
   const d = new Date(iso);
   return new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit'}).format(d);
 }
+function todayISO(){
+  return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date());
+}
 function onlyDigits(s){ return (s||'').replace(/[^0-9]/g,''); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function ageFrom(birthStr){
+  if(!birthStr) return null;
+  const m = String(birthStr).match(/(\d{4})\D*(\d{1,2})\D*(\d{1,2})/);
+  if(!m) return null;
+  const b = new Date(Number(m[1]), Number(m[2])-1, Number(m[3]));
+  if(isNaN(b.getTime())) return null;
+  const now = new Date();
+  let age = now.getFullYear() - b.getFullYear();
+  const passed = (now.getMonth() > b.getMonth()) || (now.getMonth() === b.getMonth() && now.getDate() >= b.getDate());
+  if(!passed) age--;
+  return age;
+}
+function isMinor(birthStr){ const a = ageFrom(birthStr); return a !== null && a < 19; }
 
 async function sha256(text){
   if(window.crypto && crypto.subtle){
@@ -736,7 +1047,6 @@ async function sha256(text){
     const h = await crypto.subtle.digest('SHA-256', buf);
     return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('');
   }
-  // fallback (비보안 환경): FNV-1a 기반 64bit 흉내
   let h1 = 0x811c9dc5, h2 = 0x01000193;
   for(let i=0;i<text.length;i++){
     h1 ^= text.charCodeAt(i); h1 = Math.imul(h1, 16777619) >>> 0;
@@ -744,18 +1054,34 @@ async function sha256(text){
   }
   return 'fnv-' + h1.toString(16).padStart(8,'0') + h2.toString(16).padStart(8,'0');
 }
-function canonicalOf(rec){
+
+/* 구버전 기록 호환용 확인값 */
+function canonicalLegacy(rec){
   return JSON.stringify({
     id: rec.id, treatment: rec.treatment, customer: rec.customer,
     health: rec.health, agrees: rec.agrees, signedAt: rec.signedAt,
     signature: rec.signature
   });
 }
+function canonicalOf(rec){
+  return JSON.stringify({
+    v: rec.formVersion || 2,
+    id: rec.id, treatment: rec.treatment, isTattoo: !!rec.isTattoo,
+    customer: rec.customer, procedure: rec.procedure || null, minor: rec.minor || null,
+    health: rec.health, agrees: rec.agrees.map(a=>({key:a.key, req:a.req, checked:a.checked})),
+    signedAt: rec.signedAt,
+    signature: rec.signature || '',
+    guardianSignature: rec.guardianSignature || '',
+    operatorSignature: rec.operatorSignature || '',
+    operatorConfirmType: rec.operatorConfirmType || '',
+    opinionConfirmed: !!rec.opinionConfirmed
+  });
+}
+
 function toast(msg){
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 2200);
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 2400);
 }
-function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
 /* ---------------- state ---------------- */
 const state = {
@@ -766,8 +1092,7 @@ const state = {
   draft: null,
   currentId: null,
   currentStep: 1,
-  sigDrawn: false,
-  sigStrokes: 0
+  sigs: {}
 };
 if(!Array.isArray(state.records)) state.records = [];
 
@@ -784,16 +1109,13 @@ function show(screen){
 
 /* ---------------- PIN ---------------- */
 function renderPin(){
-  const dots = $$('#pinDots .pin-dot');
-  dots.forEach((d,i)=> d.classList.toggle('on', i < state.pinInput.length));
+  $$('#pinDots .pin-dot').forEach((d,i)=> d.classList.toggle('on', i < state.pinInput.length));
 }
 function pressKey(k){
   const msg = $('#pinMsg'); msg.textContent='';
   if(k==='del'){ state.pinInput = state.pinInput.slice(0,-1); }
   else if(k==='reset'){ state.pinInput=''; }
-  else if(/^[0-9]$/.test(k)){
-    if(state.pinInput.length < 4) state.pinInput += k;
-  }
+  else if(/^[0-9]$/.test(k)){ if(state.pinInput.length < 4) state.pinInput += k; }
   renderPin();
   if(state.pinInput.length === 4){
     if(state.pinInput === String(state.settings.pin)){
@@ -818,11 +1140,9 @@ document.addEventListener('keydown', e=>{
 /* ---------------- dashboard ---------------- */
 function enterDashboard(){ renderDashboard(); show('dashboard'); }
 
-function monthKey(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'); }
 function renderDashboard(){
   const recs = state.records;
-  const now = new Date();
-  const todayStr = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(now);
+  const todayStr = todayISO();
   const monthStr = todayStr.slice(0,7);
   $('#stTotal').textContent = recs.length;
   $('#stMonth').textContent = recs.filter(r=> (r.signedAt||'').slice(0,7) === monthStr).length;
@@ -830,7 +1150,7 @@ function renderDashboard(){
     try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date(r.signedAt)) === todayStr; }catch(e){ return false; }
   }).length;
   $('#stToday').textContent = todayCount;
-  $('#todayLine').textContent = fmtKST(now.toISOString(), false).replace(/\./g,'.') + ' 기준 · 보관 기간 ' + state.settings.years + '년';
+  $('#todayLine').textContent = fmtKST(new Date().toISOString(), false) + ' 기준 · 보관 기간 ' + state.settings.years + '년';
   renderList($('#searchInput').value);
 }
 
@@ -853,12 +1173,13 @@ function renderList(q){
     return;
   }
   box.innerHTML = list.map(r=>{
-    const t = TREATMENTS[r.treatment] || {name:r.treatment, em:'📄'};
+    const t = TREATMENTS[r.treatment] || {name:r.treatmentName||r.treatment, em:'📄'};
     const initial = (r.customer?.name||'?').slice(0,1);
+    const std = (r.formVersion>=2 && r.isTattoo) ? '<span class="pill brand" style="font-size:9.5px">표준 서식</span>' : '';
     return `<button class="rec" data-id="${r.id}">
       <div class="avatar">${esc(initial)}</div>
       <div class="mid">
-        <div class="nm">${esc(r.customer?.name||'이름 없음')} <span class="pill lock">🔒 잠김</span></div>
+        <div class="nm">${esc(r.customer?.name||'이름 없음')} ${std} <span class="pill lock">🔒</span></div>
         <div class="meta">${t.em} ${esc(t.name)} · ${fmtDate(r.signedAt)} ${esc((r.customer?.phone||''))}</div>
       </div>
       <div class="right tiny muted">${esc((r.id||'').split('-').pop())}</div>
@@ -877,77 +1198,351 @@ $('#btnSettings').addEventListener('click', openSettings);
 /* ---------------- new consent flow ---------------- */
 function startNew(){
   state.draft = {
-    id:null, treatment:null,
-    customer:{ name:'', phone:'', birth:'', memo:'' },
-    health:[], agrees:[],
-    photos:[], aftercare:[], extra:[],
+    id:null, treatment:null, isTattoo:false,
+    customer:{ name:'', phone:'', birth:'', gender:'', address:'', memo:'',
+               emergency:{ name:'', phone:'', relation:'', relationEtc:'' } },
+    procedure:{ site:'', date: todayISO() },
+    minor:{ isMinor:false, guardian:{ name:'', birth:'', address:'', relation:'', phone:'' }, docs:{ id:false, guardianId:false, family:false } },
+    health:{ answers:{}, memo:'', date: todayISO(), requiresOpinion:false, opinionConfirmed:false },
+    healthList:[],
+    agrees:[],
+    aftercare:[], siteCare:[], emergency:[],
+    photos:[], history:[],
     createdAt:new Date().toISOString()
   };
-  state.currentStep = 1; state.sigDrawn=false; state.sigStrokes=0;
+  state.currentStep = 1; state.sigs = {};
   renderTreatmentGrid();
-  $('#cusName').value=''; $('#cusPhone').value=''; $('#cusBirth').value=''; $('#cusMemo').value='';
+  ['cusName','cusPhone','cusBirth','cusAddr','procSite','emName','emPhone','emRelationEtc','gdName','gdBirth','gdPhone','gdAddr','cusMemo'].forEach(id=>{
+    const el = $('#'+id); if(el) el.value='';
+  });
+  $('#cusGender').value=''; $('#emRelation').value=''; $('#gdRelation').value='';
+  $('#gdDoc1').checked=false; $('#gdDoc2').checked=false; $('#gdDoc3').checked=false;
+  $('#procDate').value = todayISO();
+  $('#emRelationEtcWrap').classList.add('hidden');
+  $('#guardianFields').classList.add('hidden');
+  $('#operatorNameCheck').checked = false;
+  $('#ownerNameInline').textContent = state.settings.operator || state.settings.owner || '원장';
   setStep(1);
   show('new');
 }
 function renderTreatmentGrid(){
   const g = $('#treatmentGrid');
   g.innerHTML = Object.entries(TREATMENTS).map(([key,t])=>`
-    <button class="tcard ${state.draft?.treatment===key?'sel':''}" data-t="${key}">
+    <button class="tcard ${t.tattoo?'std':''} ${state.draft?.treatment===key?'sel':''}" data-t="${key}">
       <div class="em">${t.em}</div>
       <div class="nm">${esc(t.name)}</div>
       <div class="tag">${esc(t.tag)} · ${esc(t.minutes)}</div>
+      ${t.tattoo?'<div class="stdtag">표준 서식</div>':''}
     </button>`).join('');
 }
 $('#treatmentGrid').addEventListener('click', e=>{
   const b = e.target.closest('.tcard'); if(!b) return;
-  state.draft.treatment = b.dataset.t;
+  const key = b.dataset.t;
+  const t = TREATMENTS[key];
+  state.draft.treatment = key;
+  state.draft.isTattoo = !!t.tattoo;
   renderTreatmentGrid();
+  $('#tattooBanner').style.display = t.tattoo ? 'block' : 'none';
+  $$('.tattoo-only').forEach(el=> el.style.display = t.tattoo ? '' : 'none');
+  $('#reqBirth').style.display = t.tattoo ? 'inline' : 'none';
+  $('#reqGender').style.display = t.tattoo ? 'inline' : 'none';
+  $('#custSub').textContent = t.tattoo
+    ? '「문신 시술 표준 지침」 [서식 제1호]에 따라 기록합니다.'
+    : '동의서에 기록되는 최소한의 정보만 받습니다.';
+  if(t.tattoo){
+    if(!$('#procSite').value) $('#procSite').value = t.site ? (t.site==='두피'?'두피 전체':t.site+' 양쪽') : '';
+    updateMinorUI();
+  }
 });
+
+function updateMinorUI(){
+  const d = state.draft; if(!d) return;
+  const minor = isMinor($('#cusBirth').value.trim());
+  d.minor.isMinor = minor;
+  $('#guardianFields').classList.toggle('hidden', !minor);
+  $('#minorNotice').style.background = minor ? 'var(--warn-soft)' : '#FDF6EF';
+  $('#minorNotice').style.borderColor = minor ? '#E9BCAD' : '#F0E2D2';
+  $('#minorNotice').innerHTML = minor
+    ? `<h4 style="color:var(--warn)">만 19세 미만 · 보호자 동의 필요</h4>
+       <div class="tiny" style="line-height:1.6">보호자(친권자·법정대리인) 정보와 서명, 신분증·가족관계증명서 사본이 필요합니다. 보호자 동의가 확인되지 않으면 시술할 수 없습니다.</div>`
+    : `<h4>보호자 동의 없는 미성년자 문신행위는 금지됩니다</h4>
+       <div class="tiny" style="line-height:1.6">만 19세 미만인 경우에만 보호자 동의서[서식 제3호]와 첨부서류가 필요합니다. 생년월일을 입력하면 자동으로 판단합니다.</div>`;
+}
+$('#cusBirth').addEventListener('input', updateMinorUI);
+$('#emRelation').addEventListener('change', e=>{
+  $('#emRelationEtcWrap').classList.toggle('hidden', e.target.value !== '기타');
+});
+
 function setStep(n){
   state.currentStep = n;
   $$('.steps .step').forEach(s=> s.classList.toggle('on', Number(s.dataset.s) <= n));
-  $('#step1').classList.toggle('hidden', n!==1);
-  $('#step2').classList.toggle('hidden', n!==2);
-  $('#step3').classList.toggle('hidden', n!==3);
+  [1,2,3,4].forEach(i=> $('#step'+i).classList.toggle('hidden', n!==i));
   window.scrollTo(0,0);
 }
+
 $('#btnStep1Next').addEventListener('click', ()=>{
   const d = state.draft;
   if(!d.treatment){ toast('받으실 시술을 먼저 선택해 주세요.'); return; }
   const name = $('#cusName').value.trim();
   const phone = $('#cusPhone').value.trim();
-  if(!name){ toast('고객명을 입력해 주세요.'); $('#cusName').focus(); return; }
+  if(!name){ toast('성명을 입력해 주세요.'); $('#cusName').focus(); return; }
   if(onlyDigits(phone).length < 9){ toast('연락처를 정확히 입력해 주세요.'); $('#cusPhone').focus(); return; }
-  d.customer = { name, phone, birth:$('#cusBirth').value.trim(), memo:$('#cusMemo').value.trim() };
+
+  d.customer = {
+    name, phone,
+    birth: $('#cusBirth').value.trim(),
+    gender: $('#cusGender').value,
+    address: $('#cusAddr').value.trim(),
+    memo: $('#cusMemo').value.trim(),
+    emergency: {
+      name: $('#emName').value.trim(),
+      phone: $('#emPhone').value.trim(),
+      relation: $('#emRelation').value,
+      relationEtc: $('#emRelationEtc').value.trim()
+    }
+  };
+  d.procedure = { site: $('#procSite').value.trim(), date: $('#procDate').value.trim() || todayISO() };
+
+  if(d.isTattoo){
+    if(!d.customer.birth){ toast('생년월일을 입력해 주세요. (표준 서식 필수)'); $('#cusBirth').focus(); return; }
+    if(!d.customer.gender){ toast('성별을 선택해 주세요.'); $('#cusGender').focus(); return; }
+    if(!d.customer.address){ toast('주소를 입력해 주세요.'); $('#cusAddr').focus(); return; }
+    if(!d.procedure.site){ toast('시술 부위를 입력해 주세요.'); $('#procSite').focus(); return; }
+    const em = d.customer.emergency;
+    if(!em.name || onlyDigits(em.phone).length < 9 || !em.relation){
+      toast('응급 시 연락처(성명·전화번호·관계)를 입력해 주세요.'); $('#emName').focus(); return;
+    }
+    if(d.minor.isMinor){
+      const g = {
+        name: $('#gdName').value.trim(),
+        birth: $('#gdBirth').value.trim(),
+        address: $('#gdAddr').value.trim(),
+        relation: $('#gdRelation').value,
+        phone: $('#gdPhone').value.trim()
+      };
+      if(!g.name || onlyDigits(g.phone).length < 9 || !g.relation){
+        toast('보호자 성명·관계·연락처를 입력해 주세요.'); $('#gdName').focus(); return;
+      }
+      d.minor.guardian = g;
+      d.minor.docs = { id:$('#gdDoc1').checked, guardianId:$('#gdDoc2').checked, family:$('#gdDoc3').checked };
+      if(!(d.minor.docs.id && d.minor.docs.guardianId && d.minor.docs.family)){
+        toast('보호자 동의에 필요한 첨부서류 3종을 확인해 주세요.'); return;
+      }
+    }
+  }
   renderStep2();
   setStep(2);
 });
 
+/* ---------------- step2 : 건강상태 ---------------- */
 function renderStep2(){
   const d = state.draft, t = TREATMENTS[d.treatment];
-  $('#tTitle2').textContent = t.name + ' 동의 항목';
-  $('#tSub2').textContent = t.sub + ' · 천천히 읽어 보시고 해당되는 항목과 동의 항목을 체크해 주세요.';
+  const isTat = !!t.tattoo;
+  $('#healthTag').textContent = isTat ? '서식 제4호 · 이용자 건강상태 확인서' : '건강 상태 확인';
+  $('#tTitle2').textContent = isTat ? '이용자 건강상태 확인서' : '건강 상태 확인';
+  $('#tSub2').textContent = isTat
+    ? '시술 전 건강상태를 확인합니다. 13개 항목 모두 답해 주세요. (「문신 시술 표준 지침」 [서식 제4호])'
+    : '해당되는 항목이 있으면 체크해 주세요. 원장님이 상담에서 다시 확인합니다.';
+  $('#tattooHealthHead').style.display = isTat ? 'block' : 'none';
+  $('#precautionSection').style.display = 'block';
+  $('#contraList').innerHTML = t.contra.map(c=>`<li>${esc(c)}</li>`).join('');
+  $('#precautionSection').querySelector('summary').textContent = isTat ? '시술 전 확인해야 할 금기사항 (표준 지침)' : '시술 전 확인해야 할 금기사항';
 
-  $('#precautionBox').innerHTML = `<h4>시술 전 꼭 확인해 주세요 (금기사항)</h4>
-    <ul>${t.contra.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
-    <div class="tiny muted" style="margin-top:8px">위 항목에 해당되면 시술이 어려울 수 있습니다. 원장님께 꼭 말씀해 주세요.</div>`;
+  if(isTat) renderHealthForm();
+  else renderBeautyHealth();
+}
 
-  $('#healthList').innerHTML = t.health.map((h,i)=>`
-    <label class="check">
-      <input type="checkbox" data-health="${i}" ${d.health.includes(h)?'checked':''}/>
+function renderHealthForm(){
+  const d = state.draft;
+  d.health.answers = d.health.answers || {};
+  const box = $('#healthList');
+  box.innerHTML = HEALTH_FORM.map((q, i)=>{
+    const a = d.health.answers[q.key] || {};
+    if(q.type === 'multi'){
+      const picked = a.picked || [];
+      return `<div class="q" data-q="${q.key}">
+        <div class="qn"><span class="no">${i+1}.</span><span>${esc(q.q)}</span></div>
+        <div class="chips" data-chips="${q.key}">
+          ${q.options.map(o=>`<button class="chip ${picked.includes(o)?'on':''}" data-opt="${esc(o)}">${esc(o)}</button>`).join('')}
+        </div>
+      </div>`;
+    }
+    const yn = a.yn || '';
+    return `<div class="q ${yn==='예'&&q.alert?'alert-on':''}" data-q="${q.key}">
+      <div class="qn"><span class="no">${i+1}.</span><span>${esc(q.q)}</span></div>
+      ${q.detail?`<div class="qx">→ ${esc(q.detail)}</div>`:''}
+      <div class="seg">
+        <button data-yn="예" class="${yn==='예'?'on':''}">예</button>
+        <button data-yn="아니오" class="${yn==='아니오'?'on':''}">아니오</button>
+      </div>
+      <input class="input qdetail ${yn==='예'&&q.detail?'':'hidden'}" data-detail="${q.key}" placeholder="${esc(q.ph||'내용을 적어 주세요')}" value="${esc(a.detail||'')}" />
+      ${q.alert?`<div class="qalert">⚠️ 의료기관 소견서 확인 후 시술 여부를 결정해야 합니다.</div>`:''}
+    </div>`;
+  }).join('');
+  renderHealthAlerts();
+}
+
+function renderHealthAlerts(){
+  const d = state.draft;
+  const box = $('#healthAlerts');
+  if(!d.isTattoo){ box.innerHTML=''; return; }
+  const ans = d.health.answers || {};
+  const hard = HEALTH_FORM.filter(q=> HARD_ALERTS.includes(q.key) && ans[q.key]?.yn === '예');
+  const soft = HEALTH_FORM.filter(q=> !HARD_ALERTS.includes(q.key) && q.type!=='multi' && ans[q.key]?.yn === '예');
+  const disease = (ans.disease?.picked||[]).filter(x=>x!=='해당없음');
+  d.health.requiresOpinion = hard.length > 0;
+
+  let html = '';
+  if(hard.length){
+    html += `<div class="alertcard" id="opinionAlert">
+      <div class="hd">⚠️ 의료기관 소견서 확인 후 시술 결정 필요</div>
+      <div class="bd">다음 항목에 '예'로 답했습니다. 「문신 시술 표준 지침」에 따라 <b>의료기관의 상담·진료를 통해 문신 시술 가능 여부에 대한 소견서를 발급받아 확인한 후</b> 시술 여부를 결정해야 합니다.</div>
+      <div class="who">${hard.map(q=>'· '+esc(q.q.replace(/\?.*$/,'?'))).join('<br/>')}</div>
+      <label class="confirmcheck">
+        <input type="checkbox" id="opinionConfirm" ${d.health.opinionConfirmed?'checked':''} />
+        <span class="t">원장 확인: 의료기관 소견서를 확인한 후 시술을 진행합니다. <span class="tiny muted" style="font-weight:400">(확인하지 않으면 다음 단계로 넘어갈 수 없습니다)</span></span>
+      </label>
+    </div>`;
+  }
+  if(soft.length || disease.length){
+    html += `<div class="softcard">📌 확인 필요: ${[...soft.map(q=>q.q.replace(/\?.*$/,'?')), ...(disease.length?['진단 질병 — '+disease.join(', ')]:[])].map(esc).join(' · ')}<br/>
+      시술 부위 상태·발열·음주 여부를 확인하고, 필요하면 시술을 연기해 주세요.</div>`;
+  }
+  box.innerHTML = html;
+  const oc = $('#opinionConfirm');
+  if(oc) oc.addEventListener('change', e=>{
+    d.health.opinionConfirmed = e.target.checked;
+  });
+}
+
+$('#healthList').addEventListener('click', e=>{
+  const chip = e.target.closest('.chip');
+  if(chip){
+    const wrap = chip.closest('[data-chips]');
+    const key = wrap.dataset.chips;
+    const opt = chip.dataset.opt;
+    const d = state.draft;
+    d.health.answers[key] = d.health.answers[key] || {};
+    let picked = d.health.answers[key].picked || [];
+    if(opt === '해당없음'){
+      picked = picked.includes('해당없음') ? [] : ['해당없음'];
+    }else{
+      picked = picked.filter(x=>x!=='해당없음');
+      picked = picked.includes(opt) ? picked.filter(x=>x!==opt) : picked.concat(opt);
+    }
+    d.health.answers[key].picked = picked;
+    $$('.chip', wrap).forEach(c=> c.classList.toggle('on', picked.includes(c.dataset.opt)));
+    renderHealthAlerts();
+    return;
+  }
+  const seg = e.target.closest('.seg button');
+  if(seg){
+    const q = seg.closest('.q');
+    const key = q.dataset.q;
+    const val = seg.dataset.yn;
+    const d = state.draft;
+    d.health.answers[key] = d.health.answers[key] || {};
+    d.health.answers[key].yn = val;
+    $$('.seg button', q).forEach(b=> b.classList.toggle('on', b.dataset.yn === val));
+    const inp = $('[data-detail]', q);
+    if(inp) inp.classList.toggle('hidden', !(val==='예'));
+    const def = HEALTH_FORM.find(x=>x.key===key);
+    q.classList.toggle('alert-on', val==='예' && !!def?.alert);
+    renderHealthAlerts();
+  }
+});
+$('#healthList').addEventListener('input', e=>{
+  const inp = e.target.closest('[data-detail]');
+  if(!inp) return;
+  const key = inp.dataset.detail;
+  state.draft.health.answers[key] = state.draft.health.answers[key] || {};
+  state.draft.health.answers[key].detail = inp.value;
+});
+$('#btnAllNo').addEventListener('click', ()=>{
+  if(!confirm("모든 항목을 '아니오'로 표시할까요? 해당되는 항목은 다시 '예'로 바꿔 주세요.")) return;
+  const d = state.draft;
+  HEALTH_FORM.forEach(q=>{
+    if(q.type === 'multi') d.health.answers[q.key] = { picked:['해당없음'] };
+    else d.health.answers[q.key] = { yn:'아니오', detail:'' };
+  });
+  renderHealthForm();
+});
+
+function renderBeautyHealth(){
+  const d = state.draft, t = TREATMENTS[d.treatment];
+  $('#healthList').innerHTML = (t.health||[]).map((h,i)=>{
+    const on = d.healthList.includes(h);
+    return `<label class="check">
+      <input type="checkbox" data-health="${i}" ${on?'checked':''}/>
       <span class="txt">${esc(h)}</span>
-    </label>`).join('');
+    </label>`;
+  }).join('');
+  $('#healthAlerts').innerHTML = '';
+}
+$('#healthList').addEventListener('change', e=>{
+  const cb = e.target.closest('input[data-health]'); if(!cb) return;
+  const idx = Number(cb.dataset.health);
+  const label = TREATMENTS[state.draft.treatment].health[idx];
+  state.draft.healthList = state.draft.healthList.filter(h=>h!==label);
+  if(cb.checked) state.draft.healthList.push(label);
+});
 
-  const common = COMMON_AGREES.map(a=>({
-    key:a.key, req:a.req, tag:a.tag,
-    title:a.title, body:a.body.replace('{years}', state.settings.years)
-  }));
-  const extras = t.extra.map((x,i)=>({
-    key:'extra'+i, req:true, tag:'필수', title:'시술 안내 확인', body:x
-  }));
-  const all = common.concat(extras);
+$('#btnStep2Back').addEventListener('click', ()=> setStep(1));
+$('#btnStep2Next').addEventListener('click', ()=>{
+  const d = state.draft;
+  if(d.isTattoo){
+    const ans = d.health.answers || {};
+    const missing = HEALTH_FORM.filter(q=> q.type==='multi'
+      ? !(ans[q.key]?.picked && ans[q.key].picked.length)
+      : !ans[q.key]?.yn);
+    if(missing.length){
+      toast(`건강상태 ${missing.length}개 항목이 남았습니다. 모두 답해 주세요.`);
+      const el = $(`.q[data-q="${missing[0].key}"]`);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    if(d.health.requiresOpinion && !d.health.opinionConfirmed){
+      toast('의료기관 소견서 확인 후 시술을 진행합니다. 원장 확인에 체크해 주세요.');
+      const el = $('#opinionConfirm');
+      if(el){ el.closest('.alertcard').scrollIntoView({behavior:'smooth', block:'center'}); }
+      return;
+    }
+  }
+  renderStep3();
+  setStep(3);
+});
+
+/* ---------------- step3 : 설명·동의 ---------------- */
+function renderStep3(){
+  const d = state.draft, t = TREATMENTS[d.treatment];
+  const isTat = !!t.tattoo;
+  $('#agreeTag').textContent = isTat ? '서식 제1호 · 문신행위 동의서' : '동의 항목';
+  $('#tTitle3').textContent = isTat ? '설명 확인 및 동의' : (t.name + ' 동의 항목');
+  $('#tSub3').textContent = isTat
+    ? '시술자에게 아래 항목의 설명을 듣고 이해한 뒤 체크해 주세요. 필수 5개에 동의해야 시술을 진행할 수 있습니다.'
+    : t.sub + ' · 천천히 읽어 보시고 동의 항목을 체크해 주세요.';
+
+  $('#careAcc').style.display = 'block';
+  $('#careList').innerHTML = (isTat ? AFTERCARE_STD : t.aftercare).map(x=>`<li>${esc(x)}</li>`).join('');
+  $('#siteCareList').innerHTML = (isTat ? (SITE_CARE[t.site]||[]) : []).map(x=>`<li>${esc(x)}</li>`).join('') || '<li>—</li>';
+  $('#emgList').innerHTML = (isTat ? EMERGENCY_SYMPTOMS : []).map(x=>`<li>${esc(x)}</li>`).join('') || '<li>—</li>';
+
+  let all;
+  if(isTat){
+    all = tattooAgrees();
+    d.siteCare = SITE_CARE[t.site] || [];
+    d.aftercare = AFTERCARE_STD.slice();
+    d.emergency = EMERGENCY_SYMPTOMS.slice();
+  }else{
+    const common = COMMON_AGREES.map(a=>({ key:a.key, req:a.req, tag:a.tag, title:a.title, body:a.body.replace('{years}', state.settings.years) }));
+    const extras = (t.extra||[]).map((x,i)=>({ key:'extra'+i, req:true, tag:'필수', title:'시술 안내 확인', body:x }));
+    all = common.concat(extras);
+    d.aftercare = (t.aftercare||[]).slice();
+  }
+  d._allAgrees = all;
   $('#agreeList').innerHTML = all.map(a=>{
-    const checked = d.agrees.some(x=>x.key===a.key && x.checked);
+    const row = d.agrees.find(x=>x.key===a.key);
+    const checked = !!(row && row.checked);
     return `<div class="check ${a.req?'':'opt'}" style="flex-direction:column; gap:6px">
       <label style="display:flex; gap:11px; align-items:flex-start; width:100%">
         <input type="checkbox" data-agree="${a.key}" ${checked?'checked':''}/>
@@ -956,10 +1551,8 @@ function renderStep2(){
         </span>
       </label>
     </div>`;
-  }).join('');
-
-  $('#aftercareList').innerHTML = t.aftercare.map(x=>`<li>${esc(x)}</li>`).join('');
-  d._allAgrees = all;
+  }).join('') + (isTat ? `<div class="legal">${esc(TATTOO_LEGAL)}</div>
+      <div class="tiny muted" style="margin-top:8px; line-height:1.5">※ ${esc(COPY_NOTICE)}</div>` : '');
 }
 
 $('#agreeList').addEventListener('change', e=>{
@@ -967,18 +1560,14 @@ $('#agreeList').addEventListener('change', e=>{
   const key = cb.dataset.agree;
   const item = (state.draft._allAgrees||[]).find(a=>a.key===key);
   state.draft.agrees = state.draft.agrees.filter(a=>a.key!==key);
-  state.draft.agrees.push({ key, title:item?item.title:key, req:!!(item&&item.req), checked: cb.checked, at:new Date().toISOString() });
-});
-$('#healthList').addEventListener('change', e=>{
-  const cb = e.target.closest('input[data-health]'); if(!cb) return;
-  const idx = Number(cb.dataset.health);
-  const label = TREATMENTS[state.draft.treatment].health[idx];
-  state.draft.health = state.draft.health.filter(h=>h.label!==label);
-  if(cb.checked) state.draft.health.push({ label, checked:true });
+  state.draft.agrees.push({
+    key, title:item?item.title:key, req:!!(item&&item.req), tag:item?item.tag:'',
+    body:item?item.body:'', checked: cb.checked, at:new Date().toISOString()
+  });
 });
 
-$('#btnStep2Back').addEventListener('click', ()=>{ setStep(1); });
-$('#btnStep2Next').addEventListener('click', ()=>{
+$('#btnStep3Back').addEventListener('click', ()=> setStep(2));
+$('#btnStep3Next').addEventListener('click', ()=>{
   const d = state.draft;
   const all = d._allAgrees || [];
   const missing = all.filter(a=>{
@@ -989,107 +1578,158 @@ $('#btnStep2Next').addEventListener('click', ()=>{
   if(missing.length){
     toast('필수 동의 항목 ' + missing.length + '개가 남았습니다.');
     const el = $(`input[data-agree="${missing[0].key}"]`);
-    if(el){ el.closest('.check').scrollIntoView({behavior:'smooth', block:'center'}); }
+    if(el) el.closest('.check').scrollIntoView({behavior:'smooth', block:'center'});
     return;
   }
-  setStep(3);
-  renderStep3();
+  renderStep4();
+  setStep(4);
 });
 
-function renderStep3(){
+/* ---------------- step4 : 서명 ---------------- */
+function renderStep4(){
   const d = state.draft, t = TREATMENTS[d.treatment];
-  $('#sumTreatment').textContent = t.name + ' · ' + t.minutes;
-  $('#sumCustomer').textContent = d.customer.name + ' (' + d.customer.phone + ')';
+  $('#sumTreatment').textContent = t.name + ' · ' + t.minutes + (d.procedure.site ? ' · ' + d.procedure.site : '');
+  $('#sumCustomer').textContent = d.customer.name + ' (' + d.customer.phone + ')'
+    + (d.isTattoo && d.customer.birth ? ' · ' + d.customer.birth : '');
   const req = (d._allAgrees||[]).filter(a=>a.req);
   const okCount = req.filter(a=> (d.agrees.find(x=>x.key===a.key)||{}).checked).length;
-  $('#sumAgree').innerHTML = `필수 동의 ${okCount}/${req.length} 완료` +
-    (d.agrees.some(a=>a.key==='photo_marketing'&&a.checked) ? ' · 홍보 사진 활용 동의(선택) 포함' : '');
-  initSignature();
+  $('#sumAgree').innerHTML = `필수 동의 ${okCount}/${req.length} 완료`
+    + (d.isTattoo ? ' · 문신행위 동의서 [서식 제1호]' : '')
+    + (d.health.requiresOpinion ? ' · <b style="color:var(--warn)">소견서 확인 완료</b>' : '');
+  $('#sigGuardianBlock').classList.toggle('hidden', !(d.isTattoo && d.minor.isMinor));
+  $('#ownerNameInline').textContent = state.settings.operator || state.settings.owner || '원장';
+  requestAnimationFrame(()=>{
+    initSigPad('user');
+    if(d.isTattoo && d.minor.isMinor) initSigPad('guardian');
+    initSigPad('operator');
+  });
 }
 
-/* ---------------- signature ---------------- */
-let sigCtx=null, sigDrawing=false, sigLast=null;
-function initSignature(){
-  const c = $('#sigCanvas');
+/* --- 서명 패드 (여러 개) --- */
+const sigState = {};
+function initSigPad(key){
+  const c = $(`canvas[data-canvas="${key}"]`);
+  if(!c) return;
   const rect = c.getBoundingClientRect();
-  if(rect.width < 10){
-    // 화면이 아직 그려지기 전이면 다음 프레임에 다시 시도
-    requestAnimationFrame(()=>{ if(state.currentStep===3) initSignature(); });
-    return;
-  }
+  if(rect.width < 10) return;
   const dpr = Math.min(window.devicePixelRatio||1, 2.5);
   c.width = Math.round(rect.width*dpr);
   c.height = Math.round(rect.height*dpr);
-  sigCtx = c.getContext('2d');
-  sigCtx.scale(dpr,dpr);
-  sigCtx.clearRect(0,0,rect.width,rect.height);
-  sigCtx.lineWidth = 2.2;
-  sigCtx.lineCap = 'round';
-  sigCtx.lineJoin = 'round';
-  sigCtx.strokeStyle = '#241F1B';
-  state.sigDrawn = false; state.sigStrokes = 0; state.sigLen = 0;
-  $('#sigHint').style.display = 'flex';
+  const ctx = c.getContext('2d');
+  ctx.scale(dpr,dpr);
+  ctx.clearRect(0,0,rect.width,rect.height);
+  ctx.lineWidth = 2.2; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle = '#241F1B';
+  sigState[key] = { ctx, drawn:false, len:0, last:null, drawing:false, canvas:c };
+  const hint = c.parentElement.querySelector('.hint');
+  if(hint) hint.style.display = 'flex';
 }
-function pos(e, c){
-  const r = c.getBoundingClientRect();
-  return { x: e.clientX - r.left, y: e.clientY - r.top };
+function bindSigPads(){
+  $$('canvas[data-canvas]').forEach(c=>{
+    const key = c.dataset.canvas;
+    const hint = c.parentElement.querySelector('.hint');
+    const getS = ()=> sigState[key];
+    c.addEventListener('pointerdown', e=>{
+      const s = getS(); if(!s) return;
+      e.preventDefault();
+      c.setPointerCapture(e.pointerId);
+      s.drawing = true; s.last = { x:e.clientX - c.getBoundingClientRect().left, y:e.clientY - c.getBoundingClientRect().top };
+      s.ctx.beginPath(); s.ctx.arc(s.last.x, s.last.y, 1.1, 0, Math.PI*2); s.ctx.fillStyle='#241F1B'; s.ctx.fill();
+      if(hint) hint.style.display = 'none';
+    });
+    c.addEventListener('pointermove', e=>{
+      const s = getS(); if(!s || !s.drawing) return;
+      e.preventDefault();
+      const r = c.getBoundingClientRect();
+      const p = { x:e.clientX - r.left, y:e.clientY - r.top };
+      s.ctx.beginPath(); s.ctx.moveTo(s.last.x, s.last.y); s.ctx.lineTo(p.x, p.y); s.ctx.stroke();
+      s.len += Math.hypot(p.x - s.last.x, p.y - s.last.y);
+      s.last = p;
+      if(s.len > 20) s.drawn = true;
+    });
+    ['pointerup','pointercancel','pointerleave'].forEach(ev=>{
+      c.addEventListener(ev, ()=>{ const s = getS(); if(s) s.drawing = false; });
+    });
+  });
 }
-(function bindSig(){
-  const c = $('#sigCanvas');
-  c.addEventListener('pointerdown', e=>{
-    if(state.currentStep!==3) return;
-    e.preventDefault();
-    c.setPointerCapture(e.pointerId);
-    sigDrawing = true;
-    sigLast = pos(e,c);
-    state.sigStrokes++;
-    $('#sigHint').style.display='none';
-    // 점 찍기
-    sigCtx.beginPath(); sigCtx.arc(sigLast.x, sigLast.y, 1.1, 0, Math.PI*2); sigCtx.fillStyle='#241F1B'; sigCtx.fill();
+bindSigPads();
+$$('.sigclear').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    const key = b.dataset.clear;
+    initSigPad(key);
+    toast('서명란을 지웠습니다. 다시 서명해 주세요.');
   });
-  c.addEventListener('pointermove', e=>{
-    if(!sigDrawing) return;
-    e.preventDefault();
-    const p = pos(e,c);
-    sigCtx.beginPath();
-    sigCtx.moveTo(sigLast.x, sigLast.y);
-    sigCtx.lineTo(p.x, p.y);
-    sigCtx.stroke();
-    state.sigLen += Math.hypot(p.x-sigLast.x, p.y-sigLast.y);
-    sigLast = p;
-    if(state.sigLen > 24) state.sigDrawn = true;
-  });
-  ['pointerup','pointercancel','pointerleave'].forEach(ev=>{
-    c.addEventListener(ev, ()=>{ sigDrawing = false; });
-  });
-})();
-$('#btnSigClear').addEventListener('click', ()=>{
-  initSignature();
-  toast('서명란을 지웠습니다. 다시 서명해 주세요.');
+});
+$('#operatorNameCheck').addEventListener('change', e=>{
+  const block = $('#sigOperatorBlock');
+  block.querySelector('.sigwrap').style.opacity = e.target.checked ? .45 : 1;
+  block.querySelector('.sigwrap').style.pointerEvents = e.target.checked ? 'none' : 'auto';
 });
 
-$('#btnStep3Back').addEventListener('click', ()=>{ setStep(2); });
+$('#btnStep4Back').addEventListener('click', ()=> setStep(3));
 
 /* ---------------- submit ---------------- */
 $('#btnSubmit').addEventListener('click', async ()=>{
   const d = state.draft;
   if(!d) return;
-  if(!state.sigDrawn || (state.sigLen||0) < 24){ toast('서명란에 이름을 서명해 주세요.'); return; }
+  const sigUser = sigState['user'];
+  if(!sigUser || !sigUser.drawn || sigUser.len < 20){
+    toast('이용자 서명란에 이름을 서명해 주세요.');
+    $('#sigUserBlock').scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  if(d.isTattoo && d.minor.isMinor){
+    const sg = sigState['guardian'];
+    if(!sg || !sg.drawn || sg.len < 20){
+      toast('보호자 서명을 받아 주세요.');
+      $('#sigGuardianBlock').scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+  }
+  const opName = $('#operatorNameCheck').checked;
+  const sigOp = sigState['operator'];
+  if(!opName && (!sigOp || !sigOp.drawn || sigOp.len < 20)){
+    toast('시술자 서명을 하거나 원장명 확인에 체크해 주세요.');
+    $('#sigOperatorBlock').scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+
   const btn = $('#btnSubmit');
   btn.disabled = true; btn.textContent = '저장 중…';
   try{
-    const sig = $('#sigCanvas').toDataURL('image/png');
     const signedAt = new Date().toISOString();
     const t = TREATMENTS[d.treatment];
     const seq = state.records.filter(r=> (r.signedAt||'').slice(0,10) === signedAt.slice(0,10)).length + 1;
     const id = 'YC-' + signedAt.slice(0,10).replace(/-/g,'') + '-' + String(seq).padStart(3,'0');
+
     const rec = {
+      formVersion: 2,
       id, treatment:d.treatment, treatmentName:t.name,
+      isTattoo: !!d.isTattoo,
       customer: d.customer,
-      health: d.health,
-      agrees: d.agrees.map(a=>({key:a.key, title:a.title, req:a.req, checked:a.checked})),
-      aftercare: t.aftercare,
-      signature: sig,
+      procedure: d.procedure,
+      minor: d.minor,
+      health: d.isTattoo ? d.health : d.healthList,
+      agrees: (d._allAgrees||[]).map(a=>{
+        const row = d.agrees.find(x=>x.key===a.key);
+        return { key:a.key, title:a.title, req:a.req, tag:a.tag, body:a.body, checked:!!(row && row.checked) };
+      }),
+      aftercare: d.aftercare || [],
+      siteCare: d.siteCare || [],
+      emergency: d.emergency || [],
+      opinionConfirmed: !!(d.isTattoo && d.health.requiresOpinion && d.health.opinionConfirmed),
+      requiresOpinion: !!(d.isTattoo && d.health.requiresOpinion),
+      signature: sigUser.canvas.toDataURL('image/png'),
+      guardianSignature: (d.isTattoo && d.minor.isMinor && sigState['guardian']?.drawn) ? sigState['guardian'].canvas.toDataURL('image/png') : '',
+      operatorSignature: opName ? '' : (sigOp ? sigOp.canvas.toDataURL('image/png') : ''),
+      operatorConfirmType: opName ? 'name' : 'sign',
+      operatorName: state.settings.operator || state.settings.owner || '',
+      business: {
+        name: state.settings.shop, owner: state.settings.owner,
+        operator: state.settings.operator || state.settings.owner,
+        license: state.settings.license, address: state.settings.address,
+        phone: state.settings.phone, years: state.settings.years
+      },
+      recordSheet: null,
       signedAt,
       locked: true,
       hashAlgo: (window.crypto && crypto.subtle) ? 'sha256' : 'fnv',
@@ -1119,118 +1759,67 @@ function openRecord(id, opts={}){
 }
 
 let docRenderToken = 0;
-async function renderDoc(rec, opts={}){
-  const token = ++docRenderToken;
-  const t = TREATMENTS[rec.treatment] || {name:rec.treatmentName||rec.treatment, em:'📄'};
-  const sigImg = `<img src="${rec.signature}" alt="서명" />`;
-  const agreeRows = (rec.agrees||[]).map(a=>{
-    const checked = !!a.checked;
-    return `<div class="agree-line ${a.req?'':'opt'}">
-      <span class="mk">${checked?'✓':'—'}</span>
-      <span class="t">${esc(a.title)} <span class="tagr" style="font-weight:700">${a.req?'필수':'선택'}</span></span>
-      <span class="tiny muted">${checked?'동의':'미동의'}</span>
+function isStandardRecord(rec){ return rec.formVersion >= 2 && rec.isTattoo; }
+
+function healthAnswerRows(rec){
+  const ans = rec.health?.answers || {};
+  return HEALTH_FORM.map((q, i)=>{
+    if(q.type === 'multi'){
+      const picked = (ans[q.key]?.picked || []);
+      const on = picked.filter(x=>x!=='해당없음');
+      return `<div class="hitem ${on.length?'yes':''}">
+        <span class="mk">${on.length?'!':'✓'}</span>
+        <span>${i+1}. ${esc(q.q)}<div class="dt">${on.length?esc(on.join(', ')):'해당없음'}</div></span>
+      </div>`;
+    }
+    const a = ans[q.key] || {};
+    const yes = a.yn === '예';
+    return `<div class="hitem ${yes?(q.alert?'yes':''):''}">
+      <span class="mk">${yes?'!':'✓'}</span>
+      <span>${i+1}. ${esc(q.q)}<div class="dt">${esc(a.yn||'미응답')}${yes&&a.detail?' — '+esc(a.detail):''}</div></span>
     </div>`;
   }).join('');
+}
 
-  const healthRows = (rec.health||[]).length
-    ? rec.health.map(h=>`<div class="agree-line"><span class="mk" style="color:var(--warn)">!</span><span class="t">${esc(h.label)}</span></div>`).join('')
-    : `<div class="agree-line"><span class="mk">✓</span><span class="t">해당되는 건강 이상 항목 없음</span></div>`;
+function sigBox(title, dataUrl){
+  if(!dataUrl) return '';
+  return `<div class="sigbox"><img src="${dataUrl}" alt="${esc(title)}" /><div class="stamp">${esc(title)}</div></div>`;
+}
 
-  const photos = (rec.photos||[]).map((p,i)=>`<div class="photo"><img src="${p.dataUrl}" alt=""><span class="lb">${esc(p.label||'사진')}</span></div>`).join('');
+function extraSections(rec){
+  const photos = (rec.photos||[]).map(p=>`<div class="photo"><img src="${p.dataUrl}" alt=""><span class="lb">${esc(p.label||'사진')}</span></div>`).join('');
   const tl = (rec.history||[]).map(h=>`<div class="tl"><div class="d">${fmtKST(h.at)}</div><div class="t"><b>${esc(h.type)}</b> · ${esc(h.text)}</div></div>`).join('');
+  return `
+  <div class="section" style="margin-top:18px">
+    <div class="doc">
+      <h4 style="margin-top:0">사진 기록 <span class="tiny muted" style="font-weight:400">(추가 전용)</span></h4>
+      <div class="photos" id="photoList">${photos || '<div class="tiny muted">아직 등록된 사진이 없습니다.</div>'}</div>
+      <div style="margin-top:12px; display:flex; gap:8px">
+        <select class="input" id="photoLabel" style="flex:0 0 110px; padding:10px">
+          <option value="시술 전">시술 전</option>
+          <option value="시술 후">시술 후</option>
+          <option value="리터치">리터치</option>
+        </select>
+        <label class="btn" style="flex:1; padding:11px; font-size:13.5px">＋ 사진 추가
+          <input type="file" id="photoInput" accept="image/*" class="hidden" />
+        </label>
+      </div>
 
-  const verified = await verifyRecord(rec);
-  if(token !== docRenderToken) return;
-
-  $('#docBody').innerHTML = `
-    <div class="doc-hero">
-      <div class="okcircle">✓</div>
-      <h2>${opts.justSubmitted ? '제출이 완료되었습니다' : '동의서'}</h2>
-      <p>${opts.justSubmitted ? '이 동의서는 서명과 함께 잠겼습니다. 내용은 수정할 수 없고, 이후 기록만 추가됩니다.' : '제출된 동의서는 수정 잠금 상태입니다.'}</p>
-      <div style="margin-top:12px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap">
-        <span class="pill lock">🔒 수정 잠금</span>
-        <span class="pill brand">서명 ${fmtKST(rec.signedAt)}</span>
+      <h4>상담 · 시술 · 사후관리 이력</h4>
+      <div class="timeline" id="timeline">${tl}</div>
+      <div class="append">
+        <select class="input" id="histType" style="flex:0 0 104px; padding:10px">
+          <option>리터치</option><option>사후관리</option><option>상담</option><option>메모</option>
+        </select>
+        <input class="input" id="histText" placeholder="내용을 적어 주세요" style="padding:10px" />
+        <button id="btnAddHist">추가</button>
       </div>
     </div>
+  </div>`;
+}
 
-    <div class="section">
-      <div class="doc">
-        <div class="doc-head">
-          <div class="shop">${esc(state.settings.shop)}</div>
-          <h3>시술 동의서</h3>
-          <div class="no">문서번호 ${esc(rec.id)}</div>
-        </div>
-
-        <div class="kv"><div class="k">고객명</div><div class="v">${esc(rec.customer?.name||'-')}</div></div>
-        <div class="kv"><div class="k">연락처</div><div class="v">${esc(rec.customer?.phone||'-')}</div></div>
-        ${rec.customer?.birth ? `<div class="kv"><div class="k">생년월일</div><div class="v">${esc(rec.customer.birth)}</div></div>` : ''}
-        <div class="kv"><div class="k">시술</div><div class="v">${t.em} ${esc(t.name)}</div></div>
-        <div class="kv"><div class="k">작성일시</div><div class="v">${fmtKST(rec.signedAt)}</div></div>
-
-        <h4>건강 상태 확인</h4>
-        ${healthRows}
-        ${rec.customer?.memo ? `<div class="notice" style="margin-top:10px"><h4>상담 메모</h4><div>${esc(rec.customer.memo)}</div></div>` : ''}
-
-        <h4>동의 항목</h4>
-        ${agreeRows}
-
-        <h4>서명</h4>
-        <div class="sigbox">
-          ${sigImg}
-          <div class="stamp">서명 일시 ${fmtKST(rec.signedAt)} (KST)</div>
-        </div>
-
-        <div class="hashbox">
-          <b>무결성 확인값(${rec.hashAlgo==='sha256'?'SHA-256':'FNV'})</b><br/>${esc(rec.hash||'')}
-        </div>
-        <div class="verify ${verified.ok?'ok':'bad'}">${verified.ok?'🔐 서명 이후 내용이 변경되지 않았습니다':'⚠️ 원본과 확인값이 일치하지 않습니다'}</div>
-      </div>
-    </div>
-
-    <div class="section" style="margin-top:18px">
-      <div class="doc">
-        <h4 style="margin-top:0">사진 기록 <span class="tiny muted" style="font-weight:400">(추가 전용)</span></h4>
-        <div class="photos" id="photoList">${photos || '<div class="tiny muted">아직 등록된 사진이 없습니다.</div>'}</div>
-        <div style="margin-top:12px; display:flex; gap:8px">
-          <select class="input" id="photoLabel" style="flex:0 0 110px; padding:10px">
-            <option value="시술 전">시술 전</option>
-            <option value="시술 후">시술 후</option>
-            <option value="리터치">리터치</option>
-          </select>
-          <label class="btn" style="flex:1; padding:11px; font-size:13.5px">＋ 사진 추가
-            <input type="file" id="photoInput" accept="image/*" class="hidden" />
-          </label>
-        </div>
-
-        <h4>상담 · 시술 · 사후관리 이력</h4>
-        <div class="timeline" id="timeline">${tl}</div>
-        <div class="append">
-          <select class="input" id="histType" style="flex:0 0 104px; padding:10px">
-            <option>리터치</option><option>사후관리</option><option>상담</option><option>메모</option>
-          </select>
-          <input class="input" id="histText" placeholder="내용을 적어 주세요" style="padding:10px" />
-          <button id="btnAddHist">추가</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="section" style="margin-top:16px; padding-bottom:10px">
-      <div class="banner" style="padding:0">
-        <div class="in">🔒 <div><b>원본은 잠겨 있습니다.</b> 서명·동의 내용은 수정되지 않고, 사진과 이력은 뒤에 추가만 됩니다. 인쇄·PDF로 보관하면 증빙 자료가 됩니다.</div></div>
-      </div>
-    </div>
-
-    <div class="footnav static">
-      <button class="btn" id="btnDocBack2">목록으로</button>
-      <button class="btn primary" id="btnPrint2">인쇄 · PDF 저장</button>
-    </div>
-  `;
-
-  $('#btnDocBack2').addEventListener('click', ()=> {
-    state.currentId=null; renderDashboard(); show('dashboard');
-  });
-  $('#btnPrint2').addEventListener('click', ()=> printRecord(rec));
-  $('#btnAddHist').addEventListener('click', ()=>{
+function bindExtraSections(rec, rerender){
+  $('#btnAddHist')?.addEventListener('click', ()=>{
     const type = $('#histType').value;
     const text = $('#histText').value.trim();
     if(!text){ toast('내용을 적어 주세요.'); return; }
@@ -1238,9 +1827,9 @@ async function renderDoc(rec, opts={}){
     rec.history.push({ at:new Date().toISOString(), type, text });
     saveRecords();
     toast('기록을 추가했습니다.');
-    renderDoc(rec);
+    rerender();
   });
-  $('#photoInput').addEventListener('change', async e=>{
+  $('#photoInput')?.addEventListener('change', async e=>{
     const f = e.target.files && e.target.files[0];
     if(!f) return;
     try{
@@ -1250,14 +1839,265 @@ async function renderDoc(rec, opts={}){
       rec.photos.push({ label:$('#photoLabel').value, dataUrl, addedAt:new Date().toISOString() });
       saveRecords();
       toast('사진을 추가했습니다.');
-      renderDoc(rec);
+      rerender();
     }catch(err){ toast('사진을 불러오지 못했습니다.'); }
   });
 }
 
+async function renderDoc(rec, opts={}){
+  const token = ++docRenderToken;
+  const verified = await verifyRecord(rec);
+  if(token !== docRenderToken) return;
+  if(isStandardRecord(rec)) renderStdDoc(rec, opts, verified);
+  else renderLegacyDoc(rec, opts, verified);
+}
+
+/* --- 표준 서식 기록 상세 --- */
+function renderStdDoc(rec, opts, verified){
+  const t = TREATMENTS[rec.treatment] || {name:rec.treatmentName||rec.treatment, em:'📄'};
+  const c = rec.customer || {};
+  const em = c.emergency || {};
+  const pr = rec.procedure || {};
+  const gm = rec.minor?.guardian || {};
+  const minor = !!rec.minor?.isMinor;
+  const agreeRows = (rec.agrees||[]).map(a=>`<div class="agree-line">
+      <span class="mk">${a.checked?'✓':'—'}</span>
+      <span class="t">${esc(a.title)} <span class="tagr" style="font-weight:700">${a.req?'필수':'선택'}</span></span>
+      <span class="tiny muted">${a.checked?'동의':'미동의'}</span>
+    </div>`).join('');
+  const rs = rec.recordSheet || {};
+
+  $('#docBody').innerHTML = `
+    <div class="doc-hero">
+      <div class="okcircle">✓</div>
+      <h2>${opts.justSubmitted ? '제출이 완료되었습니다' : '문신행위 동의서'}</h2>
+      <p>${opts.justSubmitted ? '서명과 함께 잠겼습니다. 내용은 수정할 수 없고, 기록지만 이어서 작성할 수 있습니다.' : '제출된 동의서는 수정 잠금 상태입니다.'}</p>
+      <div style="margin-top:12px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap">
+        <span class="pill lock">🔒 수정 잠금</span>
+        <span class="pill brand">표준 서식</span>
+        ${rec.requiresOpinion?'<span class="pill warn">소견서 확인</span>':''}
+        <span class="pill brand">서명 ${fmtKST(rec.signedAt,false)}</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="doc">
+        <div class="doc-head">
+          <div class="shop">${esc(rec.business?.name || state.settings.shop)}</div>
+          <h3>[서식 제1호] 문신행위 동의서</h3>
+          <div class="no">문서번호 ${esc(rec.id)}</div>
+        </div>
+
+        <h4>이용자</h4>
+        <div class="kv"><div class="k">성명</div><div class="v">${esc(c.name||'-')}</div></div>
+        <div class="kv"><div class="k">생년월일</div><div class="v">${esc(c.birth||'-')} ${c.birth?`(${esc(String(ageFrom(c.birth)??'-'))}세)`:''}</div></div>
+        <div class="kv"><div class="k">성별</div><div class="v">${esc(c.gender||'-')}</div></div>
+        <div class="kv"><div class="k">주소</div><div class="v">${esc(c.address||'-')}</div></div>
+        <div class="kv"><div class="k">연락처</div><div class="v">${esc(c.phone||'-')}</div></div>
+        <div class="kv"><div class="k">응급 연락처</div><div class="v">${esc(em.name||'-')} ${esc(em.phone||'')} ${em.relation?`(${esc(em.relation==='기타'?(em.relationEtc||'기타'):em.relation)})`:''}</div></div>
+
+        <h4>문신행위</h4>
+        <div class="kv"><div class="k">시술</div><div class="v">${t.em} ${esc(t.name)}</div></div>
+        <div class="kv"><div class="k">시술 부위</div><div class="v">${esc(pr.site||'-')}</div></div>
+        <div class="kv"><div class="k">시술(예정)일</div><div class="v">${esc(pr.date||'-')}</div></div>
+        <div class="kv"><div class="k">작성일시</div><div class="v">${fmtKST(rec.signedAt)}</div></div>
+
+        <h4>설명 확인 및 동의 (필수 5)</h4>
+        ${agreeRows}
+        <div class="legal">${esc(TATTOO_LEGAL)}</div>
+        <div class="tiny muted" style="margin-top:8px; line-height:1.5">※ ${esc(COPY_NOTICE)}</div>
+
+        <h4>서명</h4>
+        <div class="sigcols">
+          ${sigBox('이용자 서명 · '+fmtKST(rec.signedAt,false), rec.signature)}
+          ${minor ? sigBox('보호자 서명'+(gm.name?' · '+esc(gm.name):''), rec.guardianSignature) : ''}
+        </div>
+        <div class="sigbox" style="margin-top:8px">
+          ${rec.operatorSignature ? `<img src="${rec.operatorSignature}" alt="시술자 서명" />` : `<div style="font-size:15px; font-weight:700; padding:20px 0">${esc(rec.operatorName||'원장')} <span class="tiny muted" style="font-weight:400">(원장명 확인)</span></div>`}
+          <div class="stamp">시술자 ${esc(rec.business?.operator || rec.operatorName || '')} · ${fmtKST(rec.signedAt,false)}</div>
+        </div>
+
+        <div class="hashbox"><b>무결성 확인값(${rec.hashAlgo==='sha256'?'SHA-256':'FNV'})</b><br/>${esc(rec.hash||'')}</div>
+        <div class="verify ${verified.ok?'ok':'bad'}">${verified.ok?'🔐 서명 이후 내용이 변경되지 않았습니다':'⚠️ 원본과 확인값이 일치하지 않습니다'}</div>
+      </div>
+    </div>
+
+    ${minor ? `
+    <div class="section" style="margin-top:18px">
+      <div class="doc">
+        <h4 style="margin-top:0">[서식 제3호] 미성년자 문신행위 동의서</h4>
+        <div class="kv"><div class="k">미성년자</div><div class="v">${esc(c.name||'-')} · ${esc(c.birth||'-')}</div></div>
+        <div class="kv"><div class="k">보호자</div><div class="v">${esc(gm.name||'-')} (${esc(gm.relation||'-')}) · ${esc(gm.phone||'')}</div></div>
+        <div class="kv"><div class="k">관계 확인</div><div class="v">${rec.minor?.docs ? [rec.minor.docs.id?'미성년자 신분증':null, rec.minor.docs.guardianId?'보호자 신분증':null, rec.minor.docs.family?'가족관계증명서':null].filter(Boolean).map(esc).join(' · ') : '-'}</div></div>
+        <div class="legal">${esc(GUARDIAN_LEGAL)}</div>
+      </div>
+    </div>`:''}
+
+    <div class="section" style="margin-top:18px">
+      <div class="doc">
+        <h4 style="margin-top:0">[서식 제4호] 이용자 건강상태 확인서</h4>
+        ${rec.requiresOpinion ? `<div class="alertcard" style="margin-top:4px">
+          <div class="hd">⚠️ 의료기관 소견서 확인 후 시술</div>
+          <div class="bd">소견서 확인: <b>${rec.opinionConfirmed?'확인 완료':'미확인'}</b></div>
+        </div>`:''}
+        <div style="margin-top:10px">${healthAnswerRows(rec)}</div>        ${c.memo?`<div class="notice" style="margin-top:10px"><h4>상담 메모</h4><div class="small">${esc(c.memo)}</div></div>`:''}
+        <div class="legal" style="margin-top:10px">본인은 위 내용을 사실대로 기재하였으며, 건강상의 이유로 시술이 거부 또는 중단될 수 있음을 이해하였습니다.</div>
+      </div>
+    </div>
+
+    <div class="section" style="margin-top:18px">
+      <div class="doc">
+        <h4 style="margin-top:0">[서식 제2호] 문신행위 기록지 <span class="tiny muted" style="font-weight:400">(원장 작성)</span></h4>
+        <div class="kv"><div class="k">문신업소</div><div class="v">${esc(rec.business?.name||'')}</div></div>
+        <div class="kv"><div class="k">대표자</div><div class="v">${esc(rec.business?.owner||'')}</div></div>
+        <div class="kv"><div class="k">시술자</div><div class="v">${esc(rec.business?.operator||'')} ${rec.business?.license?`· ${esc(rec.business.license)}`:'· <span style="color:var(--warn)">면허번호 미입력(설정)</span>'}</div></div>
+        <details class="acc" ${rec.recordSheet?'':'open'} style="margin-top:8px">
+        <summary>${rec.recordSheet?'시술 정보 · 작성 완료 (수정 가능)':'시술 정보 입력 — 바늘 · 일반의약품 · 염료'}</summary>
+        <div class="rform" style="margin:0 10px 10px; border:0; padding:0; background:transparent">
+          <div class="rhead"><b>시술 정보</b><span class="tiny muted">${rec.recordSheet?'작성 완료':'미작성'}</span></div>          <div class="rgroup">
+            <div class="gt">시술 범위</div>
+            <div class="r2">
+              <label>가로(cm)<input id="rs_w" inputmode="decimal" value="${esc(rs.w||'')}" /></label>
+              <label>세로(cm)<input id="rs_h" inputmode="decimal" value="${esc(rs.h||'')}" /></label>
+            </div>
+          </div>
+          ${['needle','med','ink'].map((kind, ki)=>{
+            const meta = {
+              needle:{ title:'바늘', labels:[['maker','제조사'],['name','제품명'],['type','종류']] },
+              med:{ title:'일반의약품', labels:[['maker','제조사'],['name','제품명'],['lot','제조번호']] },
+              ink:{ title:'염료', labels:[['color','색상'],['maker','제조사'],['name','제품명'],['lot','제조번호'],['amount','사용량(mL)']] }
+            }[kind];
+            return `<div class="rgroup">
+              <div class="gt">${meta.title}</div>
+              ${[1,2,3].map(n=>{
+                const row = (rs[kind]||[])[n-1] || {};
+                return `<div class="ritem">
+                  <div class="rh">${meta.title}${kind==='ink'?' — 색상'+n:' '+n}</div>
+                  <div class="r2">
+                    ${meta.labels.map(([f,lab])=>`<label>${lab}<input data-rs="${kind}${n}_${f}" value="${esc(row[f]||'')}" /></label>`).join('')}
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>`;
+          }).join('')}
+          <div class="tiny muted" style="margin-top:8px; line-height:1.5">염료는 희석·혼합 시 원액 기준으로 사용량을 적습니다. 「문신사법」 제18조에 따라 기록·보관합니다.</div>
+          <button class="btn" id="btnSaveSheet" style="margin-top:10px">기록지 저장</button>
+        </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="section" style="margin-top:18px">
+      <div class="doc">
+        <h4 style="margin-top:0">사후관리 안내문 <span class="tiny muted" style="font-weight:400">(이용자 제공)</span></h4>
+        <div class="tiny" style="font-weight:800; color:var(--accent-deep); margin:6px 0 4px">공통 9항목</div>
+        ${(rec.aftercare||[]).map((x,i)=>`<div class="agree-line"><span class="mk">${i+1}</span><span class="t">${esc(x)}</span></div>`).join('')}
+        <div class="tiny" style="font-weight:800; color:var(--accent-deep); margin:12px 0 4px">부위별 권고사항</div>
+        ${(rec.siteCare||[]).map(x=>`<div class="agree-line"><span class="mk">·</span><span class="t">${esc(x)}</span></div>`).join('') || '<div class="tiny muted">—</div>'}
+        <div class="tiny" style="font-weight:800; color:var(--warn); margin:12px 0 4px">의료기관 즉시 방문 증상</div>
+        ${(rec.emergency||[]).map(x=>`<div class="agree-line"><span class="mk" style="color:var(--warn)">!</span><span class="t">${esc(x)}</span></div>`).join('') || '<div class="tiny muted">—</div>'}
+      </div>
+    </div>
+
+    ${extraSections(rec)}
+
+    <div class="section" style="margin-top:16px; padding-bottom:10px">
+      <div class="banner" style="padding:0">
+        <div class="in">🔒 <div><b>원본은 잠겨 있습니다.</b> 서명·동의 내용은 수정되지 않고, 기록지·사진·이력은 뒤에 추가만 됩니다. 인쇄·PDF로 보관하면 5년 보관·증빙 자료가 됩니다.</div></div>
+      </div>
+    </div>
+
+    <div class="footnav static">
+      <button class="btn" id="btnDocBack2">목록으로</button>
+      <button class="btn primary" id="btnPrint2">인쇄 · PDF 저장</button>
+    </div>
+  `;
+
+  $('#btnDocBack2').addEventListener('click', ()=>{ state.currentId=null; renderDashboard(); show('dashboard'); });
+  $('#btnPrint2').addEventListener('click', ()=> printRecord(rec));
+  $('#btnSaveSheet').addEventListener('click', async ()=>{
+    const sheet = { w:$('#rs_w').value.trim(), h:$('#rs_h').value.trim(), needle:[], med:[], ink:[], at:new Date().toISOString() };
+    ['needle','med','ink'].forEach(kind=>{
+      for(let n=1;n<=3;n++){
+        const row = {};
+        $$(`[data-rs^="${kind}${n}_"]`).forEach(inp=>{
+          row[inp.dataset.rs.split('_')[1]] = inp.value.trim();
+        });
+        if(Object.values(row).some(v=>v)) sheet[kind].push(row); else sheet[kind].push(row);
+      }
+    });
+    rec.recordSheet = sheet;
+    rec.recordSheetHash = await sha256(JSON.stringify([rec.id, sheet]));
+    rec.history = rec.history || [];
+    rec.history.push({ at:new Date().toISOString(), type:'기록지', text:'문신행위 기록지 저장' });
+    saveRecords();
+    toast('기록지를 저장했습니다.');
+    renderDoc(rec);
+  });
+  bindExtraSections(rec, ()=> renderDoc(rec));
+}
+
+/* --- 기존(미용) 기록 상세 --- */
+function renderLegacyDoc(rec, opts, verified){
+  const t = TREATMENTS[rec.treatment] || {name:rec.treatmentName||rec.treatment, em:'📄'};
+  const agreeRows = (rec.agrees||[]).map(a=>`<div class="agree-line ${a.req?'':'opt'}">
+      <span class="mk">${a.checked?'✓':'—'}</span>
+      <span class="t">${esc(a.title)} <span class="tagr" style="font-weight:700">${a.req?'필수':'선택'}</span></span>
+      <span class="tiny muted">${a.checked?'동의':'미동의'}</span>
+    </div>`).join('');
+  const healthRows = (rec.health||[]).length
+    ? rec.health.map(h=>`<div class="agree-line"><span class="mk" style="color:var(--warn)">!</span><span class="t">${esc(h.label||h)}</span></div>`).join('')
+    : `<div class="agree-line"><span class="mk">✓</span><span class="t">해당되는 건강 이상 항목 없음</span></div>`;
+
+  $('#docBody').innerHTML = `
+    <div class="doc-hero">
+      <div class="okcircle">✓</div>
+      <h2>${opts.justSubmitted ? '제출이 완료되었습니다' : '시술 동의서'}</h2>
+      <p>제출된 동의서는 수정 잠금 상태입니다.</p>
+      <div style="margin-top:12px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap">
+        <span class="pill lock">🔒 수정 잠금</span>
+        <span class="pill brand">서명 ${fmtKST(rec.signedAt,false)}</span>
+      </div>
+    </div>
+    <div class="section">
+      <div class="doc">
+        <div class="doc-head">
+          <div class="shop">${esc(state.settings.shop)}</div>
+          <h3>시술 동의서</h3>
+          <div class="no">문서번호 ${esc(rec.id)}</div>
+        </div>
+        <div class="kv"><div class="k">고객명</div><div class="v">${esc(rec.customer?.name||'-')}</div></div>
+        <div class="kv"><div class="k">연락처</div><div class="v">${esc(rec.customer?.phone||'-')}</div></div>
+        ${rec.customer?.birth?`<div class="kv"><div class="k">생년월일</div><div class="v">${esc(rec.customer.birth)}</div></div>`:''}
+        <div class="kv"><div class="k">시술</div><div class="v">${t.em} ${esc(t.name)}</div></div>
+        <div class="kv"><div class="k">작성일시</div><div class="v">${fmtKST(rec.signedAt)}</div></div>
+        <h4>건강 상태 확인</h4>
+        ${healthRows}
+        ${rec.customer?.memo?`<div class="notice" style="margin-top:10px"><h4>상담 메모</h4><div class="small">${esc(rec.customer.memo)}</div></div>`:''}
+        <h4>동의 항목</h4>
+        ${agreeRows}
+        <h4>서명</h4>
+        <div class="sigbox"><img src="${rec.signature}" alt="서명" /><div class="stamp">서명 일시 ${fmtKST(rec.signedAt)} (KST)</div></div>
+        <div class="hashbox"><b>무결성 확인값(${rec.hashAlgo==='sha256'?'SHA-256':'FNV'})</b><br/>${esc(rec.hash||'')}</div>
+        <div class="verify ${verified.ok?'ok':'bad'}">${verified.ok?'🔐 서명 이후 내용이 변경되지 않았습니다':'⚠️ 원본과 확인값이 일치하지 않습니다'}</div>
+      </div>
+    </div>
+    ${extraSections(rec)}
+    <div class="section" style="margin-top:16px; padding-bottom:10px">
+      <div class="banner" style="padding:0"><div class="in">🔒 <div><b>원본은 잠겨 있습니다.</b> 사진과 이력은 뒤에 추가만 됩니다. 인쇄·PDF로 보관하면 증빙 자료가 됩니다.</div></div></div>
+    </div>
+    <div class="footnav static">
+      <button class="btn" id="btnDocBack2">목록으로</button>
+      <button class="btn primary" id="btnPrint2">인쇄 · PDF 저장</button>
+    </div>`;
+  $('#btnDocBack2').addEventListener('click', ()=>{ state.currentId=null; renderDashboard(); show('dashboard'); });
+  $('#btnPrint2').addEventListener('click', ()=> printRecord(rec));
+  bindExtraSections(rec, ()=> renderDoc(rec));
+}
+
 async function verifyRecord(rec){
   if(!rec.hash) return {ok:false};
-  const h = await sha256(canonicalOf(rec));
+  const h = await sha256(rec.formVersion>=2 ? canonicalOf(rec) : canonicalLegacy(rec));
   return { ok: h === rec.hash };
 }
 
@@ -1286,17 +2126,208 @@ function shrinkImage(file, maxSide=900, quality=0.72){
 
 /* ---------------- print / PDF ---------------- */
 function printRecord(rec){
+  $('#print-area').innerHTML = isStandardRecord(rec) ? stdPrintHTML(rec) : legacyPrintHTML(rec);
+  window.print();
+}
+
+function pTable(rows){
+  return `<table>${rows.map(r=>`<tr>${r.map(([tag, txt, span])=>`<${tag}${span?` colspan="${span}"`:''}>${txt}</${tag}>`).join('')}</tr>`).join('')}</table>`;
+}
+function pHdr(title, formLabel, no){
+  return `<div class="p-head"><div class="l">${esc(title)}</div><div class="r">${esc(formLabel||'')}</div></div>
+    <div class="p-no">문서번호 ${esc(no||'')}</div>`;
+}
+
+function stdPrintHTML(rec){
+  const t = TREATMENTS[rec.treatment] || {name:rec.treatmentName||rec.treatment};
+  const c = rec.customer || {};
+  const em = c.emergency || {};
+  const pr = rec.procedure || {};
+  const b = rec.business || {};
+  const gm = rec.minor?.guardian || {};
+  const minor = !!rec.minor?.isMinor;
+  const rs = rec.recordSheet || {};
+  const rel = em.relation === '기타' ? (em.relationEtc || '기타') : (em.relation || '');
+
+  const agreeItems = (rec.agrees||[]).filter(a=>a.req).map((a,i)=>
+    `<div class="li"><span class="mk">${a.checked?'☑':'☐'}</span>${i+1}. ${esc(a.title)}</div>`).join('');
+  const optItems = (rec.agrees||[]).filter(a=>!a.req).map(a=>
+    `<div class="li"><span class="mk">${a.checked?'☑':'☐'}</span>${esc(a.title)} (선택)</div>`).join('');
+
+  const healthRows = HEALTH_FORM.map((q,i)=>{
+    const ans = rec.health?.answers || {};
+    if(q.type==='multi'){
+      const picked = (ans[q.key]?.picked||[]);
+      return `<tr><td style="width:22px">${i+1}</td><td>${esc(q.q)}</td><td style="width:150px">${picked.length?esc(picked.join(', ')):'미응답'}</td></tr>`;
+    }
+    const a = ans[q.key] || {};
+    const yes = a.yn === '예';
+    return `<tr><td style="width:22px">${i+1}</td><td>${esc(q.q)}</td><td style="width:150px">${yes?'☑ 예':'☐ 아니오'}${yes&&a.detail?`<br/><span style="font-size:8.5px">${esc(a.detail)}</span>`:''}${yes&&q.alert?'<br/><b style="font-size:8.5px">※ 소견서 확인 필요</b>':''}</td></tr>`;
+  }).join('');
+
+  const sheetRows = (kind, labels)=>{
+    return [1,2,3].map(n=>{
+      const row = (rs[kind]||[])[n-1] || {};
+      const first = labels[0];
+      const val0 = row[first[0]] || (kind==='ink' ? ('색상'+n) : (kind==='needle'?'바늘'+n:'일반의약품'+n));
+      return `<tr><td>${esc(val0)}</td>${labels.slice(1).map(([f])=>`<td>${esc(row[f]||'')}</td>`).join('')}</tr>`;
+    }).join('');
+  };
+
+  return `
+  <div class="p-doc">
+    <div class="p-page">
+      ${pHdr(b.name||'', '[서식 제1호] 문신행위 동의서', rec.id)}
+      ${(b.address||b.phone)?`<div class="p-sub">${esc(b.address||'')}${b.phone?` · ${esc(b.phone)}`:''}</div>`:''}
+      <h1 style="margin-top:8px">문 신 행 위 동 의 서</h1>
+
+      <table>
+        <tr><th>성명</th><td>${esc(c.name||'')}</td><th>생년월일</th><td>${esc(c.birth||'')}</td></tr>
+        <tr><th>성별</th><td>${esc(c.gender||'')}</td><th>연락처</th><td>${esc(c.phone||'')}</td></tr>
+        <tr><th>주소</th><td colspan="3">${esc(c.address||'')}</td></tr>
+        <tr><th>응급 시<br/>연락처</th><td colspan="3">성명 ${esc(em.name||'')} · 전화 ${esc(em.phone||'')} · 관계 ${esc(rel)}</td></tr>
+        <tr><th>시술부위</th><td>${esc(pr.site||'')}</td><th>시술(예정)일</th><td>${esc(pr.date||'')}</td></tr>
+      </table>
+
+      <div class="li" style="margin-top:7px">본 동의서는 문신행위로 인하여 발생할 수 있는 부작용, 후유증, 사후관리 방법 및 유의사항 등을 안내하고 이용자의 자발적인 동의를 얻기 위한 것입니다.</div>
+      <div class="li">※ 다음 각 항목에 대해 시술자로부터 설명을 들은 후 본인이 충분히 이해하였다고 판단되면 [ ]란에 체크[√]하시기 바랍니다.</div>
+      <h2>설명 확인 및 동의</h2>
+      ${agreeItems}
+      ${optItems}
+      <div class="li" style="margin-top:5px">※ ${esc(COPY_NOTICE)}</div>
+      <div class="p-warn" style="margin-top:8px">${esc(TATTOO_LEGAL)}</div>
+
+      <div style="text-align:right; font-size:9.5px; margin-top:10px">${fmtDate(rec.signedAt)}</div>
+      <div class="sigrow">
+        <div style="flex:1">이용자(서명) <div class="sigimg"><img src="${rec.signature||''}" alt="이용자 서명" /></div></div>
+        ${minor?`<div style="flex:1">보호자(서명) <div class="sigimg"><img src="${rec.guardianSignature||''}" alt="보호자 서명" /></div></div>`:''}
+        <div style="flex:1">시술자(서명 또는 인) <div class="sigimg">${rec.operatorSignature?`<img src="${rec.operatorSignature}" alt="시술자 서명" />`:`<div style="height:64px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700">${esc(rec.operatorName||b.operator||'')} (원장명 확인)</div>`}</div></div>
+      </div>
+      <div class="p-meta">문서번호 ${esc(rec.id)} · 서명 일시 ${fmtKST(rec.signedAt)} (KST) · 무결성 확인값(${rec.hashAlgo}): ${esc(rec.hash||'')}</div>
+    </div>
+
+    <div class="p-page">
+      ${pHdr(b.name||'', '[서식 제4호] 이용자 건강상태 확인서', rec.id)}
+      <table>
+        <tr><th>성명</th><td>${esc(c.name||'')}</td><th>성별</th><td>${esc(c.gender||'')}</td><th>생년월일</th><td>${esc(c.birth||'')}</td></tr>
+        <tr><th>시술부위</th><td>${esc(pr.site||'')}</td><th>시술(예정)일</th><td colspan="3">${esc(pr.date||'')}</td></tr>
+        <tr><th>응급 시 연락처</th><td colspan="5">성명 ${esc(em.name||'')} · 전화 ${esc(em.phone||'')} · 관계 ${esc(rel)}</td></tr>
+      </table>
+      <h2>이용자 확인사항</h2>
+      <table>
+        <tr><th style="width:22px">No</th><th>확인 항목</th><th style="width:150px">응답</th></tr>
+        ${healthRows}
+      </table>
+      ${rec.requiresOpinion?`<div class="p-warn">※ 의료기관 소견서 확인 후 시술 여부 결정 (소견서 확인: ${rec.opinionConfirmed?'완료':'미확인'})</div>`:''}
+      ${c.memo?`<div class="li" style="margin-top:6px">건강상태 및 특이사항: ${esc(c.memo)}</div>`:''}
+      <div class="li" style="margin-top:6px">본인은 위 내용을 사실대로 기재하였으며, 건강상의 이유로 시술이 거부 또는 중단될 수 있음을 이해하였습니다.</div>
+      <div style="text-align:right; font-size:9.5px; margin-top:8px">${fmtDate(rec.signedAt)}</div>
+      <div class="sigrow">
+        <div style="flex:1">이용자(서명) <div class="sigimg"><img src="${rec.signature||''}" alt="이용자 서명" /></div></div>
+        <div style="flex:1">시술자(서명 또는 인) <div class="sigimg">${rec.operatorSignature?`<img src="${rec.operatorSignature}" alt="시술자 서명" />`:`<div style="height:64px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700">${esc(rec.operatorName||b.operator||'')} (원장명 확인)</div>`}</div></div>
+      </div>
+    </div>
+
+    <div class="p-page">
+      ${pHdr(b.name||'', '[서식 제2호] 문신행위 기록지', rec.id)}
+      <h2>1. 문신업소 정보</h2>
+      <table>
+        <tr><th>명칭(상호)</th><td>${esc(b.name||'')}</td><th>대표자 성명</th><td>${esc(b.owner||'')}</td></tr>
+        <tr><th>시술자</th><td>${esc(b.operator||'')}</td><th>면허번호</th><td>${b.license?esc(b.license):'<span style="font-size:8px">미입력 · 설정에서 입력 (미취득 시 임시개설등록번호)</span>'}</td></tr>
+        <tr><th>주소</th><td colspan="3">${esc(b.address||'')} ${b.phone?`· ${esc(b.phone)}`:''}</td></tr>
+      </table>
+      <h2>2. 이용자 정보</h2>
+      <table>
+        <tr><th>성명</th><td>${esc(c.name||'')}</td><th>성별</th><td>${esc(c.gender||'')}</td></tr>
+        <tr><th>생년월일</th><td>${esc(c.birth||'')}</td><th>전화번호</th><td>${esc(c.phone||'')}</td></tr>
+        <tr><th>주소</th><td colspan="3">${esc(c.address||'')}</td></tr>
+        <tr><th>건강상태 및<br/>특이사항</th><td colspan="3">${esc(healthSummary(rec))}</td></tr>
+      </table>
+      <h2>3. 시술 정보</h2>
+      <table>
+        <tr><th>시술일</th><td>${esc(pr.date||fmtDate(rec.signedAt))}</td><th>시술 부위</th><td>${esc(pr.site||'')}</td></tr>
+        <tr><th>범위(가로×세로)</th><td colspan="3">${esc(rs.w||'')} cm × ${esc(rs.h||'')} cm</td></tr>
+      </table>
+      <table style="margin-top:6px">
+        <tr><th style="width:60px">바늘</th><th>제조사</th><th>제품명</th><th>종류</th></tr>
+        ${[1,2,3].map(n=>{const r=(rs.needle||[])[n-1]||{};return `<tr><td>바늘${n}</td><td>${esc(r.maker||'')}</td><td>${esc(r.name||'')}</td><td>${esc(r.type||'')}</td></tr>`;}).join('')}
+      </table>
+      <table style="margin-top:6px">
+        <tr><th style="width:60px">일반의약품</th><th>제조사</th><th>제품명</th><th>제조번호</th></tr>
+        ${[1,2,3].map(n=>{const r=(rs.med||[])[n-1]||{};return `<tr><td>${n}</td><td>${esc(r.maker||'')}</td><td>${esc(r.name||'')}</td><td>${esc(r.lot||'')}</td></tr>`;}).join('')}
+      </table>
+      <table style="margin-top:6px">
+        <tr><th style="width:60px">염료</th><th>색상</th><th>제조사</th><th>제품명</th><th>제조번호</th><th>사용량(mL)</th></tr>
+        ${[1,2,3].map(n=>{const r=(rs.ink||[])[n-1]||{};return `<tr><td>${n}</td><td>${esc(r.color||'')}</td><td>${esc(r.maker||'')}</td><td>${esc(r.name||'')}</td><td>${esc(r.lot||'')}</td><td>${esc(r.amount||'')}</td></tr>`;}).join('')}
+      </table>
+      <div class="li" style="margin-top:4px">* 희석 또는 혼합 시 원액 기준으로 사용량 기재</div>
+      <div class="li" style="margin-top:6px">「문신사법」 제18조에 따라 위와 같이 문신행위 내용을 기록하였으며, 기재된 사항이 실제 시술 내용과 일치함을 확인합니다.</div>
+      <div style="text-align:right; font-size:9.5px; margin-top:8px">${fmtDate(rs.at||rec.signedAt)}</div>
+      <div class="sigrow">
+        <div style="flex:1">대표자 성명 <div class="sigimg"><div style="height:64px"></div></div></div>
+        <div style="flex:1">시술자 성명 <div class="sigimg">${rec.operatorSignature?`<img src="${rec.operatorSignature}" alt="시술자 서명" />`:`<div style="height:64px; display:flex; align-items:center; justify-content:center; font-size:11px">${esc(rec.operatorName||b.operator||'')}</div>`}</div></div>
+      </div>
+    </div>
+
+    <div class="p-page">
+      ${pHdr(b.name||'', minor?'[서식 제3호] 미성년자 문신행위 동의서 · 사후관리 안내문':'사후관리 안내문', rec.id)}
+      ${minor?`
+      <h2>미성년자 문신행위 동의서 [서식 제3호]</h2>
+      <table>
+        <tr><th>미성년자</th><td>${esc(c.name||'')} · ${esc(c.birth||'')} · ${esc(c.gender||'')}</td><th>연락처</th><td>${esc(c.phone||'')}</td></tr>
+        <tr><th>보호자</th><td>${esc(gm.name||'')} (${esc(gm.relation||'')})</td><th>연락처</th><td>${esc(gm.phone||'')}</td></tr>
+        <tr><th>보호자 주소</th><td colspan="3">${esc(gm.address||c.address||'')}</td></tr>
+        <tr><th>시술부위</th><td>${esc(pr.site||'')}</td><th>시술(예정)일</th><td>${esc(pr.date||'')}</td></tr>
+      </table>
+      <div class="p-warn">${esc(GUARDIAN_LEGAL)}</div>
+      <div class="li" style="margin-top:5px">첨부서류: ① 미성년자 신분증 사본 ${rec.minor?.docs?.id?'☑':'☐'} ② 보호자 신분증 사본 ${rec.minor?.docs?.guardianId?'☑':'☐'} ③ 가족관계증명서 등 ${rec.minor?.docs?.family?'☑':'☐'}</div>
+      <div class="sigrow">
+        <div style="flex:1">미성년자(서명) <div class="sigimg"><img src="${rec.signature||''}" alt="미성년자 서명" /></div></div>
+        <div style="flex:1">보호자(서명) <div class="sigimg"><img src="${rec.guardianSignature||''}" alt="보호자 서명" /></div></div>
+        <div style="flex:1">시술자(서명) <div class="sigimg">${rec.operatorSignature?`<img src="${rec.operatorSignature}" alt="시술자 서명" />`:`<div style="height:64px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700">${esc(rec.operatorName||'')} (원장명 확인)</div>`}</div></div>
+      </div>`:''}
+
+      <h2>사후관리 안내 (이용자 제공)</h2>
+      <ul class="p-ul">
+        ${(rec.aftercare||AFTERCARE_STD).map(x=>`<li>${esc(x)}</li>`).join('')}
+      </ul>
+      <h2>부위별 권고사항</h2>
+      <ul class="p-ul">${(rec.siteCare||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      <h2>의료기관 즉시 방문 증상</h2>
+      <ul class="p-ul">${(rec.emergency||EMERGENCY_SYMPTOMS).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="li" style="margin-top:8px">이상반응·감염이 의심되면 즉시 가까운 의료기관에서 진료를 받으시고, 매장( ${esc(b.phone||'')} )으로도 알려 주세요.</div>
+      <div class="p-meta">이 안내문은 ${esc(b.name||'')}에서 ${fmtDate(rec.signedAt)} 발급되었습니다. 문신 시술 기록은 「문신사법」에 따라 5년간 보관됩니다.</div>
+    </div>
+  </div>`;
+}
+
+function healthSummary(rec){
+  const ans = rec.health?.answers || {};
+  const parts = [];
+  HEALTH_FORM.forEach((q,i)=>{
+    if(q.type==='multi'){
+      const picked = (ans[q.key]?.picked||[]).filter(x=>x!=='해당없음');
+      if(picked.length) parts.push(`진단질병: ${picked.join(', ')}`);
+      return;
+    }
+    const a = ans[q.key] || {};
+    if(a.yn === '예') parts.push(`${q.key==='blood'?'혈액매개감염병':q.key==='neuro'?'뇌신경계':q.key==='meds'?'복용약':q.q.replace(/\?.*$/,'')}: 예${a.detail?`(${a.detail})`:''}`);
+  });
+  if(rec.requiresOpinion) parts.push(`의료기관 소견서 확인 ${rec.opinionConfirmed?'완료':'미확인'}`);
+  if(rec.customer?.memo) parts.push(rec.customer.memo);
+  return parts.join(' / ') || '특이사항 없음';
+}
+
+function legacyPrintHTML(rec){
   const t = TREATMENTS[rec.treatment] || {name:rec.treatmentName||rec.treatment};
   const ag = (rec.agrees||[]).map(a=>`<div class="li"><span class="mk">${a.checked?'☑':'☐'}</span>${esc(a.title)} (${a.req?'필수':'선택'}) — ${a.checked?'동의':'미동의'}</div>`).join('');
   const hc = (rec.health||[]).length
-    ? rec.health.map(h=>`<div class="li"><span class="mk">☑</span>${esc(h.label)}</div>`).join('')
+    ? rec.health.map(h=>`<div class="li"><span class="mk">☑</span>${esc(h.label||h)}</div>`).join('')
     : `<div class="li"><span class="mk">☐</span>해당 없음</div>`;
   const care = (rec.aftercare||[]).map(x=>`<div class="li">· ${esc(x)}</div>`).join('');
   const hist = (rec.history||[]).map(h=>`<div class="li">${fmtKST(h.at,false)} · ${esc(h.type)} · ${esc(h.text)}</div>`).join('');
   const photos = (rec.photos||[]).map(p=>`<img src="${p.dataUrl}" style="width:78px;height:78px;object-fit:cover;border:1px solid #999;margin-right:6px" />`).join('');
-
-  $('#print-area').innerHTML = `
-    <div class="p-doc">
+  return `<div class="p-doc">
       <h1>${esc(state.settings.shop)}</h1>
       <div class="p-sub">시술 동의서 · 상담기록</div>
       <div class="p-no">문서번호 ${esc(rec.id)} / 발행 ${fmtKST(rec.signedAt)} (KST)</div>
@@ -1311,32 +2342,38 @@ function printRecord(rec){
       ${hist?`<h2>이력</h2>${hist}`:''}
       ${photos?`<h2>사진</h2><div>${photos}</div>`:''}
       <div class="sigrow">
-        <div class="sigimg"><img src="${rec.signature}" alt="서명" /><div style="font-size:9px">고객 서명</div></div>
+        <div class="sigimg"><img src="${rec.signature||''}" alt="서명" /><div style="font-size:9px">고객 서명</div></div>
         <div style="font-size:9.5px">
           서명 일시: ${fmtKST(rec.signedAt)} (KST)<br/>
           작성자: ${esc(state.settings.owner)} (${esc(state.settings.shop)})<br/>
           보관 기간: 시술일로부터 ${esc(state.settings.years)}년
         </div>
       </div>
-      <div class="p-meta">무결성 확인값(${rec.hashAlgo}): ${esc(rec.hash||'')} · 이 값이 문서 내용과 함께 보관되면 서명 이후 위변조 여부를 확인할 수 있습니다.</div>
+      <div class="p-meta">무결성 확인값(${rec.hashAlgo}): ${esc(rec.hash||'')}</div>
     </div>`;
-  window.print();
 }
 
 /* ---------------- settings ---------------- */
 function openSettings(){
-  $('#setShop').value = state.settings.shop;
-  $('#setOwner').value = state.settings.owner;
+  $('#setShop').value = state.settings.shop || '';
+  $('#setOwner').value = state.settings.owner || '';
+  $('#setOperator').value = state.settings.operator || '';
+  $('#setLicense').value = state.settings.license || '';
+  $('#setAddr').value = state.settings.address || '';
+  $('#setPhone').value = state.settings.phone || '';
   $('#setYears').textContent = state.settings.years;
   const used = (JSON.stringify(state.records).length/1024/1024).toFixed(2);
   $('#storageLine').textContent = '저장된 동의서 ' + state.records.length + '건 · 사용 용량 약 ' + used + 'MB (브라우저 한도 약 5MB)';
   $('#pinNew').value=''; $('#pinNew2').value='';
   show('settings');
 }
-$('#btnSettings').addEventListener('click', openSettings);
 $('#btnSetBack').addEventListener('click', ()=> { renderDashboard(); show('dashboard'); });
 $('#setShop').addEventListener('change', e=>{ state.settings.shop = e.target.value.trim() || '여니뷰티'; saveSettings(); toast('저장했습니다.'); });
 $('#setOwner').addEventListener('change', e=>{ state.settings.owner = e.target.value.trim() || '원장'; saveSettings(); toast('저장했습니다.'); });
+$('#setOperator').addEventListener('change', e=>{ state.settings.operator = e.target.value.trim(); saveSettings(); toast('저장했습니다.'); });
+$('#setLicense').addEventListener('change', e=>{ state.settings.license = e.target.value.trim(); saveSettings(); toast('저장했습니다.'); });
+$('#setAddr').addEventListener('change', e=>{ state.settings.address = e.target.value.trim(); saveSettings(); toast('저장했습니다.'); });
+$('#setPhone').addEventListener('change', e=>{ state.settings.phone = e.target.value.trim(); saveSettings(); toast('저장했습니다.'); });
 $('#btnSavePin').addEventListener('click', ()=>{
   const a = $('#pinNew').value.trim(), b = $('#pinNew2').value.trim();
   if(!/^[0-9]{4}$/.test(a)){ toast('숫자 4자리로 입력해 주세요.'); return; }
@@ -1365,9 +2402,8 @@ $('#btnReset').addEventListener('click', ()=>{
 
 /* ---------------- nav / init ---------------- */
 $('#btnNewBack').addEventListener('click', ()=>{
-  if(state.currentStep > 1){
-    setStep(state.currentStep - 1);
-  }else{
+  if(state.currentStep > 1){ setStep(state.currentStep - 1); }
+  else{
     if(!confirm('작성 중인 동의서를 취소할까요?')) return;
     state.draft=null; renderDashboard(); show('dashboard');
   }
@@ -1378,12 +2414,14 @@ $('#btnDocPrint').addEventListener('click', ()=>{
   if(rec) printRecord(rec);
 });
 
-// 화면 회전·리사이즈 시 아직 서명 전이면 캔버스를 다시 맞춘다
-let _rz=null;
 window.addEventListener('resize', ()=>{
-  clearTimeout(_rz);
-  _rz = setTimeout(()=>{
-    if(state.screen==='new' && state.currentStep===3 && !state.sigDrawn) initSignature();
+  clearTimeout(window._rz);
+  window._rz = setTimeout(()=>{
+    if(state.screen==='new' && state.currentStep===4){
+      Object.keys(sigState).forEach(k=>{
+        if(sigState[k] && !sigState[k].drawn) initSigPad(k);
+      });
+    }
   }, 250);
 });
 
