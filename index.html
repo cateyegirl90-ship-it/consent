@@ -4,15 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
-<meta name="theme-color" content="#F6F1EA" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23B3836A'/%3E%3Ctext x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='32' font-weight='700' text-anchor='middle' fill='%23FFFFFF'%3E%EC%97%AC%3C/text%3E%3C/svg%3E" />
-<title>여니뷰티 · 시술 동의서 &amp; 상담기록</title>
+<meta name="theme-color" content="#F4F7FB" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E3A5F'/%3E%3Crect x='19' y='13' width='26' height='38' rx='4.5' fill='none' stroke='%23FFFFFF' stroke-width='3'/%3E%3Cpath d='M25.5 31.5l4.6 4.6 9.4-10.2' fill='none' stroke='%23FFFFFF' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<title>시술 동의서 &amp; 상담기록 · 표준 지침 서식</title>
 <style>
   :root{
-    --bg:#F6F1EA; --card:#FFFFFF; --ink:#2B2622; --muted:#8C8178;
-    --accent:#B3836A; --accent-deep:#8E6248; --accent-soft:#F0E2D6;
-    --line:#E7DDD1; --ok:#3F7D5B; --ok-soft:#EAF3ED; --warn:#B4543F; --warn-soft:#FBEDE9;
-    --radius:18px; --shadow:0 8px 24px rgba(70,50,35,.06);
+    --bg:#F4F7FB; --card:#FFFFFF; --ink:#0F172A; --muted:#64748B;
+    --accent:#1E3A5F; --accent-hover:#162D4A; --accent-deep:#162D4A; --accent-soft:#E6EDF7;
+    --sub:#2563EB; --info:#1D4ED8; --info-soft:#EFF6FF;
+    --line:#DDE5F0; --ok:#0F766E; --ok-soft:#ECFDF5; --warn:#BE123C; --warn-soft:#FFF1F2;
+    --radius:18px; --shadow:0 8px 24px rgba(30,58,95,.06);
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html,body{margin:0; padding:0}
@@ -24,8 +25,8 @@
   }
   .app{max-width:480px; margin:0 auto; padding:0 0 40px; min-height:100vh; position:relative}
   @media (min-width:520px){
-    body{background:#EEE7DE}
-    .app{background:var(--bg); box-shadow:0 0 0 1px var(--line), 0 20px 60px rgba(60,40,25,.10); min-height:100vh}
+    body{background:#E7EDF6}
+    .app{background:var(--bg); box-shadow:0 0 0 1px var(--line), 0 20px 60px rgba(15,23,42,.10); min-height:100vh}
   }
   h1,h2,h3,h4{margin:0; font-weight:700; letter-spacing:-.02em}
   p{margin:0}
@@ -35,21 +36,21 @@
 
   /* ---------- 공통 ---------- */
   .topbar{
-    position:sticky; top:0; z-index:20; background:rgba(246,241,234,.92);
+    position:sticky; top:0; z-index:20; background:rgba(244,247,251,.92);
     backdrop-filter:saturate(1.2) blur(10px); border-bottom:1px solid var(--line);
     display:flex; align-items:center; gap:10px; padding:14px 18px;
   }
   .topbar .title{font-size:17px; font-weight:700; flex:1}
   .icon-btn{
     width:36px; height:36px; border-radius:12px; display:flex; align-items:center; justify-content:center;
-    background:#fff; box-shadow:0 1px 4px rgba(70,50,35,.08); font-size:16px; flex:0 0 auto;
+    background:#fff; box-shadow:0 1px 4px rgba(30,58,95,.08); font-size:16px; flex:0 0 auto;
   }
   .icon-btn:active{transform:scale(.96)}
   .pill{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:700; padding:4px 9px; border-radius:999px}
   .pill.lock{background:var(--ok-soft); color:var(--ok)}
-  .pill.brand{background:var(--accent-soft); color:var(--accent-deep)}
+  .pill.brand{background:var(--info-soft); color:var(--info)}
   .pill.warn{background:var(--warn-soft); color:var(--warn)}
-  .card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); border:1px solid rgba(231,221,209,.7)}
+  .card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); border:1px solid rgba(221,229,240,.9)}
   .pad{padding:18px}
   .muted{color:var(--muted)}
   .small{font-size:12.5px}
@@ -60,10 +61,10 @@
     font-weight:700; font-size:15px;
   }
   .btn:active{transform:translateY(1px)}
-  .btn.primary{background:var(--accent); color:#fff; border-color:var(--accent); box-shadow:0 8px 18px rgba(179,131,106,.28)}
+  .btn.primary{background:var(--accent); color:#fff; border-color:var(--accent); box-shadow:0 8px 18px rgba(30,58,95,.28)}
   .btn.primary:disabled{opacity:.45; box-shadow:none}
   .btn.ghost{background:transparent; border-color:transparent; color:var(--muted)}
-  .btn.danger{color:var(--warn); border-color:#F0D6CF}
+  .btn.danger{color:var(--warn); border-color:#FAD2D9}
   .btn.tiny-btn{width:auto; padding:8px 12px; font-size:12.5px; border-radius:10px}
   .row{display:flex; gap:10px}
   .field{margin-top:14px}
@@ -71,7 +72,7 @@
   .field .req{color:var(--accent-deep)}
   .input{
     width:100%; padding:13px 14px; border-radius:12px; border:1px solid var(--line);
-    background:#FDFBF8; outline:none; transition:border-color .15s, background .15s;
+    background:#F8FAFD; outline:none; transition:border-color .15s, background .15s;
   }
   .input:focus{border-color:var(--accent); background:#fff}
   textarea.input{resize:vertical; min-height:70px}
@@ -84,19 +85,19 @@
   .lock-wrap{display:flex; flex-direction:column; min-height:100vh; padding:0 26px}
   .lock-hero{padding:64px 0 26px; text-align:center}
   .lock-logo{
-    width:66px; height:66px; margin:0 auto 16px; border-radius:22px; background:linear-gradient(145deg,#C79A80,#A5765C);
+    width:66px; height:66px; margin:0 auto 16px; border-radius:22px; background:linear-gradient(145deg,#2B5B84,#1E3A5F);
     display:flex; align-items:center; justify-content:center; color:#fff; font-size:26px; font-weight:700;
-    box-shadow:0 12px 26px rgba(150,100,70,.28);
+    box-shadow:0 12px 26px rgba(30,58,95,.28);
   }
   .lock-hero h1{font-size:21px}
   .lock-hero p{color:var(--muted); font-size:13px; margin-top:6px}
   .pin-dots{display:flex; gap:14px; justify-content:center; margin:30px 0 8px}
-  .pin-dot{width:13px; height:13px; border-radius:50%; border:1.5px solid #D8C9B8; transition:.15s}
+  .pin-dot{width:13px; height:13px; border-radius:50%; border:1.5px solid #C7D3E4; transition:.15s}
   .pin-dot.on{background:var(--accent); border-color:var(--accent); transform:scale(1.05)}
   .pin-msg{text-align:center; height:20px; font-size:12.5px; color:var(--warn)}
   .keypad{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px}
   .key{
-    height:60px; border-radius:18px; background:#fff; box-shadow:0 2px 8px rgba(70,50,35,.06);
+    height:60px; border-radius:18px; background:#fff; box-shadow:0 2px 8px rgba(30,58,95,.06);
     font-size:22px; font-weight:600; display:flex; align-items:center; justify-content:center;
   }
   .key:active{background:var(--accent-soft); transform:scale(.97)}
@@ -108,7 +109,7 @@
   .hello h1{font-size:22px}
   .hello p{color:var(--muted); font-size:13px; margin-top:4px}
   .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:14px 18px 0}
-  .stat{background:#fff; border-radius:16px; padding:13px 12px; border:1px solid rgba(231,221,209,.7); box-shadow:var(--shadow)}
+  .stat{background:#fff; border-radius:16px; padding:13px 12px; border:1px solid rgba(221,229,240,.9); box-shadow:var(--shadow)}
   .stat .n{font-size:20px; font-weight:800; letter-spacing:-.03em}
   .stat .l{font-size:11px; color:var(--muted); margin-top:2px}
   .search-wrap{padding:16px 18px 0; position:relative}
@@ -118,9 +119,9 @@
   .list{padding:6px 18px 0; display:flex; flex-direction:column; gap:10px}
   .rec{
     display:flex; align-items:center; gap:13px; padding:14px; background:#fff; border-radius:16px;
-    border:1px solid rgba(231,221,209,.8); box-shadow:0 4px 14px rgba(70,50,35,.04); text-align:left; width:100%;
+    border:1px solid rgba(221,229,240,.9); box-shadow:0 4px 14px rgba(30,58,95,.04); text-align:left; width:100%;
   }
-  .rec:active{background:#FDFAF6}
+  .rec:active{background:#F7FAFE}
   .avatar{
     width:42px; height:42px; border-radius:14px; background:var(--accent-soft); color:var(--accent-deep);
     display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px; flex:0 0 auto;
@@ -135,7 +136,7 @@
   /* ---------- 단계 표시 ---------- */
   .steps{display:flex; align-items:center; gap:6px; padding:14px 18px 0}
   .step{flex:1; display:flex; flex-direction:column; gap:6px}
-  .step .bar{height:4px; border-radius:99px; background:#E4D9CB}
+  .step .bar{height:4px; border-radius:99px; background:#DCE5F1}
   .step.on .bar{background:var(--accent)}
   .step .lb{font-size:10.5px; color:var(--muted); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .step.on .lb{color:var(--accent-deep)}
@@ -152,7 +153,7 @@
   .tcard .em{font-size:20px}
   .tcard .nm{font-weight:700; font-size:14px}
   .tcard .tag{font-size:11px; color:var(--muted)}
-  .tcard.sel{border-color:var(--accent); background:#FFF9F4; box-shadow:0 6px 18px rgba(179,131,106,.16)}
+  .tcard.sel{border-color:var(--accent); background:#F2F7FF; box-shadow:0 6px 18px rgba(30,58,95,.16)}
   .tcard.sel .tag{color:var(--accent-deep)}
   .tcard.std{border-style:solid}
   .tcard .stdtag{font-size:9.5px; font-weight:800; color:var(--ok); background:var(--ok-soft); padding:2px 6px; border-radius:6px; align-self:flex-start}
@@ -163,7 +164,7 @@
   }
   .check input{
     appearance:none; -webkit-appearance:none; width:20px; height:20px; border-radius:7px;
-    border:1.5px solid #CFC0B0; flex:0 0 auto; margin:1px 0 0; background:#fff; position:relative;
+    border:1.5px solid #B9C7D9; flex:0 0 auto; margin:1px 0 0; background:#fff; position:relative;
   }
   .check input:checked{background:var(--accent); border-color:var(--accent)}
   .check input:checked::after{
@@ -172,10 +173,10 @@
   }
   .check .txt{font-size:13.5px; line-height:1.45; flex:1}
   .check .tagr{font-size:10.5px; font-weight:800; color:var(--accent-deep); background:var(--accent-soft); padding:2px 6px; border-radius:6px; margin-left:2px}
-  .check.opt .tagr{color:var(--muted); background:#F1ECE5}
+  .check.opt .tagr{color:var(--muted); background:#EEF2F8}
   .notice{
-    background:#FFF9F2; border:1px solid #F0E2D2; border-radius:14px; padding:14px;
-    font-size:13px; color:#5A4A3D;
+    background:#F5F9FF; border:1px solid #DCE7F5; border-radius:14px; padding:14px;
+    font-size:13px; color:#334155;
   }
   .notice h4{font-size:12.5px; color:var(--accent-deep); margin-bottom:6px}
   .notice ul{margin:0; padding-left:16px}
@@ -185,13 +186,13 @@
   details.acc summary::-webkit-details-marker{display:none}
   details.acc summary::after{content:"▾"; color:var(--muted); font-size:12px}
   details.acc[open] summary::after{content:"▴"}
-  details.acc .body{padding:0 14px 14px; font-size:12.8px; color:#5A4A3D}
+  details.acc .body{padding:0 14px 14px; font-size:12.8px; color:#334155}
   details.acc .body ul{margin:0; padding-left:16px}
   details.acc .body li{margin:4px 0; line-height:1.5}
 
   .footnav{
     position:sticky; bottom:0; display:flex; gap:10px; padding:14px 18px calc(14px + env(safe-area-inset-bottom));
-    background:linear-gradient(180deg, rgba(246,241,234,0), rgba(246,241,234,.96) 34%); z-index:15;
+    background:linear-gradient(180deg, rgba(244,247,251,0), rgba(244,247,251,.96) 34%); z-index:15;
   }
   .footnav.static{position:static; background:none; padding-top:6px; padding-bottom:8px}
   .footnav .btn{flex:1}
@@ -208,10 +209,10 @@
     padding:10px; border-radius:10px; border:1px solid var(--line); background:#fff;
     font-size:13px; font-weight:700; color:var(--muted);
   }
-  .seg button.on[data-yn="예"]{background:var(--warn-soft); border-color:#EFCDBF; color:var(--warn)}
-  .seg button.on[data-yn="아니오"]{background:var(--ok-soft); border-color:#CFE3D6; color:var(--ok)}
+  .seg button.on[data-yn="예"]{background:var(--warn-soft); border-color:#F7C9D2; color:var(--warn)}
+  .seg button.on[data-yn="아니오"]{background:var(--ok-soft); border-color:#C6EDE4; color:var(--ok)}
   .q .qdetail{margin-top:9px}
-  .q.alert-on{border-color:#E7B4A4; background:#FFF8F5}
+  .q.alert-on{border-color:#F5B7C2; background:#FFF6F8}
   .q .qalert{font-size:10.5px; font-weight:800; color:var(--warn); margin-top:7px; display:none}
   .q.alert-on .qalert{display:block}
   .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
@@ -221,34 +222,34 @@
   }
   .chip.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-deep)}
   .alertcard{
-    background:var(--warn-soft); border:1.5px solid #E9BCAD; border-radius:14px; padding:14px; margin-top:12px;
+    background:var(--warn-soft); border:1.5px solid #F5B7C2; border-radius:14px; padding:14px; margin-top:12px;
   }
   .alertcard .hd{font-size:13px; font-weight:800; color:var(--warn); display:flex; gap:7px; align-items:center}
-  .alertcard .bd{font-size:12.5px; color:#7A4034; margin-top:6px; line-height:1.5}
-  .alertcard .who{font-size:11.5px; color:#7A4034; margin-top:8px; background:#fff; border-radius:9px; padding:8px 10px}
-  .softcard{background:#FDF6EF; border:1px solid #F0E2D2; border-radius:14px; padding:12px 13px; margin-top:10px; font-size:12px; color:#6B5A4B}
-  .softcard b{color:#B4543F}
-  .confirmcheck{display:flex; gap:10px; align-items:flex-start; margin-top:11px; background:#fff; border:1px solid #E9BCAD; border-radius:11px; padding:11px}
-  .confirmcheck input{appearance:none; -webkit-appearance:none; width:19px; height:19px; border-radius:6px; border:1.5px solid #D6A292; flex:0 0 auto; margin-top:1px; background:#fff; position:relative}
+  .alertcard .bd{font-size:12.5px; color:#9F1239; margin-top:6px; line-height:1.5}
+  .alertcard .who{font-size:11.5px; color:#9F1239; margin-top:8px; background:#fff; border-radius:9px; padding:8px 10px}
+  .softcard{background:#F6FAFF; border:1px solid #DCE7F5; border-radius:14px; padding:12px 13px; margin-top:10px; font-size:12px; color:#3F4E63}
+  .softcard b{color:#BE123C}
+  .confirmcheck{display:flex; gap:10px; align-items:flex-start; margin-top:11px; background:#fff; border:1px solid #F5B7C2; border-radius:11px; padding:11px}
+  .confirmcheck input{appearance:none; -webkit-appearance:none; width:19px; height:19px; border-radius:6px; border:1.5px solid #E9A3B2; flex:0 0 auto; margin-top:1px; background:#fff; position:relative}
   .confirmcheck input:checked{background:var(--warn); border-color:var(--warn)}
   .confirmcheck input:checked::after{content:""; position:absolute; left:5.5px; top:2px; width:5px; height:10px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg)}
-  .confirmcheck .t{font-size:12.5px; font-weight:700; color:#7A4034; line-height:1.45}
+  .confirmcheck .t{font-size:12.5px; font-weight:700; color:#9F1239; line-height:1.45}
 
   /* ---------- 서명 ---------- */
   .sigblock{margin-bottom:14px}
   .sigblock .hd{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px}
   .sigblock .hd .lb{font-size:13px; font-weight:700}
   .sigblock .hd .req{font-size:10.5px; font-weight:800; color:var(--warn)}
-  .sigwrap{background:#fff; border:1.5px dashed #D9C9B8; border-radius:16px; overflow:hidden; position:relative; touch-action:none}
+  .sigwrap{background:#fff; border:1.5px dashed #C7D3E4; border-radius:16px; overflow:hidden; position:relative; touch-action:none}
   .sigwrap canvas{display:block; width:100%; height:150px; touch-action:none}
   .sigwrap .hint{
     position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    color:#C9B9A8; font-size:13px; pointer-events:none;
+    color:#A9B8CC; font-size:13px; pointer-events:none;
   }
   .sig-foot{display:flex; justify-content:space-between; align-items:center; margin-top:6px}
   .sig-foot button{font-size:12.5px; font-weight:700; color:var(--muted); padding:6px 8px}
-  .namecheck{display:flex; gap:9px; align-items:flex-start; padding:11px 12px; border-radius:11px; background:#FDFBF8; border:1px solid var(--line); margin-top:8px}
-  .namecheck input{appearance:none; -webkit-appearance:none; width:19px; height:19px; border-radius:6px; border:1.5px solid #CFC0B0; flex:0 0 auto; margin-top:1px; background:#fff; position:relative}
+  .namecheck{display:flex; gap:9px; align-items:flex-start; padding:11px 12px; border-radius:11px; background:#F8FAFD; border:1px solid var(--line); margin-top:8px}
+  .namecheck input{appearance:none; -webkit-appearance:none; width:19px; height:19px; border-radius:6px; border:1.5px solid #B9C7D9; flex:0 0 auto; margin-top:1px; background:#fff; position:relative}
   .namecheck input:checked{background:var(--accent); border-color:var(--accent)}
   .namecheck input:checked::after{content:""; position:absolute; left:5.5px; top:2px; width:5px; height:10px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg)}
   .namecheck .t{font-size:12.5px; line-height:1.45}
@@ -266,32 +267,32 @@
   .doc-head .shop{font-size:12px; letter-spacing:.14em; color:var(--accent-deep); font-weight:800}
   .doc-head h3{font-size:18px; margin-top:6px}
   .doc-head .no{font-size:11px; color:var(--muted); margin-top:4px; font-variant-numeric:tabular-nums}
-  .kv{display:flex; gap:10px; padding:5px 0; font-size:13px; border-bottom:1px dashed #F2EAE1}
+  .kv{display:flex; gap:10px; padding:5px 0; font-size:13px; border-bottom:1px dashed #EDF2F8}
   .kv:last-child{border-bottom:0}
   .kv .k{width:78px; color:var(--muted); flex:0 0 auto}
   .kv .v{flex:1; font-weight:600; word-break:break-all}
-  .doc h4{font-size:12.5px; color:var(--accent-deep); margin:16px 0 7px; padding-bottom:5px; border-bottom:1px dashed #EDE3D7}
-  .doc .agree-line{display:flex; gap:8px; font-size:12.5px; padding:4px 0; color:#3A332D}
+  .doc h4{font-size:12.5px; color:var(--accent-deep); margin:16px 0 7px; padding-bottom:5px; border-bottom:1px dashed #E4EBF4}
+  .doc .agree-line{display:flex; gap:8px; font-size:12.5px; padding:4px 0; color:#334155}
   .doc .agree-line .mk{color:var(--ok); font-weight:800; flex:0 0 auto}
-  .doc .agree-line.opt .mk{color:#C3B5A6}
+  .doc .agree-line.opt .mk{color:#A9B8CC}
   .doc .agree-line span.t{flex:1}
   .doc .hitem{display:flex; gap:8px; font-size:12.2px; padding:3px 0; line-height:1.45}
   .doc .hitem .mk{flex:0 0 auto; font-weight:800; color:var(--ok)}
   .doc .hitem.yes .mk{color:var(--warn)}
   .doc .hitem .dt{color:var(--muted); font-size:11px}
-  .sigbox{border:1px solid var(--line); border-radius:12px; padding:10px; text-align:center; margin-top:8px; background:#FFFDFB}
+  .sigbox{border:1px solid var(--line); border-radius:12px; padding:10px; text-align:center; margin-top:8px; background:#FBFDFF}
   .sigbox img{max-width:100%; height:70px; object-fit:contain}
   .sigbox .stamp{font-size:10.5px; color:var(--muted); margin-top:4px; font-variant-numeric:tabular-nums}
   .sigcols{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px}
   .sigcols .sigbox{margin-top:0}
-  .hashbox{background:#F7F4EF; border:1px solid #EDE6DC; border-radius:10px; padding:9px 10px; margin-top:10px; font-size:10.5px; color:#7A6E62; word-break:break-all; font-variant-numeric:tabular-nums}
-  .hashbox b{color:#4A403A}
+  .hashbox{background:#F5F8FC; border:1px solid #E4EBF4; border-radius:10px; padding:9px 10px; margin-top:10px; font-size:10.5px; color:#4E5E75; word-break:break-all; font-variant-numeric:tabular-nums}
+  .hashbox b{color:#0F172A}
   .verify{display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; margin-top:8px}
   .verify.ok{color:var(--ok)} .verify.bad{color:var(--warn)}
-  .legal{font-size:12px; line-height:1.6; color:#3A332D; background:#FBF8F3; border:1px solid #EFE7DC; border-radius:12px; padding:12px; margin-top:10px}
+  .legal{font-size:12px; line-height:1.6; color:#334155; background:#F8FAFD; border:1px solid #E4EBF4; border-radius:12px; padding:12px; margin-top:10px}
 
   /* 기록지 작성 */
-  .rform{border:1px solid var(--line); border-radius:14px; padding:13px; background:#FFFDFB; margin-top:10px}
+  .rform{border:1px solid var(--line); border-radius:14px; padding:13px; background:#FBFDFF; margin-top:10px}
   .rform .rhead{display:flex; align-items:center; justify-content:space-between; gap:8px}
   .rform .rhead b{font-size:13px}
   .rgroup{margin-top:12px}
@@ -300,13 +301,13 @@
   .r2 label{display:flex; flex-direction:column; gap:3px; font-size:10.5px; color:var(--muted); font-weight:700}
   .r2 input{padding:8px 9px; font-size:12.5px; border-radius:8px; border:1px solid var(--line); background:#fff; width:100%}
   .r2 input:focus{border-color:var(--accent); outline:none}
-  .ritem{border:1px dashed #E7DDD1; border-radius:11px; padding:9px; margin-bottom:7px}
+  .ritem{border:1px dashed #DDE5F0; border-radius:11px; padding:9px; margin-bottom:7px}
   .ritem .rh{font-size:11px; font-weight:800; color:var(--muted); margin-bottom:6px}
 
   .photos{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
-  .photo{width:82px; height:82px; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:#F4EEE7; position:relative}
+  .photo{width:82px; height:82px; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:#EDF2F8; position:relative}
   .photo img{width:100%; height:100%; object-fit:cover}
-  .photo .lb{position:absolute; left:4px; bottom:4px; background:rgba(43,38,34,.62); color:#fff; font-size:9px; padding:1px 5px; border-radius:5px}
+  .photo .lb{position:absolute; left:4px; bottom:4px; background:rgba(15,23,42,.62); color:#fff; font-size:9px; padding:1px 5px; border-radius:5px}
   .timeline{margin-top:8px; border-left:2px solid var(--accent-soft); padding-left:14px}
   .tl{position:relative; padding:0 0 14px}
   .tl:last-child{padding-bottom:0}
@@ -318,7 +319,7 @@
   .append button{flex:0 0 auto; padding:0 16px; border-radius:12px; background:var(--accent-soft); color:var(--accent-deep); font-weight:800; font-size:13px}
 
   .banner{padding:0 18px 4px}
-  .banner .in{background:#FDF6EF; border:1px solid #F0E2D2; border-radius:14px; padding:12px 13px; font-size:12px; color:#6B5A4B; display:flex; gap:9px}
+  .banner .in{background:#F6FAFF; border:1px solid #DCE7F5; border-radius:14px; padding:12px 13px; font-size:12px; color:#3F4E63; display:flex; gap:9px}
   .banner .in b{color:var(--accent-deep)}
 
   /* ---------- 설정 ---------- */
@@ -326,35 +327,35 @@
   .setrow:last-child{border-bottom:0}
   .setrow .k{flex:1; font-size:14px; font-weight:600}
   .setrow .v{font-size:13px; color:var(--muted)}
-  .setrow input{width:150px; text-align:right; padding:9px 10px; border-radius:10px; border:1px solid var(--line); background:#FDFBF8}
+  .setrow input{width:150px; text-align:right; padding:9px 10px; border-radius:10px; border:1px solid var(--line); background:#F8FAFD}
 
   /* ---------- 인쇄 ---------- */
   #print-area{display:none}
   @media print{
     body{background:#fff}
     .app, .topbar, .footnav, .toast{display:none !important}
-    #print-area{display:block !important; font-size:10.5px; color:#000}
+    #print-area{display:block !important; font-size:10.5px; color:#0F172A}
     #print-area .p-doc{max-width:100%; margin:0 auto; padding:0}
     #print-area h1{font-size:16px; text-align:center; letter-spacing:3px; margin:0}
-    #print-area .p-sub{text-align:center; font-size:9.5px; margin-top:3px; color:#333}
-    #print-area .p-form{text-align:right; font-size:9px; color:#444; margin-top:2px}
-    #print-area .p-no{text-align:right; font-size:9px; margin-top:6px; color:#333}
+    #print-area .p-sub{text-align:center; font-size:9.5px; margin-top:3px; color:#475569}
+    #print-area .p-form{text-align:right; font-size:9px; color:#475569; margin-top:2px}
+    #print-area .p-no{text-align:right; font-size:9px; margin-top:6px; color:#475569}
     #print-area table{width:100%; border-collapse:collapse; margin-top:8px}
-    #print-area th,#print-area td{border:1px solid #777; padding:4px 5px; font-size:9.5px; vertical-align:top; text-align:left}
-    #print-area th{background:#F2EEE8; width:74px; font-weight:600}
-    #print-area h2{font-size:10.8px; margin:12px 0 4px; border-bottom:1px solid #777; padding-bottom:2px}
+    #print-area th,#print-area td{border:1px solid #64748B; padding:4px 5px; font-size:9.5px; vertical-align:top; text-align:left}
+    #print-area th{background:#E8EEF6; width:74px; font-weight:600}
+    #print-area h2{font-size:10.8px; margin:12px 0 4px; border-bottom:1px solid #64748B; padding-bottom:2px}
     #print-area .li{font-size:9.5px; padding:1.5px 0; line-height:1.45}
     #print-area .li .mk{display:inline-block; width:13px}
     #print-area .sigrow{display:flex; gap:10px; align-items:flex-end; margin-top:10px}
-    #print-area .sigimg{border:1px solid #777; padding:3px; text-align:center; width:190px}
+    #print-area .sigimg{border:1px solid #64748B; padding:3px; text-align:center; width:190px}
     #print-area .sigimg img{max-width:100%; height:64px; object-fit:contain}
-    #print-area .p-meta{font-size:8.5px; color:#333; margin-top:8px; border-top:1px dashed #777; padding-top:5px; word-break:break-all}
-    #print-area .p-warn{border:1.2px solid #000; padding:6px 8px; font-size:9.5px; margin-top:8px; font-weight:700}
+    #print-area .p-meta{font-size:8.5px; color:#475569; margin-top:8px; border-top:1px dashed #64748B; padding-top:5px; word-break:break-all}
+    #print-area .p-warn{border:1.2px solid #BE123C; padding:6px 8px; font-size:9.5px; margin-top:8px; font-weight:700}
     #print-area .p-page{page-break-after:always; padding-bottom:6px}
     #print-area .p-page:last-child{page-break-after:auto}
-    #print-area .p-head{display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #000; padding-bottom:4px}
+    #print-area .p-head{display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #1E3A5F; padding-bottom:4px}
     #print-area .p-head .l{font-size:10px; font-weight:700}
-    #print-area .p-head .r{font-size:8.5px; color:#333}
+    #print-area .p-head .r{font-size:8.5px; color:#475569}
     #print-area ul.p-ul{margin:4px 0 0; padding-left:15px}
     #print-area ul.p-ul li{font-size:9.5px; line-height:1.5; margin:2px 0}
     @page{size:A4; margin:12mm}
@@ -363,10 +364,36 @@
   /* toast */
   .toast{
     position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px); opacity:0;
-    background:#2B2622; color:#fff; padding:11px 18px; border-radius:999px; font-size:13px; font-weight:600;
+    background:#0F172A; color:#fff; padding:11px 18px; border-radius:999px; font-size:13px; font-weight:600;
     transition:.22s; pointer-events:none; z-index:99; max-width:88vw; text-align:center;
   }
   .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  /* ---------- 데이터 보관 안내 ---------- */
+  .storenote{
+    margin:16px 18px 10px; padding:12px 13px; border-radius:14px;
+    background:var(--info-soft); border:1px solid var(--line);
+    font-size:11.5px; line-height:1.6; color:var(--muted);
+  }
+  .storenote b{color:var(--accent); font-weight:700}
+
+  /* ---------- 초기 설정 시트 ---------- */
+  .sheet-wrap{position:fixed; inset:0; z-index:80; display:flex; align-items:flex-end; justify-content:center}
+  .sheet-bg{position:absolute; inset:0; background:rgba(15,23,42,.42); backdrop-filter:blur(2px)}
+  .sheet{
+    position:relative; width:100%; max-width:480px; max-height:92vh; overflow-y:auto;
+    background:#fff; border-radius:22px 22px 0 0; padding:10px 20px calc(22px + env(safe-area-inset-bottom));
+    box-shadow:0 -12px 40px rgba(15,23,42,.18); animation:sheetUp .22s ease-out;
+  }
+  @keyframes sheetUp{from{transform:translateY(24px); opacity:.4} to{transform:translateY(0); opacity:1}}
+  .sheet-grab{width:40px; height:4px; border-radius:99px; background:var(--line); margin:0 auto 14px}
+  .sheet h3{font-size:18px}
+  .sheet .sheet-sub{font-size:13px; font-weight:700; color:var(--accent); margin-top:3px}
+  .sheet .lead{font-size:12px; color:var(--muted); line-height:1.6; margin-top:8px}
+  .sheet .field label{color:var(--muted)}
+  .sheet .acts{display:flex; gap:9px; margin-top:18px}
+  .sheet .acts .btn{flex:1}
+  .sheet .acts .btn.primary{flex:1.4}
 </style>
 </head>
 <body>
@@ -376,8 +403,8 @@
   <div class="app">
     <div class="lock-wrap">
       <div class="lock-hero">
-        <div class="lock-logo">여</div>
-        <h1>여니뷰티</h1>
+        <div class="lock-logo"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.6l4.8 4.8L19.5 7"/></svg></div>
+        <h1 id="lockShop">시술 동의서</h1>
         <p>시술 동의서 · 상담기록</p>
       </div>
       <div class="pin-dots" id="pinDots">
@@ -430,6 +457,7 @@
       <button class="btn primary" id="btnNew">＋ 새 동의서 작성</button>
     </div>
     <div class="list" id="recList"></div>
+    <div class="storenote">💾 <b>모든 기록은 현재 기기 브라우저에 저장됩니다.</b> 작성 후 PDF 저장 또는 백업을 권장합니다.</div>
   </div>
 </section>
 
@@ -456,8 +484,8 @@
       </div>
 
       <div class="section" id="tattooBanner" style="margin-top:16px; display:none">
-        <div class="notice" style="background:var(--ok-soft); border-color:#CFE3D6; color:#2F5D45">
-          <h4 style="color:#2F5D46">📋 문신 시술 표준 지침 적용</h4>
+        <div class="notice" style="background:var(--ok-soft); border-color:#C6EDE4; color:#0F766E">
+          <h4 style="color:#0F766E">📋 문신 시술 표준 지침 적용</h4>
           <div class="tiny" style="line-height:1.6">문신사법 제19조에 따른 <b>문신행위 동의서[서식 제1호]</b>, <b>이용자 건강상태 확인서[서식 제4호]</b> 13문항, <b>문신행위 기록지[서식 제2호]</b>, 미성년자 보호자 동의[서식 제3호]가 함께 작성·보관됩니다.</div>
         </div>
       </div>
@@ -490,7 +518,7 @@
         </div>
         <div class="field tattoo-only" style="display:none">
           <label>주소 <span class="req">*</span></label>
-          <input class="input" id="cusAddr" placeholder="청주시 흥덕구 송정동" autocomplete="off" />
+          <input class="input" id="cusAddr" placeholder="주소" autocomplete="off" />
         </div>
 
         <div class="tattoo-only" style="display:none">
@@ -540,7 +568,7 @@
       <div class="section tattoo-only" style="display:none; margin-top:16px" id="minorBox">
         <h2>미성년자 보호자 동의 <span class="pill warn">법 제22조</span></h2>
         <div class="sub">만 19세 미만은 보호자 동의 없이 시술할 수 없습니다.</div>
-        <div class="notice" id="minorNotice" style="background:var(--warn-soft); border-color:#E9BCAD; color:#7A4034">
+        <div class="notice" id="minorNotice" style="background:var(--warn-soft); border-color:#F5B7C2; color:#9F1239">
           <h4 style="color:var(--warn)">보호자 동의 없는 미성년자 문신행위는 금지됩니다</h4>
           <div class="tiny" style="line-height:1.6">친권자 또는 법정대리인의 <b>서면 동의</b>와 <b>신분증 사본</b>이 필요하며, 보호자 동의가 확인되지 않으면 시술을 진행할 수 없습니다. 생년월일을 입력하면 자동으로 판단합니다.</div>
         </div>
@@ -666,7 +694,7 @@
           <div class="sigwrap"><canvas data-canvas="operator"></canvas><div class="hint">시술자 서명</div></div>
           <label class="namecheck">
             <input type="checkbox" id="operatorNameCheck" />
-            <span class="t">서명 대신 <b>원장명(<span id="ownerNameInline">이연주</span>)</b>으로 확인합니다.</span>
+            <span class="t">서명 대신 <b>원장명(<span id="ownerNameInline">원장</span>)</b>으로 확인합니다.</span>
           </label>
         </div>
       </div>
@@ -721,11 +749,11 @@
       <div class="card pad">
         <div class="setrow">
           <div class="k">매장(상호) 이름</div>
-          <input class="input" id="setShop" />
+          <input class="input" id="setShop" placeholder="예: ○○뷰티" />
         </div>
         <div class="setrow">
           <div class="k">대표자(원장) 성명</div>
-          <input class="input" id="setOwner" />
+          <input class="input" id="setOwner" placeholder="원장님 성함" />
         </div>
         <div class="setrow">
           <div class="k">시술자 성명</div>
@@ -737,16 +765,19 @@
         </div>
         <div class="setrow">
           <div class="k">업소 주소</div>
-          <input class="input" id="setAddr" placeholder="청주시 흥덕구 …" style="width:190px" />
+          <input class="input" id="setAddr" placeholder="예: 서울 마포구 ○○로 12" style="width:190px" />
         </div>
         <div class="setrow">
           <div class="k">업소 연락처</div>
-          <input class="input" id="setPhone" placeholder="043-000-0000" style="width:170px" />
+          <input class="input" id="setPhone" placeholder="02-000-0000" style="width:170px" />
         </div>
         <div class="setrow">
           <div class="k">동의서 보관 기간</div>
           <div class="v"><span id="setYears">5</span>년 (문신사법 제18조)</div>
         </div>
+      </div>
+      <div style="margin-top:10px">
+        <button class="btn tiny-btn" id="btnOnboardOpen" style="width:100%">👋 샵 정보 · PIN 처음 설정 열기</button>
       </div>
     </div>
     <div class="section" style="margin-top:18px">
@@ -774,7 +805,8 @@
         </div>
       </div>
       <div class="small muted" style="margin-top:14px; line-height:1.6">
-        이 화면은 데이터를 이 기기 브라우저(localStorage)에만 저장합니다. 문신사법 제18조는 시술 기록의 <b>5년 보관</b>과 위조·변조 방지를 요구하므로,
+        모든 기록은 현재 기기 브라우저에 저장됩니다. 작성 후 PDF 저장 또는 백업을 권장합니다.<br/>
+        문신사법 제18조는 시술 기록의 <b>5년 보관</b>과 위조·변조 방지를 요구하므로,
         중요한 동의서는 작성 후 <b>PDF로 인쇄·저장</b>하거나 주기적으로 <b>JSON 백업</b>을 받아 두시길 권합니다.
       </div>
     </div>
@@ -782,11 +814,46 @@
 </section>
 
 <div class="toast" id="toast"></div>
+
+<!-- ================= 초기 설정 시트 (첫 실행) ================= -->
+<div class="sheet-wrap hidden" id="onboardSheet">
+  <div class="sheet-bg" id="obBg"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="obTitle">
+    <div class="sheet-grab"></div>
+    <h3 id="obTitle">👋 처음 오셨나요?</h3>
+    <div class="sheet-sub">내 샵 정보 &amp; PIN 설정</div>
+    <div class="lead">
+      여기에 입력한 정보가 동의서·기록지·인쇄물에 표시됩니다.<br/>
+      나중에 <b>설정</b>에서 언제든지 바꿀 수 있어요.
+    </div>
+    <div class="field">
+      <label>상호명</label>
+      <input class="input" id="obShop" placeholder="예: ○○뷰티" autocomplete="organization" />
+    </div>
+    <div class="field">
+      <label>원장님 성함</label>
+      <input class="input" id="obOwner" placeholder="원장님 성함" autocomplete="name" />
+    </div>
+    <div class="field">
+      <label>연락처</label>
+      <input class="input" id="obPhone" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" />
+    </div>
+    <div class="field">
+      <label>새 PIN (숫자 4자리)</label>
+      <input class="input" id="obPin" inputmode="numeric" maxlength="4" placeholder="비워 두면 1234" />
+      <div class="fnote">다른 사람이 기록을 열어 보지 못하도록 원하는 번호로 바꿔 두세요.</div>
+    </div>
+    <div class="acts">
+      <button class="btn" id="obSkip">나중에</button>
+      <button class="btn primary" id="obSave">저장하고 시작</button>
+    </div>
+  </div>
+</div>
 <div id="print-area"></div>
 
 <script>
 /* ============================================================
-   여니뷰티 시술 동의서 · 상담기록
+   시술 동의서 · 상담기록 (공용 배포판)
    - 문신(반영구·두피문신): 보건복지부·KHEPI 「문신 시술 표준 지침(2026.7.)」
      서식 제1호(동의서) · 제2호(기록지) · 제3호(미성년자) · 제4호(건강상태)
    - 속눈썹펌·왁싱·네일: 기존 미용 동의서
@@ -796,8 +863,15 @@ const DB_KEY = 'yeoni_consent_records_v1';
 const SET_KEY = 'yeoni_consent_settings_v1';
 
 const DEFAULT_SETTINGS = {
-  pin:'1234', shop:'여니뷰티', owner:'이연주', operator:'', license:'', address:'', phone:'', years:5
+  pin:'1234', shop:'', owner:'', operator:'', license:'', address:'', phone:'', years:5
 };
+
+/* 이 기기에 설정이 한 번이라도 저장됐는지 (첫 실행 온보딩 판단) */
+let hasSavedSettings = false;
+try{ hasSavedSettings = localStorage.getItem(SET_KEY) !== null; }catch(e){ hasSavedSettings = false; }
+
+const shopName = () => ((state.settings.shop || '').trim() || '내 뷰티샵');
+const ownerName = () => ((state.settings.operator || state.settings.owner || '').trim() || '원장');
 
 /* ---------- 문신 시술 표준 지침: 사후관리 ---------- */
 const AFTERCARE_STD = [
@@ -1138,7 +1212,14 @@ document.addEventListener('keydown', e=>{
 });
 
 /* ---------------- dashboard ---------------- */
-function enterDashboard(){ renderDashboard(); show('dashboard'); }
+function renderLockTitle(){
+  const el = $('#lockShop'); if(el) el.textContent = shopName();
+}
+function enterDashboard(){
+  renderLockTitle();
+  renderDashboard(); show('dashboard');
+  if(!hasSavedSettings) setTimeout(openOnboarding, 280);
+}
 
 function renderDashboard(){
   const recs = state.records;
@@ -1260,8 +1341,8 @@ function updateMinorUI(){
   const minor = isMinor($('#cusBirth').value.trim());
   d.minor.isMinor = minor;
   $('#guardianFields').classList.toggle('hidden', !minor);
-  $('#minorNotice').style.background = minor ? 'var(--warn-soft)' : '#FDF6EF';
-  $('#minorNotice').style.borderColor = minor ? '#E9BCAD' : '#F0E2D2';
+  $('#minorNotice').style.background = minor ? 'var(--warn-soft)' : '#F6FAFF';
+  $('#minorNotice').style.borderColor = minor ? '#F5B7C2' : '#DCE7F5';
   $('#minorNotice').innerHTML = minor
     ? `<h4 style="color:var(--warn)">만 19세 미만 · 보호자 동의 필요</h4>
        <div class="tiny" style="line-height:1.6">보호자(친권자·법정대리인) 정보와 서명, 신분증·가족관계증명서 사본이 필요합니다. 보호자 동의가 확인되지 않으면 시술할 수 없습니다.</div>`
@@ -1618,7 +1699,7 @@ function initSigPad(key){
   const ctx = c.getContext('2d');
   ctx.scale(dpr,dpr);
   ctx.clearRect(0,0,rect.width,rect.height);
-  ctx.lineWidth = 2.2; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle = '#241F1B';
+  ctx.lineWidth = 2.2; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle = '#0F172A';
   sigState[key] = { ctx, drawn:false, len:0, last:null, drawing:false, canvas:c };
   const hint = c.parentElement.querySelector('.hint');
   if(hint) hint.style.display = 'flex';
@@ -1633,7 +1714,7 @@ function bindSigPads(){
       e.preventDefault();
       c.setPointerCapture(e.pointerId);
       s.drawing = true; s.last = { x:e.clientX - c.getBoundingClientRect().left, y:e.clientY - c.getBoundingClientRect().top };
-      s.ctx.beginPath(); s.ctx.arc(s.last.x, s.last.y, 1.1, 0, Math.PI*2); s.ctx.fillStyle='#241F1B'; s.ctx.fill();
+      s.ctx.beginPath(); s.ctx.arc(s.last.x, s.last.y, 1.1, 0, Math.PI*2); s.ctx.fillStyle='#0F172A'; s.ctx.fill();
       if(hint) hint.style.display = 'none';
     });
     c.addEventListener('pointermove', e=>{
@@ -1699,7 +1780,7 @@ $('#btnSubmit').addEventListener('click', async ()=>{
     const signedAt = new Date().toISOString();
     const t = TREATMENTS[d.treatment];
     const seq = state.records.filter(r=> (r.signedAt||'').slice(0,10) === signedAt.slice(0,10)).length + 1;
-    const id = 'YC-' + signedAt.slice(0,10).replace(/-/g,'') + '-' + String(seq).padStart(3,'0');
+    const id = 'CS-' + signedAt.slice(0,10).replace(/-/g,'') + '-' + String(seq).padStart(3,'0');
 
     const rec = {
       formVersion: 2,
@@ -1883,7 +1964,7 @@ function renderStdDoc(rec, opts, verified){
     <div class="section">
       <div class="doc">
         <div class="doc-head">
-          <div class="shop">${esc(rec.business?.name || state.settings.shop)}</div>
+          <div class="shop">${esc(rec.business?.name || shopName())}</div>
           <h3>[서식 제1호] 문신행위 동의서</h3>
           <div class="no">문서번호 ${esc(rec.id)}</div>
         </div>
@@ -2062,7 +2143,7 @@ function renderLegacyDoc(rec, opts, verified){
     <div class="section">
       <div class="doc">
         <div class="doc-head">
-          <div class="shop">${esc(state.settings.shop)}</div>
+          <div class="shop">${esc(shopName())}</div>
           <h3>시술 동의서</h3>
           <div class="no">문서번호 ${esc(rec.id)}</div>
         </div>
@@ -2326,9 +2407,9 @@ function legacyPrintHTML(rec){
     : `<div class="li"><span class="mk">☐</span>해당 없음</div>`;
   const care = (rec.aftercare||[]).map(x=>`<div class="li">· ${esc(x)}</div>`).join('');
   const hist = (rec.history||[]).map(h=>`<div class="li">${fmtKST(h.at,false)} · ${esc(h.type)} · ${esc(h.text)}</div>`).join('');
-  const photos = (rec.photos||[]).map(p=>`<img src="${p.dataUrl}" style="width:78px;height:78px;object-fit:cover;border:1px solid #999;margin-right:6px" />`).join('');
+  const photos = (rec.photos||[]).map(p=>`<img src="${p.dataUrl}" style="width:78px;height:78px;object-fit:cover;border:1px solid #94A3B8;margin-right:6px" />`).join('');
   return `<div class="p-doc">
-      <h1>${esc(state.settings.shop)}</h1>
+      <h1>${esc(shopName())}</h1>
       <div class="p-sub">시술 동의서 · 상담기록</div>
       <div class="p-no">문서번호 ${esc(rec.id)} / 발행 ${fmtKST(rec.signedAt)} (KST)</div>
       <table>
@@ -2345,13 +2426,40 @@ function legacyPrintHTML(rec){
         <div class="sigimg"><img src="${rec.signature||''}" alt="서명" /><div style="font-size:9px">고객 서명</div></div>
         <div style="font-size:9.5px">
           서명 일시: ${fmtKST(rec.signedAt)} (KST)<br/>
-          작성자: ${esc(state.settings.owner)} (${esc(state.settings.shop)})<br/>
+          작성자: ${esc(ownerName())} (${esc(shopName())})<br/>
           보관 기간: 시술일로부터 ${esc(state.settings.years)}년
         </div>
       </div>
       <div class="p-meta">무결성 확인값(${rec.hashAlgo}): ${esc(rec.hash||'')}</div>
     </div>`;
 }
+
+/* ---------------- 첫 실행 온보딩 ---------------- */
+function openOnboarding(){
+  $('#obShop').value = state.settings.shop || '';
+  $('#obOwner').value = state.settings.owner || '';
+  $('#obPhone').value = state.settings.phone || '';
+  $('#obPin').value = '';
+  $('#onboardSheet').classList.remove('hidden');
+}
+function closeOnboarding(){ $('#onboardSheet').classList.add('hidden'); }
+$('#obBg').addEventListener('click', closeOnboarding);
+$('#btnOnboardOpen').addEventListener('click', openOnboarding);
+$('#obSkip').addEventListener('click', ()=>{
+  hasSavedSettings = true; saveSettings(); closeOnboarding();
+  toast('나중에 [설정]에서 입력하실 수 있어요.');
+});
+$('#obSave').addEventListener('click', ()=>{
+  const pin = onlyDigits($('#obPin').value);
+  if(pin && pin.length !== 4){ toast('PIN은 숫자 4자리로 입력해 주세요.'); return; }
+  state.settings.shop = $('#obShop').value.trim();
+  state.settings.owner = $('#obOwner').value.trim();
+  state.settings.phone = $('#obPhone').value.trim();
+  if(pin) state.settings.pin = pin;
+  saveSettings(); hasSavedSettings = true;
+  renderLockTitle(); closeOnboarding();
+  toast('저장했습니다. 새 동의서로 시작해 보세요.');
+});
 
 /* ---------------- settings ---------------- */
 function openSettings(){
@@ -2368,8 +2476,8 @@ function openSettings(){
   show('settings');
 }
 $('#btnSetBack').addEventListener('click', ()=> { renderDashboard(); show('dashboard'); });
-$('#setShop').addEventListener('change', e=>{ state.settings.shop = e.target.value.trim() || '여니뷰티'; saveSettings(); toast('저장했습니다.'); });
-$('#setOwner').addEventListener('change', e=>{ state.settings.owner = e.target.value.trim() || '원장'; saveSettings(); toast('저장했습니다.'); });
+$('#setShop').addEventListener('change', e=>{ state.settings.shop = e.target.value.trim(); saveSettings(); renderLockTitle(); toast('저장했습니다.'); });
+$('#setOwner').addEventListener('change', e=>{ state.settings.owner = e.target.value.trim(); saveSettings(); toast('저장했습니다.'); });
 $('#setOperator').addEventListener('change', e=>{ state.settings.operator = e.target.value.trim(); saveSettings(); toast('저장했습니다.'); });
 $('#setLicense').addEventListener('change', e=>{ state.settings.license = e.target.value.trim(); saveSettings(); toast('저장했습니다.'); });
 $('#setAddr').addEventListener('change', e=>{ state.settings.address = e.target.value.trim(); saveSettings(); toast('저장했습니다.'); });
@@ -2387,7 +2495,7 @@ $('#btnExport').addEventListener('click', ()=>{
   const blob = new Blob([data], {type:'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'yeoni_consent_backup_' + new Date().toISOString().slice(0,10) + '.json';
+  a.download = 'consent_backup_' + new Date().toISOString().slice(0,10) + '.json';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
   toast('백업 파일을 내려받았습니다.');
@@ -2427,6 +2535,7 @@ window.addEventListener('resize', ()=>{
 
 (function init(){
   renderPin();
+  renderLockTitle();
   show('lock');
 })();
 </script>
