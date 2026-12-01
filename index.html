@@ -329,6 +329,33 @@
   .setrow .v{font-size:13px; color:var(--muted)}
   .setrow input{width:150px; text-align:right; padding:9px 10px; border-radius:10px; border:1px solid var(--line); background:#F8FAFD}
 
+  /* ---------- 회원권(선불 이용권) ---------- */
+  .tcard.mem{
+    grid-column:1 / -1; flex-direction:row; align-items:center; gap:12px;
+    background:linear-gradient(135deg,#FFFFFF,#F3F8FF); border-color:#C9D8EE;
+  }
+  .tcard.mem .em{font-size:23px}
+  .tcard.mem .txtw{flex:1; display:flex; flex-direction:column; gap:2px; min-width:0}
+  .tcard.mem .stdtag{color:#1D4ED8; background:#EFF6FF}
+  .tcard.mem.sel{background:linear-gradient(135deg,#EEF5FF,#E4EEFF)}
+  .tsec{border:1px solid var(--line); border-radius:14px; background:#fff; padding:14px; margin-bottom:10px}
+  .tsec .hd{display:flex; gap:8px; align-items:center; font-size:13px; font-weight:800; color:var(--accent-deep); margin-bottom:8px}
+  .tsec .hd .n{
+    width:22px; height:22px; border-radius:8px; background:var(--accent-soft); color:var(--accent-deep);
+    display:flex; align-items:center; justify-content:center; font-size:11.5px; flex:0 0 auto;
+  }
+  .tsec ul{margin:0; padding-left:16px}
+  .tsec li{font-size:12.5px; line-height:1.6; color:#334155; margin:3px 0}
+  .mprev{
+    background:#F6FAFF; border:1px dashed #C7D3E4; border-radius:12px;
+    padding:11px 12px; font-size:12px; color:#3F4E63; line-height:1.6;
+  }
+  .mprev b{color:var(--accent-deep)}
+  .mprev .r{display:flex; justify-content:space-between; gap:10px; padding:2px 0}
+  .mprev .r span:first-child{color:var(--muted); flex:0 0 auto}
+  .mprev .r span:last-child{text-align:right; font-weight:600}
+  .mnote{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.55}
+
   /* ---------- 인쇄 ---------- */
   #print-area{display:none}
   @media print{
@@ -479,7 +506,7 @@
     <div id="step1">
       <div class="section">
         <h2>받으실 시술을 선택해 주세요</h2>
-        <div class="sub">반영구·두피문신은 「문신 시술 표준 지침」 서식이, 그 밖의 시술은 미용 동의서가 자동 적용됩니다.</div>
+        <div class="sub">반영구·두피문신은 「문신 시술 표준 지침」 서식이, 회원권(선불 이용권)은 전용 약관·환불 동의서가, 그 밖의 시술은 미용 동의서가 자동 적용됩니다.</div>
         <div class="tgrid" id="treatmentGrid"></div>
       </div>
 
@@ -559,10 +586,84 @@
           </div>
         </div>
 
-        <div class="field">
+        <div class="field" id="memoField">
           <label>알레르기 · 복용 약물 · 병력 메모 (선택)</label>
           <textarea class="input" id="cusMemo" placeholder="예: 마취크림 알레르기, 항응고제 복용 중"></textarea>
         </div>
+      </div>
+
+      <!-- 회원권(선불 이용권) 전용 -->
+      <div class="section" id="memSection" style="display:none; margin-top:16px">
+        <h2>회원권 정보 <span class="pill brand">선불 이용권</span></h2>
+        <div class="sub">결제 내용과 이용 조건을 그대로 기록합니다. 서명 후에는 수정할 수 없습니다.</div>
+        <div class="field">
+          <label>회원권 유형 <span class="req">*</span></label>
+          <select class="input" id="memType">
+            <option value="">선택</option>
+            <option value="금액권">금액권 (예: 30만 원 정액권)</option>
+            <option value="횟수권">횟수권 (예: 속눈썹펌 5회권)</option>
+            <option value="패키지">패키지 (예: 눈썹+입술 3회)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>상품·구성명 <span class="req">*</span></label>
+          <input class="input" id="memProduct" placeholder="예: 속눈썹펌 5회권 / 30만 원 정액권" autocomplete="off" />
+        </div>
+        <div class="row" style="gap:10px">
+          <div class="field" style="flex:1">
+            <label>결제 금액(원) <span class="req">*</span></label>
+            <input class="input" id="memPrice" placeholder="예: 300000" inputmode="numeric" autocomplete="off" />
+          </div>
+          <div class="field" style="flex:1">
+            <label>결제 수단 <span class="req">*</span></label>
+            <select class="input" id="memPay">
+              <option value="">선택</option>
+              <option value="카드">카드</option>
+              <option value="계좌이체">계좌이체</option>
+              <option value="현금">현금</option>
+              <option value="네이버페이">네이버페이</option>
+              <option value="카카오페이">카카오페이</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>총 이용 횟수 또는 적립 금액 <span class="req">*</span></label>
+          <input class="input" id="memUsage" placeholder="예: 5회 / 330,000원" autocomplete="off" />
+        </div>
+        <div class="row" style="gap:10px">
+          <div class="field" style="flex:1">
+            <label>가입일 <span class="req">*</span></label>
+            <input class="input" id="memStart" inputmode="numeric" autocomplete="off" />
+          </div>
+          <div class="field" style="flex:1">
+            <label>유효기간 <span class="req">*</span></label>
+            <select class="input" id="memPeriod">
+              <option value="6">가입일로부터 6개월</option>
+              <option value="12" selected>가입일로부터 12개월</option>
+              <option value="24">가입일로부터 24개월</option>
+              <option value="custom">만료일 직접 입력</option>
+            </select>
+          </div>
+        </div>
+        <div class="field hidden" id="memExpiryWrap">
+          <label>만료일 <span class="req">*</span></label>
+          <input class="input" id="memExpiry" placeholder="2027-11-30" inputmode="numeric" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label>양도 가능 여부 <span class="req">*</span></label>
+          <select class="input" id="memTransfer">
+            <option value="">선택</option>
+            <option value="본인만 사용">본인만 사용</option>
+            <option value="가족·지인 양도 가능(사전 고지)">가족·지인 양도 가능(사전 고지)</option>
+            <option value="양도 불가(1인 전용 서비스)">양도 불가(1인 전용 서비스)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>매장 특약 메모 (선택)</label>
+          <textarea class="input" id="memNote" placeholder="예: 생일月 보너스 1회, 타 지점 사용 불가"></textarea>
+        </div>
+        <div class="mprev" id="memPreview">회원권 정보를 입력하면 만료일과 이용 조건이 여기에 정리됩니다.</div>
       </div>
 
       <div class="section tattoo-only" style="display:none; margin-top:16px" id="minorBox">
@@ -690,7 +791,7 @@
         </div>
 
         <div class="sigblock" data-sig="operator" id="sigOperatorBlock">
-          <div class="hd"><div class="lb">시술자 서명 <span class="tiny muted" style="font-weight:400">(또는 원장명 확인)</span></div><button class="sigclear" data-clear="operator">다시 서명</button></div>
+          <div class="hd"><div class="lb"><span id="sigOpLb">시술자 서명</span> <span class="tiny muted" style="font-weight:400">(또는 원장명 확인)</span></div><button class="sigclear" data-clear="operator">다시 서명</button></div>
           <div class="sigwrap"><canvas data-canvas="operator"></canvas><div class="hint">시술자 서명</div></div>
           <label class="namecheck">
             <input type="checkbox" id="operatorNameCheck" />
@@ -703,11 +804,11 @@
         <div class="card pad">
           <div class="small muted">제출하면 아래 내용으로 동의서가 잠깁니다.</div>
           <div class="field" style="margin-top:10px">
-            <label>시술</label>
+            <label id="sumLabel1">시술</label>
             <div id="sumTreatment" style="font-weight:700">—</div>
           </div>
           <div class="field" style="margin-top:10px">
-            <label>이용자</label>
+            <label id="sumLabel2">이용자</label>
             <div id="sumCustomer" style="font-weight:700">—</div>
           </div>
           <div class="field" style="margin-top:10px">
@@ -729,7 +830,7 @@
   <div class="app">
     <div class="topbar">
       <button class="icon-btn" id="btnDocBack">←</button>
-      <div class="title">동의서 상세</div>
+      <div class="title" id="docTitle">동의서 상세</div>
       <button class="icon-btn" id="btnDocPrint" title="인쇄 · PDF">🖨️</button>
     </div>
     <div id="docBody"></div>
@@ -955,6 +1056,10 @@ const COPY_NOTICE = '이용자는 문신행위 동의서 사본의 발급을 요
 
 /* ---------- 시술 목록 ---------- */
 const TREATMENTS = {
+  membership: {
+    name:'회원권 동의서', tag:'선불 회원권·이용권', em:'💳', minutes:'', tattoo:false, membership:true,
+    sub:'금액권·횟수권·패키지 가입 시 작성합니다.'
+  },
   brow: {
     name:'반영구 눈썹', tag:'문신·반영구', em:'✏️', minutes:'약 2시간', tattoo:true, site:'눈썹',
     sub:'눈썹 반영구 · 「문신 시술 표준 지침」 서식 적용',
@@ -1067,6 +1172,90 @@ const TREATMENTS = {
   }
 };
 
+/* ============================================================
+   회원권(선불 이용권) 동의서 — 약관 · 환불 · 노쇼 기준
+   「방문판매 등에 관한 법률」 계속거래 해지 기준과
+   공정거래위원회 「소비자분쟁해결기준」을 참고해 작성
+   ============================================================ */
+function normDate(s){
+  const d = onlyDigits(String(s==null?'':s));
+  if(d.length === 8) return d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6,8);
+  return String(s==null?'':s).trim();
+}
+function memPriceLabel(v){
+  const n = onlyDigits(String(v==null?'':v));
+  return n ? Number(n).toLocaleString('ko-KR') + '원' : '';
+}
+function memAddMonths(iso, months){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(iso||'')) return '';
+  const [y,mo,dd] = iso.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, mo-1, dd));
+  if(isNaN(dt.getTime())) return '';
+  dt.setUTCMonth(dt.getUTCMonth() + Number(months||0));
+  dt.setUTCDate(dt.getUTCDate() - 1);
+  return dt.toISOString().slice(0,10);
+}
+function memExpiryOf(m){
+  if(!m) return '';
+  if(m.period === 'custom') return normDate(m.expiry||'');
+  return memAddMonths(normDate(m.start||''), Number(m.period||12));
+}
+function memPeriodLabel(m){
+  if(!m) return '—';
+  if(m.period === 'custom') return '만료일 직접 지정';
+  return '가입일로부터 ' + (Number(m.period)||12) + '개월';
+}
+
+/* 회원권 약관 3개 큰 항목 */
+function membershipTermsSections(m){
+  m = m || {};
+  const exp = memExpiryOf(m);
+  const typeTxt = m.type || '회원권';
+  const durTxt = memPeriodLabel(m);
+  const priceTxt = memPriceLabel(m.price) || '결제 금액';
+  const transferTxt = m.transfer || '본인만 사용';
+
+  return [
+    { n:'①', title:'유효기간 및 보너스 혜택', items:[
+      `회원권의 유효기간은 ${durTxt}${m.period==='custom'?'':'이고'}, 만료일은 ${exp||'(미정)'}입니다. 유효기간 안에 이용하는 것을 원칙으로 합니다.`,
+      `이용하실 때마다 회원권의 잔여 ${typeTxt==='횟수권'?'횟수':'금액(횟수)'}에서 차감하며, 요청하시면 잔여 내역을 언제든 확인해 드립니다.`,
+      '유효기간이 지나면 남은 이용분과 함께 무상으로 제공된 보너스(추가 증정 횟수·적립 금액·할인 혜택)는 소멸하며, 보너스분은 환불 대상 금액에 포함되지 않습니다.',
+      '다만 관련 법령에서 환급 의무를 정하고 있는 경우에는 그 기준을 따릅니다.',
+      '유효기간 연장은 만료 전에 미리 알려 주신 경우 매장 사정에 따라 1회에 한해 협의할 수 있습니다.'
+    ]},
+    { n:'②', title:'중도 해지 및 환불 기준', items:[
+      '회원권은 「방문판매 등에 관한 법률」에 따른 계속거래에 해당하며, 이용 중이라도 언제든지 해지하실 수 있습니다.',
+      '중도 해지 시에는 이미 이용한 회차(또는 경과 기간)에 해당하는 금액을 빼고, 잔여 금액에서 위약금(총 결제금액의 10% 이내)을 공제한 뒤 환불합니다.',
+      '이용 대금은 원칙적으로 실제 결제금액을 기준으로 계산합니다. 회원권을 할인가로 구매하신 경우, 가입 시 정상가와 할인 조건을 서면으로 안내한 때에 한해 이용한 회차를 할인 전 정상가로 정산할 수 있고, 안내하지 않은 경우에는 실제 결제금액 기준으로 계산합니다.',
+      '위약금은 해지로 인한 매장의 손실을 넘지 않는 범위에서만 청구합니다.',
+      `환불은 신청일로부터 3영업일 이내에 처리하며, 카드 결제는 카드사 사정에 따라 3~7영업일이 걸릴 수 있습니다. 결제금액 ${priceTxt} 중 무상 보너스분과 이미 지난 유효기간의 잔여분은 환불되지 않습니다.`
+    ]},
+    { n:'③', title:'예약 변경 및 노쇼(No-show) 기준', items:[
+      '예약 변경·취소는 이용일 하루 전까지 매장으로 알려 주세요.',
+      '당일 취소 또는 예약 시간 30분 이상 무단 불참(노쇼) 시에는 해당 시술 1회분을 차감합니다(금액권은 해당 시술 정상가 기준으로 차감).',
+      '노쇼가 3회 누적되면 예약이 일부 제한될 수 있으며, 그 경우 미리 안내드립니다.',
+      '매장 사정으로 예약이 취소·변경된 경우에는 횟수가 차감되지 않습니다.',
+      `양도 여부: ${transferTxt} — 양도가 가능한 경우 매장에 미리 알리고 이용자 정보를 변경해야 합니다.`
+    ]}
+  ];
+}
+
+/* 회원권 동의 항목 (필수 2 + 선택 2) */
+function membershipAgrees(m){
+  m = m || {};
+  const exp = memExpiryOf(m);
+  return [
+    { key:'mem_privacy', req:true, tag:'필수', title:'개인정보 수집·이용 동의 (회원권 관리)',
+      body:'성명·연락처·생년월일(선택)과 회원권 결제·이용 이력을 회원권 발급, 잔여 관리, 예약 및 이용 안내, 분쟁 대응 목적으로 수집·이용합니다. 보관 기간은 회원권 이용 종료일로부터 5년(「전자상거래 등에서의 소비자보호에 관한 법률 시행령」 제6조)이며, 기간이 지나면 파기합니다. 동의를 거부할 수 있으나 이 경우 회원권 가입이 어려울 수 있습니다.' },
+    { key:'mem_terms', req:true, tag:'필수', title:'회원권 약관 및 환불 규정 최종 동의',
+      body:`위 ① 유효기간 및 보너스 혜택, ② 중도 해지 및 환불 기준, ③ 예약 변경 및 노쇼 기준을 읽고 이해하였으며 이에 동의합니다. (유효기간 ${memPeriodLabel(m)}, 만료일 ${exp||'—'})` },
+    { key:'mem_expiry_notice', req:false, tag:'선택', title:'만료·잔여 안내 수신 동의',
+      body:'유효기간 만료 30일 전과 잔여 횟수를 문자·카카오톡으로 안내받습니다. 언제든지 철회할 수 있으며, 동의하지 않아도 회원권 이용에는 영향이 없습니다.' },
+    { key:'mem_marketing', req:false, tag:'선택', title:'혜택·이벤트 소식 수신 동의',
+      body:'매장의 신규 시술·이벤트 소식을 문자·카카오톡으로 받습니다. 언제든지 철회할 수 있습니다.' }
+  ];
+}
+
 /* ---------------- utils ---------------- */
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
@@ -1150,6 +1339,27 @@ function canonicalOf(rec){
     operatorConfirmType: rec.operatorConfirmType || '',
     opinionConfirmed: !!rec.opinionConfirmed
   });
+}
+
+/* 회원권(서식 제5호) 확인값 — 회원권 정보·약관·이용자만 포함 */
+function canonicalV3(rec){
+  return JSON.stringify({
+    v: 3,
+    id: rec.id, treatment: rec.treatment,
+    membership: rec.membership || null,
+    customer: rec.customer || null,
+    terms: rec.terms || null,
+    agrees: (rec.agrees||[]).map(a=>({ key:a.key, req:a.req, checked:a.checked })),
+    signedAt: rec.signedAt,
+    signature: rec.signature || '',
+    operatorSignature: rec.operatorSignature || '',
+    operatorConfirmType: rec.operatorConfirmType || ''
+  });
+}
+function canonicalFor(rec){
+  if((rec.formVersion||0) >= 3) return canonicalV3(rec);
+  if((rec.formVersion||0) >= 2) return canonicalOf(rec);
+  return canonicalLegacy(rec);
 }
 
 function toast(msg){
@@ -1256,7 +1466,9 @@ function renderList(q){
   box.innerHTML = list.map(r=>{
     const t = TREATMENTS[r.treatment] || {name:r.treatmentName||r.treatment, em:'📄'};
     const initial = (r.customer?.name||'?').slice(0,1);
-    const std = (r.formVersion>=2 && r.isTattoo) ? '<span class="pill brand" style="font-size:9.5px">표준 서식</span>' : '';
+    const std = (r.membership)
+      ? '<span class="pill brand" style="font-size:9.5px">회원권</span>'
+      : ((r.formVersion>=2 && r.isTattoo) ? '<span class="pill brand" style="font-size:9.5px">표준 서식</span>' : '');
     return `<button class="rec" data-id="${r.id}">
       <div class="avatar">${esc(initial)}</div>
       <div class="mid">
@@ -1277,9 +1489,21 @@ $('#btnCustMode').addEventListener('click', ()=> startNew());
 $('#btnSettings').addEventListener('click', openSettings);
 
 /* ---------------- new consent flow ---------------- */
+function emptyMembership(){
+  return { type:'', product:'', price:'', payMethod:'', usage:'',
+           start: todayISO(), period:'12', expiry:'', transfer:'', note:'' };
+}
+function applyStepLabels(mem){
+  const labels = mem
+    ? ['1 회원권·이용자','2 약관 안내','3 약관 동의','4 서명']
+    : ['1 시술·이용자','2 건강상태','3 설명·동의','4 서명'];
+  $$('.steps .step .lb').forEach((el,i)=>{ if(labels[i]) el.textContent = labels[i]; });
+}
+
 function startNew(){
   state.draft = {
     id:null, treatment:null, isTattoo:false,
+    membership: emptyMembership(),
     customer:{ name:'', phone:'', birth:'', gender:'', address:'', memo:'',
                emergency:{ name:'', phone:'', relation:'', relationEtc:'' } },
     procedure:{ site:'', date: todayISO() },
@@ -1293,10 +1517,18 @@ function startNew(){
   };
   state.currentStep = 1; state.sigs = {};
   renderTreatmentGrid();
-  ['cusName','cusPhone','cusBirth','cusAddr','procSite','emName','emPhone','emRelationEtc','gdName','gdBirth','gdPhone','gdAddr','cusMemo'].forEach(id=>{
+  ['cusName','cusPhone','cusBirth','cusAddr','procSite','emName','emPhone','emRelationEtc','gdName','gdBirth','gdPhone','gdAddr','cusMemo',
+   'memProduct','memPrice','memUsage','memExpiry','memNote'].forEach(id=>{
     const el = $('#'+id); if(el) el.value='';
   });
   $('#cusGender').value=''; $('#emRelation').value=''; $('#gdRelation').value='';
+  $('#memType').value=''; $('#memPay').value=''; $('#memTransfer').value=''; $('#memPeriod').value='12';
+  $('#memStart').value = todayISO();
+  $('#memExpiryWrap').classList.add('hidden');
+  $('#memSection').style.display = 'none';
+  $('#memoField').style.display = '';
+  applyStepLabels(false);
+  syncMemPreview();
   $('#gdDoc1').checked=false; $('#gdDoc2').checked=false; $('#gdDoc3').checked=false;
   $('#procDate').value = todayISO();
   $('#emRelationEtcWrap').classList.add('hidden');
@@ -1308,33 +1540,128 @@ function startNew(){
 }
 function renderTreatmentGrid(){
   const g = $('#treatmentGrid');
-  g.innerHTML = Object.entries(TREATMENTS).map(([key,t])=>`
-    <button class="tcard ${t.tattoo?'std':''} ${state.draft?.treatment===key?'sel':''}" data-t="${key}">
+  g.innerHTML = Object.entries(TREATMENTS).map(([key,t])=>{
+    const sel = state.draft?.treatment===key ? 'sel' : '';
+    if(t.membership){
+      return `<button class="tcard mem ${sel}" data-t="${key}">
+        <div class="em">${t.em}</div>
+        <div class="txtw">
+          <div class="nm">${esc(t.name)}</div>
+          <div class="tag">${esc(t.tag)}</div>
+        </div>
+        <div class="stdtag">금액·횟수권</div>
+      </button>`;
+    }
+    return `<button class="tcard ${t.tattoo?'std':''} ${sel}" data-t="${key}">
       <div class="em">${t.em}</div>
       <div class="nm">${esc(t.name)}</div>
       <div class="tag">${esc(t.tag)} · ${esc(t.minutes)}</div>
       ${t.tattoo?'<div class="stdtag">표준 서식</div>':''}
-    </button>`).join('');
+    </button>`;
+  }).join('');
 }
 $('#treatmentGrid').addEventListener('click', e=>{
   const b = e.target.closest('.tcard'); if(!b) return;
-  const key = b.dataset.t;
-  const t = TREATMENTS[key];
+  selectTreatment(b.dataset.t);
+});
+
+function selectTreatment(key){
+  const t = TREATMENTS[key]; if(!t) return;
   state.draft.treatment = key;
   state.draft.isTattoo = !!t.tattoo;
   renderTreatmentGrid();
+  const mem = !!t.membership;
   $('#tattooBanner').style.display = t.tattoo ? 'block' : 'none';
   $$('.tattoo-only').forEach(el=> el.style.display = t.tattoo ? '' : 'none');
   $('#reqBirth').style.display = t.tattoo ? 'inline' : 'none';
   $('#reqGender').style.display = t.tattoo ? 'inline' : 'none';
-  $('#custSub').textContent = t.tattoo
-    ? '「문신 시술 표준 지침」 [서식 제1호]에 따라 기록합니다.'
-    : '동의서에 기록되는 최소한의 정보만 받습니다.';
+  $('#memSection').style.display = mem ? '' : 'none';
+  $('#memoField').style.display = mem ? 'none' : '';
+  applyStepLabels(mem);
+  $('#custSub').textContent = mem
+    ? '회원권 발급·잔여 확인에 필요한 정보만 받습니다.'
+    : (t.tattoo
+        ? '「문신 시술 표준 지침」 [서식 제1호]에 따라 기록합니다.'
+        : '동의서에 기록되는 최소한의 정보만 받습니다.');
   if(t.tattoo){
     if(!$('#procSite').value) $('#procSite').value = t.site ? (t.site==='두피'?'두피 전체':t.site+' 양쪽') : '';
     updateMinorUI();
   }
+  if(mem) syncMemPreview();
+}
+
+/* --- 회원권 입력 도우미 --- */
+function syncMemPreview(){
+  const box = $('#memPreview'); if(!box) return;
+  const m = {
+    type: $('#memType').value, product: $('#memProduct').value.trim(),
+    price: $('#memPrice').value, payMethod: $('#memPay').value,
+    usage: $('#memUsage').value.trim(), start: normDate($('#memStart').value),
+    period: $('#memPeriod').value, expiry: normDate($('#memExpiry').value),
+    transfer: $('#memTransfer').value
+  };
+  state.draft.membership = m;
+  const exp = memExpiryOf(m);
+  if(!m.product && !m.price && !m.usage){
+    box.innerHTML = '회원권 정보를 입력하면 만료일과 이용 조건이 여기에 정리됩니다.';
+    return;
+  }
+  const rows = [
+    ['회원권', [m.type, m.product].filter(Boolean).join(' · ') || '—'],
+    ['결제', (memPriceLabel(m.price) || '—') + (m.payMethod ? ' · ' + m.payMethod : '')],
+    ['이용', m.usage || '—'],
+    ['일정', (normDate(m.start) || '—') + ' → ' + (exp ? exp + ' 만료' : '—')],
+    ['양도', m.transfer || '—']
+  ];
+  box.innerHTML = '<div style="font-weight:800; color:var(--accent-deep); margin-bottom:5px">가입 내용 확인</div>'
+    + rows.map(([k,v])=>`<div class="r"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('');
+}
+function toggleMemExpiry(){
+  const custom = $('#memPeriod').value === 'custom';
+  $('#memExpiryWrap').classList.toggle('hidden', !custom);
+  syncMemPreview();
+}
+['#memType','#memProduct','#memPrice','#memPay','#memUsage','#memStart','#memPeriod','#memExpiry','#memTransfer','#memNote'].forEach(sel=>{
+  const el = $(sel); if(!el) return;
+  el.addEventListener('input', syncMemPreview);
+  el.addEventListener('change', syncMemPreview);
 });
+$('#memPeriod').addEventListener('change', toggleMemExpiry);
+['#memStart','#memExpiry'].forEach(sel=>{
+  $(sel).addEventListener('blur', e=>{ e.target.value = normDate(e.target.value); syncMemPreview(); });
+});
+
+function collectMembership(){
+  const v = sel => { const el = $(sel); return el ? el.value : ''; };
+  const type = v('#memType');
+  const product = v('#memProduct').trim();
+  const priceDigits = onlyDigits(v('#memPrice'));
+  const payMethod = v('#memPay');
+  const usage = v('#memUsage').trim();
+  const start = normDate(v('#memStart')) || todayISO();
+  const period = v('#memPeriod') || '12';
+  const transfer = v('#memTransfer');
+  const note = v('#memNote').trim();
+
+  if(!type){ toast('회원권 유형을 선택해 주세요.'); $('#memType').focus(); return null; }
+  if(!product){ toast('상품·구성명을 입력해 주세요.'); $('#memProduct').focus(); return null; }
+  if(!priceDigits || Number(priceDigits) < 1){ toast('결제 금액을 숫자로 입력해 주세요.'); $('#memPrice').focus(); return null; }
+  if(!payMethod){ toast('결제 수단을 선택해 주세요.'); $('#memPay').focus(); return null; }
+  if(!usage){ toast('총 이용 횟수 또는 적립 금액을 입력해 주세요.'); $('#memUsage').focus(); return null; }
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(start)){ toast('가입일을 2026-12-01 형식으로 입력해 주세요.'); $('#memStart').focus(); return null; }
+  if(period === 'custom' && !/^\d{4}-\d{2}-\d{2}$/.test(normDate(v('#memExpiry')))){
+    toast('만료일을 입력해 주세요.'); $('#memExpiry').focus(); return null;
+  }
+  if(!transfer){ toast('양도 가능 여부를 선택해 주세요.'); $('#memTransfer').focus(); return null; }
+
+  const m = { type, product, price:Number(priceDigits), payMethod, usage, start, period,
+              expiry: normDate(v('#memExpiry')), transfer, note };
+  const exp = memExpiryOf(m);
+  if(!exp){ toast('만료일을 확인해 주세요.'); return null; }
+  if(exp <= start){ toast('만료일이 가입일보다 빠릅니다. 유효기간을 확인해 주세요.'); return null; }
+  m.expiry = exp;
+  return m;
+}
 
 function updateMinorUI(){
   const d = state.draft; if(!d) return;
@@ -1384,6 +1711,17 @@ $('#btnStep1Next').addEventListener('click', ()=>{
   };
   d.procedure = { site: $('#procSite').value.trim(), date: $('#procDate').value.trim() || todayISO() };
 
+  if(TREATMENTS[d.treatment] && TREATMENTS[d.treatment].membership){
+    const m = collectMembership();
+    if(!m) return;
+    d.membership = m;
+    d.procedure = { site:'', date: m.start };
+    d.customer.memo = '';
+    renderStep2();
+    setStep(2);
+    return;
+  }
+
   if(d.isTattoo){
     if(!d.customer.birth){ toast('생년월일을 입력해 주세요. (표준 서식 필수)'); $('#cusBirth').focus(); return; }
     if(!d.customer.gender){ toast('성별을 선택해 주세요.'); $('#cusGender').focus(); return; }
@@ -1418,6 +1756,7 @@ $('#btnStep1Next').addEventListener('click', ()=>{
 /* ---------------- step2 : 건강상태 ---------------- */
 function renderStep2(){
   const d = state.draft, t = TREATMENTS[d.treatment];
+  if(t.membership){ renderMemTermsStep(); return; }
   const isTat = !!t.tattoo;
   $('#healthTag').textContent = isTat ? '서식 제4호 · 이용자 건강상태 확인서' : '건강 상태 확인';
   $('#tTitle2').textContent = isTat ? '이용자 건강상태 확인서' : '건강 상태 확인';
@@ -1431,6 +1770,36 @@ function renderStep2(){
 
   if(isTat) renderHealthForm();
   else renderBeautyHealth();
+}
+
+function renderMemTermsStep(){
+  const d = state.draft, m = d.membership || {};
+  $('#healthTag').textContent = '회원권 약관 · 환불 규정';
+  $('#tTitle2').textContent = '이용 조건과 환불 기준을 확인해 주세요';
+  $('#tSub2').textContent = '「방문판매 등에 관한 법률」 계속거래 해지 기준과 공정거래위원회 「소비자분쟁해결기준」을 참고해 작성했습니다.';
+  $('#tattooHealthHead').style.display = 'none';
+  $('#precautionSection').style.display = 'none';
+  $('#healthAlerts').innerHTML = '';
+  const exp = memExpiryOf(m);
+  const sum = [
+    ['회원권', [m.type, m.product].filter(Boolean).join(' · ') || '—'],
+    ['결제', (memPriceLabel(m.price) || '—') + (m.payMethod ? ' · ' + m.payMethod : '')],
+    ['이용', m.usage || '—'],
+    ['유효기간', memPeriodLabel(m) + ' · ' + (exp ? exp + ' 만료' : '만료일 미정')],
+    ['양도', m.transfer || '—']
+  ];
+  $('#healthList').innerHTML =
+    `<div class="mprev" style="margin-bottom:12px">
+      <div style="font-weight:800; color:var(--accent-deep); margin-bottom:5px">${esc(d.customer.name||'이용자')} 님 가입 내용</div>
+      ${sum.map(([k,v])=>`<div class="r"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}
+      ${m.note?`<div class="mnote">특약: ${esc(m.note)}</div>`:''}
+    </div>`
+    + membershipTermsSections(m).map(s=>`
+      <div class="tsec">
+        <div class="hd"><span class="n">${s.n}</span><span>${esc(s.title)}</span></div>
+        <ul>${s.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      </div>`).join('')
+    + `<div class="softcard">다음 단계에서 <b>개인정보 수집·이용 동의</b>와 <b>회원권 약관 및 환불 규정 최종 동의</b>에 체크하시면 가입이 완료됩니다.</div>`;
 }
 
 function renderHealthForm(){
@@ -1596,6 +1965,17 @@ $('#btnStep2Next').addEventListener('click', ()=>{
 /* ---------------- step3 : 설명·동의 ---------------- */
 function renderStep3(){
   const d = state.draft, t = TREATMENTS[d.treatment];
+  if(t.membership){
+    $('#agreeTag').textContent = '회원권 가입 동의';
+    $('#tTitle3').textContent = '회원권 약관 및 환불 규정 동의';
+    $('#tSub3').textContent = '필수 2개 항목에 동의해야 가입이 완료됩니다. 선택 항목은 동의하지 않아도 괜찮습니다.';
+    $('#careAcc').style.display = 'none';
+    const all = membershipAgrees(d.membership);
+    d._allAgrees = all;
+    d.aftercare = []; d.siteCare = []; d.emergency = [];
+    renderAgreeList(all);
+    return;
+  }
   const isTat = !!t.tattoo;
   $('#agreeTag').textContent = isTat ? '서식 제1호 · 문신행위 동의서' : '동의 항목';
   $('#tTitle3').textContent = isTat ? '설명 확인 및 동의' : (t.name + ' 동의 항목');
@@ -1621,7 +2001,12 @@ function renderStep3(){
     d.aftercare = (t.aftercare||[]).slice();
   }
   d._allAgrees = all;
-  $('#agreeList').innerHTML = all.map(a=>{
+  renderAgreeList(all);
+}
+
+function renderAgreeList(all){
+  const d = state.draft, t = TREATMENTS[d.treatment] || {};
+  const rows = all.map(a=>{
     const row = d.agrees.find(x=>x.key===a.key);
     const checked = !!(row && row.checked);
     return `<div class="check ${a.req?'':'opt'}" style="flex-direction:column; gap:6px">
@@ -1632,8 +2017,15 @@ function renderStep3(){
         </span>
       </label>
     </div>`;
-  }).join('') + (isTat ? `<div class="legal">${esc(TATTOO_LEGAL)}</div>
-      <div class="tiny muted" style="margin-top:8px; line-height:1.5">※ ${esc(COPY_NOTICE)}</div>` : '');
+  }).join('');
+  let tail = '';
+  if(t.membership){
+    tail = `<div class="legal">본인은 위 회원권의 유형·결제금액·이용 횟수·유효기간 및 중도 해지·환불 기준을 안내받고 이해하였으며, 이에 자발적으로 동의합니다. 회원권은 「방문판매 등에 관한 법률」에 따른 계속거래로서 언제든지 해지할 수 있고, 위약금은 해지로 인한 손실을 초과하지 않습니다.</div>`;
+  }else if(t.tattoo){
+    tail = `<div class="legal">${esc(TATTOO_LEGAL)}</div>
+      <div class="tiny muted" style="margin-top:8px; line-height:1.5">※ ${esc(COPY_NOTICE)}</div>`;
+  }
+  $('#agreeList').innerHTML = rows + tail;
 }
 
 $('#agreeList').addEventListener('change', e=>{
@@ -1669,14 +2061,33 @@ $('#btnStep3Next').addEventListener('click', ()=>{
 /* ---------------- step4 : 서명 ---------------- */
 function renderStep4(){
   const d = state.draft, t = TREATMENTS[d.treatment];
-  $('#sumTreatment').textContent = t.name + ' · ' + t.minutes + (d.procedure.site ? ' · ' + d.procedure.site : '');
+  const mem = !!t.membership;
+  if(mem){
+    const m = d.membership || {};
+    const exp = memExpiryOf(m);
+    $('#sumLabel1').textContent = '회원권';
+    $('#sumLabel2').textContent = '이용자';
+    $('#sigOpLb').textContent = '매장(시술자) 서명';
+    $('#sumTreatment').textContent = [m.type, m.product].filter(Boolean).join(' · ')
+      + (m.usage ? ' · ' + m.usage : '') + (exp ? ' · ' + exp + ' 만료' : '');
+  }else{
+    $('#sumLabel1').textContent = '시술';
+    $('#sumLabel2').textContent = '이용자';
+    $('#sigOpLb').textContent = '시술자 서명';
+    $('#sumTreatment').textContent = t.name + ' · ' + t.minutes + (d.procedure.site ? ' · ' + d.procedure.site : '');
+  }
   $('#sumCustomer').textContent = d.customer.name + ' (' + d.customer.phone + ')'
-    + (d.isTattoo && d.customer.birth ? ' · ' + d.customer.birth : '');
+    + (d.customer.birth ? ' · ' + d.customer.birth : '');
   const req = (d._allAgrees||[]).filter(a=>a.req);
   const okCount = req.filter(a=> (d.agrees.find(x=>x.key===a.key)||{}).checked).length;
   $('#sumAgree').innerHTML = `필수 동의 ${okCount}/${req.length} 완료`
     + (d.isTattoo ? ' · 문신행위 동의서 [서식 제1호]' : '')
-    + (d.health.requiresOpinion ? ' · <b style="color:var(--warn)">소견서 확인 완료</b>' : '');
+    + (mem ? ` · 회원권 약관 및 환불 규정` : '')
+    + (d.health && d.health.requiresOpinion ? ' · <b style="color:var(--warn)">소견서 확인 완료</b>' : '');
+  if(mem && d.membership){
+    const m = d.membership;
+    $('#sumAgree').innerHTML += `<div style="margin-top:8px" class="tiny muted">결제 ${esc(memPriceLabel(m.price)||'—')} · ${esc(m.payMethod||'—')} · ${esc(m.transfer||'—')}</div>`;
+  }
   $('#sigGuardianBlock').classList.toggle('hidden', !(d.isTattoo && d.minor.isMinor));
   $('#ownerNameInline').textContent = state.settings.operator || state.settings.owner || '원장';
   requestAnimationFrame(()=>{
@@ -1769,7 +2180,7 @@ $('#btnSubmit').addEventListener('click', async ()=>{
   const opName = $('#operatorNameCheck').checked;
   const sigOp = sigState['operator'];
   if(!opName && (!sigOp || !sigOp.drawn || sigOp.len < 20)){
-    toast('시술자 서명을 하거나 원장명 확인에 체크해 주세요.');
+    toast('서명자(매장) 서명을 하거나 원장명 확인에 체크해 주세요.');
     $('#sigOperatorBlock').scrollIntoView({behavior:'smooth', block:'center'});
     return;
   }
@@ -1781,15 +2192,18 @@ $('#btnSubmit').addEventListener('click', async ()=>{
     const t = TREATMENTS[d.treatment];
     const seq = state.records.filter(r=> (r.signedAt||'').slice(0,10) === signedAt.slice(0,10)).length + 1;
     const id = 'CS-' + signedAt.slice(0,10).replace(/-/g,'') + '-' + String(seq).padStart(3,'0');
+    const isMem = !!t.membership;
 
     const rec = {
-      formVersion: 2,
+      formVersion: isMem ? 3 : 2,
       id, treatment:d.treatment, treatmentName:t.name,
       isTattoo: !!d.isTattoo,
+      membership: isMem ? d.membership : null,
+      terms: isMem ? membershipTermsSections(d.membership) : null,
       customer: d.customer,
       procedure: d.procedure,
       minor: d.minor,
-      health: d.isTattoo ? d.health : d.healthList,
+      health: isMem ? [] : (d.isTattoo ? d.health : d.healthList),
       agrees: (d._allAgrees||[]).map(a=>{
         const row = d.agrees.find(x=>x.key===a.key);
         return { key:a.key, title:a.title, req:a.req, tag:a.tag, body:a.body, checked:!!(row && row.checked) };
@@ -1815,9 +2229,11 @@ $('#btnSubmit').addEventListener('click', async ()=>{
       locked: true,
       hashAlgo: (window.crypto && crypto.subtle) ? 'sha256' : 'fnv',
       photos: [],
-      history: [{ at: signedAt, type:'시술', text: t.name + ' 동의서 작성 및 서명' }]
+      history: [{ at: signedAt, type: isMem?'회원권':'시술', text: isMem
+        ? ((d.membership && d.membership.product) || '회원권') + ' 가입 및 동의서 서명'
+        : t.name + ' 동의서 작성 및 서명' }]
     };
-    rec.hash = await sha256(canonicalOf(rec));
+    rec.hash = await sha256(canonicalFor(rec));
     state.records.push(rec);
     saveRecords();
     state.draft = null;
@@ -1867,30 +2283,33 @@ function sigBox(title, dataUrl){
   return `<div class="sigbox"><img src="${dataUrl}" alt="${esc(title)}" /><div class="stamp">${esc(title)}</div></div>`;
 }
 
-function extraSections(rec){
-  const photos = (rec.photos||[]).map(p=>`<div class="photo"><img src="${p.dataUrl}" alt=""><span class="lb">${esc(p.label||'사진')}</span></div>`).join('');
-  const tl = (rec.history||[]).map(h=>`<div class="tl"><div class="d">${fmtKST(h.at)}</div><div class="t"><b>${esc(h.type)}</b> · ${esc(h.text)}</div></div>`).join('');
-  return `
-  <div class="section" style="margin-top:18px">
-    <div class="doc">
-      <h4 style="margin-top:0">사진 기록 <span class="tiny muted" style="font-weight:400">(추가 전용)</span></h4>
+function extraSections(rec, opt={}){
+  const photoLabels = opt.photoLabels || ['시술 전','시술 후','리터치'];
+  const histTypes = opt.histTypes || ['리터치','사후관리','상담','메모'];
+  const title = opt.title || '사진 기록';
+  const photoBlock = opt.photos === false ? '' : (()=>{
+    const photos = (rec.photos||[]).map(p=>`<div class="photo"><img src="${p.dataUrl}" alt=""><span class="lb">${esc(p.label||'사진')}</span></div>`).join('');
+    return `
+      <h4 style="margin-top:0">${esc(title)} <span class="tiny muted" style="font-weight:400">(추가 전용)</span></h4>
       <div class="photos" id="photoList">${photos || '<div class="tiny muted">아직 등록된 사진이 없습니다.</div>'}</div>
       <div style="margin-top:12px; display:flex; gap:8px">
         <select class="input" id="photoLabel" style="flex:0 0 110px; padding:10px">
-          <option value="시술 전">시술 전</option>
-          <option value="시술 후">시술 후</option>
-          <option value="리터치">리터치</option>
+          ${photoLabels.map(l=>`<option value="${esc(l)}">${esc(l)}</option>`).join('')}
         </select>
         <label class="btn" style="flex:1; padding:11px; font-size:13.5px">＋ 사진 추가
           <input type="file" id="photoInput" accept="image/*" class="hidden" />
         </label>
-      </div>
-
-      <h4>상담 · 시술 · 사후관리 이력</h4>
+      </div>`;
+  })();
+  const tl = (rec.history||[]).map(h=>`<div class="tl"><div class="d">${fmtKST(h.at)}</div><div class="t"><b>${esc(h.type)}</b> · ${esc(h.text)}</div></div>`).join('');
+  return `
+  <div class="section" style="margin-top:18px">
+    <div class="doc">${photoBlock}
+      <h4${opt.photos===false?' style="margin-top:0"':''}>${esc(opt.histTitle || '상담 · 시술 · 사후관리 이력')}</h4>
       <div class="timeline" id="timeline">${tl}</div>
       <div class="append">
         <select class="input" id="histType" style="flex:0 0 104px; padding:10px">
-          <option>리터치</option><option>사후관리</option><option>상담</option><option>메모</option>
+          ${histTypes.map(h=>`<option>${esc(h)}</option>`).join('')}
         </select>
         <input class="input" id="histText" placeholder="내용을 적어 주세요" style="padding:10px" />
         <button id="btnAddHist">추가</button>
@@ -1929,7 +2348,10 @@ async function renderDoc(rec, opts={}){
   const token = ++docRenderToken;
   const verified = await verifyRecord(rec);
   if(token !== docRenderToken) return;
-  if(isStandardRecord(rec)) renderStdDoc(rec, opts, verified);
+  const dt = $('#docTitle');
+  if(dt) dt.textContent = rec.membership ? '회원권 동의서' : '동의서 상세';
+  if(rec.membership) renderMembDoc(rec, opts, verified);
+  else if(isStandardRecord(rec)) renderStdDoc(rec, opts, verified);
   else renderLegacyDoc(rec, opts, verified);
 }
 
@@ -2118,6 +2540,99 @@ function renderStdDoc(rec, opts, verified){
   bindExtraSections(rec, ()=> renderDoc(rec));
 }
 
+/* --- 회원권(선불 이용권) 동의서 상세 --- */
+function renderMembDoc(rec, opts, verified){
+  const m = rec.membership || {};
+  const c = rec.customer || {};
+  const b = rec.business || {};
+  const exp = m.expiry || memExpiryOf(m);
+  const terms = rec.terms || membershipTermsSections(m);
+  const agreeRows = (rec.agrees||[]).map(a=>`<div class="agree-line ${a.req?'':'opt'}">
+      <span class="mk">${a.checked?'✓':'—'}</span>
+      <span class="t">${esc(a.title)} <span class="tagr" style="font-weight:700">${a.req?'필수':'선택'}</span></span>
+      <span class="tiny muted">${a.checked?'동의':'미동의'}</span>
+    </div>`).join('');
+
+  $('#docBody').innerHTML = `
+    <div class="doc-hero">
+      <div class="okcircle">✓</div>
+      <h2>${opts.justSubmitted ? '회원권 가입이 완료되었습니다' : '회원권 가입 동의서'}</h2>
+      <p>${opts.justSubmitted ? '서명과 함께 잠겼습니다. 내용은 수정할 수 없습니다.' : '제출된 동의서는 수정 잠금 상태입니다.'}</p>
+      <div style="margin-top:12px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap">
+        <span class="pill lock">🔒 수정 잠금</span>
+        <span class="pill brand">💳 회원권</span>
+        <span class="pill brand">서명 ${fmtKST(rec.signedAt,false)}</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="doc">
+        <div class="doc-head">
+          <div class="shop">${esc(b.name || shopName())}</div>
+          <h3>회원권 가입 동의서</h3>
+          <div class="no">문서번호 ${esc(rec.id)}</div>
+        </div>
+
+        <h4>이용자</h4>
+        <div class="kv"><div class="k">성명</div><div class="v">${esc(c.name||'-')}</div></div>
+        ${c.birth?`<div class="kv"><div class="k">생년월일</div><div class="v">${esc(c.birth)}</div></div>`:''}
+        <div class="kv"><div class="k">연락처</div><div class="v">${esc(c.phone||'-')}</div></div>
+
+        <h4>회원권 정보</h4>
+        <div class="kv"><div class="k">유형</div><div class="v">${esc(m.type||'-')}</div></div>
+        <div class="kv"><div class="k">상품·구성</div><div class="v">${esc(m.product||'-')}</div></div>
+        <div class="kv"><div class="k">결제 금액</div><div class="v">${esc(memPriceLabel(m.price)||'-')}${m.payMethod?' · '+esc(m.payMethod):''}</div></div>
+        <div class="kv"><div class="k">이용 횟수·적립</div><div class="v">${esc(m.usage||'-')}</div></div>
+        <div class="kv"><div class="k">가입일</div><div class="v">${esc(m.start||'-')}</div></div>
+        <div class="kv"><div class="k">유효기간</div><div class="v">${esc(memPeriodLabel(m))}</div></div>
+        <div class="kv"><div class="k">만료일</div><div class="v">${esc(exp||'-')}</div></div>
+        <div class="kv"><div class="k">양도</div><div class="v">${esc(m.transfer||'-')}</div></div>
+        ${m.note?`<div class="notice" style="margin-top:10px"><h4>매장 특약</h4><div class="small">${esc(m.note)}</div></div>`:''}
+
+        <h4>회원권 약관 · 환불 규정</h4>
+        ${terms.map(s=>`
+          <div class="tiny" style="font-weight:800; color:var(--accent-deep); margin:10px 0 4px">${esc(s.n)} ${esc(s.title)}</div>
+          <ul style="margin:0; padding-left:16px">${s.items.map(x=>`<li style="font-size:12px; line-height:1.6; color:#334155; margin:2px 0">${esc(x)}</li>`).join('')}</ul>
+        `).join('')}
+
+        <h4>동의 항목</h4>
+        ${agreeRows}
+        <div class="legal">본인은 위 회원권의 유형·결제금액·이용 횟수·유효기간 및 중도 해지·환불 기준을 안내받고 이해하였으며, 이에 자발적으로 동의합니다.</div>
+
+        <h4>서명</h4>
+        <div class="sigcols">
+          ${sigBox('이용자 서명 · '+fmtKST(rec.signedAt,false), rec.signature)}
+          <div class="sigbox">${rec.operatorSignature
+            ? `<img src="${rec.operatorSignature}" alt="매장 서명" />`
+            : `<div style="font-size:15px; font-weight:700; padding:20px 0">${esc(rec.operatorName||b.operator||b.owner||'원장')}</div>`}
+            <div class="stamp">매장 · ${rec.operatorSignature?'서명':'이름 확인'} · ${fmtKST(rec.signedAt,false)}</div>
+          </div>
+        </div>
+
+        <div class="hashbox"><b>무결성 확인값(${rec.hashAlgo==='sha256'?'SHA-256':'FNV'})</b><br/>${esc(rec.hash||'')}</div>
+        <div class="verify ${verified.ok?'ok':'bad'}">${verified.ok?'🔐 서명 이후 내용이 변경되지 않았습니다':'⚠️ 원본과 확인값이 일치하지 않습니다'}</div>
+      </div>
+    </div>
+
+    ${extraSections(rec, {photos:false, histTypes:['이용','상담','메모'], histTitle:'이용 · 상담 이력'})}
+
+    <div class="section" style="margin-top:16px; padding-bottom:10px">
+      <div class="banner" style="padding:0">
+        <div class="in">🔒 <div><b>원본은 잠겨 있습니다.</b> 회원권 내용·약관 동의는 수정되지 않고 이력만 뒤에 추가됩니다. 인쇄·PDF로 보관하면 가입 내용과 환불 기준의 증빙이 됩니다.</div></div>
+      </div>
+    </div>
+
+    <div class="footnav static">
+      <button class="btn" id="btnDocBack2">목록으로</button>
+      <button class="btn primary" id="btnPrint2">인쇄 · PDF 저장</button>
+    </div>
+  `;
+
+  $('#btnDocBack2').addEventListener('click', ()=>{ state.currentId=null; renderDashboard(); show('dashboard'); });
+  $('#btnPrint2').addEventListener('click', ()=> printRecord(rec));
+  bindExtraSections(rec, ()=> renderDoc(rec));
+}
+
 /* --- 기존(미용) 기록 상세 --- */
 function renderLegacyDoc(rec, opts, verified){
   const t = TREATMENTS[rec.treatment] || {name:rec.treatmentName||rec.treatment, em:'📄'};
@@ -2178,7 +2693,7 @@ function renderLegacyDoc(rec, opts, verified){
 
 async function verifyRecord(rec){
   if(!rec.hash) return {ok:false};
-  const h = await sha256(rec.formVersion>=2 ? canonicalOf(rec) : canonicalLegacy(rec));
+  const h = await sha256(canonicalFor(rec));
   return { ok: h === rec.hash };
 }
 
@@ -2207,7 +2722,8 @@ function shrinkImage(file, maxSide=900, quality=0.72){
 
 /* ---------------- print / PDF ---------------- */
 function printRecord(rec){
-  $('#print-area').innerHTML = isStandardRecord(rec) ? stdPrintHTML(rec) : legacyPrintHTML(rec);
+  $('#print-area').innerHTML = rec.membership ? membPrintHTML(rec)
+    : (isStandardRecord(rec) ? stdPrintHTML(rec) : legacyPrintHTML(rec));
   window.print();
 }
 
@@ -2432,6 +2948,84 @@ function legacyPrintHTML(rec){
       </div>
       <div class="p-meta">무결성 확인값(${rec.hashAlgo}): ${esc(rec.hash||'')}</div>
     </div>`;
+}
+
+/* ---------------- 회원권 인쇄 (A4) ---------------- */
+function membPrintHTML(rec){
+  const m = rec.membership || {};
+  const c = rec.customer || {};
+  const b = rec.business || {};
+  const exp = m.expiry || memExpiryOf(m);
+  const terms = rec.terms || membershipTermsSections(m);
+  const agreeItems = (rec.agrees||[]).map(a=>
+    `<div class="li"><span class="mk">${a.checked?'☑':'☐'}</span>${esc(a.title)} (${a.req?'필수':'선택'}) — ${a.checked?'동의':'미동의'}</div>`).join('');
+  const privacy = (rec.agrees||[]).find(a=>a.key==='mem_privacy');
+  const sigBlock = (label, dataUrl, fallback) => `
+    <div style="flex:1">${esc(label)}
+      <div class="sigimg">${dataUrl ? `<img src="${dataUrl}" alt="${esc(label)}" />`
+        : `<div style="height:64px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700">${esc(fallback||'')} (이름 확인)</div>`}</div>
+    </div>`;
+
+  return `
+  <div class="p-doc">
+    <div class="p-page">
+      ${pHdr(b.name||'', '[회원권] 가입 동의서', rec.id)}
+      ${(b.address||b.phone)?`<div class="p-sub">${esc(b.address||'')}${b.phone?` · ${esc(b.phone)}`:''}</div>`:''}
+      <h1 style="margin-top:8px">회 원 권 가 입 동 의 서</h1>
+
+      <h2>1. 회원권 정보</h2>
+      <table>
+        <tr><th>회원권 유형</th><td>${esc(m.type||'')}</td><th>상품·구성명</th><td>${esc(m.product||'')}</td></tr>
+        <tr><th>결제 금액</th><td>${esc(memPriceLabel(m.price)||'')}</td><th>결제 수단</th><td>${esc(m.payMethod||'')}</td></tr>
+        <tr><th>이용 횟수·적립</th><td colspan="3">${esc(m.usage||'')}</td></tr>
+        <tr><th>가입일</th><td>${esc(m.start||'')}</td><th>유효기간</th><td>${esc(memPeriodLabel(m))}${exp?` (만료일 ${esc(exp)})`:''}</td></tr>
+        <tr><th>양도 여부</th><td colspan="3">${esc(m.transfer||'')}</td></tr>
+        ${m.note?`<tr><th>매장 특약</th><td colspan="3">${esc(m.note)}</td></tr>`:''}
+      </table>
+
+      <h2>2. 이용자 정보</h2>
+      <table>
+        <tr><th>성명</th><td>${esc(c.name||'')}</td><th>연락처</th><td>${esc(c.phone||'')}</td></tr>
+        <tr><th>생년월일</th><td>${esc(c.birth||'-')}</td><th>작성일시</th><td>${fmtKST(rec.signedAt)} (KST)</td></tr>
+      </table>
+
+      <h2>3. 회원권 약관 요약</h2>
+      ${terms.map(s=>`<div class="li" style="margin-top:3px"><b>${esc(s.n)} ${esc(s.title)}</b></div>
+        ${s.items.map((x,i)=>`<div class="li" style="padding-left:12px">· ${esc(x)}</div>`).join('')}`).join('')}
+
+      <h2>4. 동의 항목</h2>
+      ${agreeItems}
+      <div class="p-warn" style="margin-top:8px">본인은 위 회원권의 유형·결제금액·이용 횟수·유효기간 및 중도 해지·환불 기준을 안내받고 이해하였으며, 이에 자발적으로 동의합니다. 본 동의서는 「방문판매 등에 관한 법률」에 따른 계속거래 계약에 적용됩니다.</div>
+
+      <div style="text-align:right; font-size:9.5px; margin-top:8px">${fmtDate(rec.signedAt)}</div>
+      <div class="sigrow">
+        ${sigBlock('이용자(서명)', rec.signature, c.name)}
+        ${sigBlock('매장(원장) 서명 또는 인', rec.operatorSignature, (b.operator || b.owner || rec.operatorName || ''))}
+      </div>
+      <div class="p-meta">문서번호 ${esc(rec.id)} · 서명 일시 ${fmtKST(rec.signedAt)} (KST) · 무결성 확인값(${rec.hashAlgo}): ${esc(rec.hash||'')}</div>
+    </div>
+
+    <div class="p-page">
+      ${pHdr(b.name||'', '[회원권] 약관 및 환불 규정', rec.id)}
+      <h2>회원권 이용 약관</h2>
+      ${terms.map(s=>`
+        <div class="li" style="margin-top:6px; font-weight:700">${esc(s.n)} ${esc(s.title)}</div>
+        <ul class="p-ul">${s.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}
+
+      <h2>개인정보 수집·이용 동의</h2>
+      <div class="li">${esc(privacy ? privacy.body : '성명·연락처·회원권 결제·이용 이력을 회원권 관리 목적으로 수집·이용합니다.')}</div>
+      <div class="li" style="margin-top:4px">동의 여부: ${privacy && privacy.checked ? '☑ 동의' : '☐ 미동의'} · 회원권 약관 및 환불 규정 최종 동의: ${(rec.agrees||[]).find(a=>a.key==='mem_terms'&&a.checked)?'☑ 동의':'☐ 미동의'}</div>
+
+      <h2>매장 정보</h2>
+      <table>
+        <tr><th>상호(명칭)</th><td>${esc(b.name||'')}</td><th>대표자</th><td>${esc(b.owner||'')}</td></tr>
+        <tr><th>시술자</th><td>${esc(b.operator||'')}</td><th>연락처</th><td>${esc(b.phone||'')}</td></tr>
+        <tr><th>주소</th><td colspan="3">${esc(b.address||'')}</td></tr>
+      </table>
+      <div class="li" style="margin-top:8px">이 약관은 가입 시 이용자에게 안내·교부되었으며, 이용자는 동의서 사본의 발급을 요청할 수 있습니다.</div>
+      <div class="p-meta">이 동의서는 ${esc(b.name||'')}에서 ${fmtDate(rec.signedAt)} 발급되었습니다. 문서번호 ${esc(rec.id)}</div>
+    </div>
+  </div>`;
 }
 
 /* ---------------- 첫 실행 온보딩 ---------------- */
