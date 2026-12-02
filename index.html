@@ -339,13 +339,52 @@
   .tcard.mem .stdtag{color:#1D4ED8; background:#EFF6FF}
   .tcard.mem.sel{background:linear-gradient(135deg,#EEF5FF,#E4EEFF)}
   .tcard.skin{
-    grid-column:1 / -1; flex-direction:row; align-items:center; gap:12px;
-    background:linear-gradient(135deg,#FFFFFF,#FFF6F9); border-color:#EBD0DA;
+    background:linear-gradient(135deg,#FFFFFF,#FFF7FA); border-color:#EBD0DA;
   }
-  .tcard.skin .em{font-size:23px}
-  .tcard.skin .txtw{flex:1; display:flex; flex-direction:column; gap:2px; min-width:0}
   .tcard.skin .stdtag{color:#9F1239; background:#FFF1F2}
-  .tcard.skin.sel{background:linear-gradient(135deg,#FFF3F7,#FFE9F0)}
+  .tcard.skin.sel{background:linear-gradient(135deg,#FFF3F7,#FFE9F0); border-color:#D98BA3; box-shadow:0 6px 18px rgba(190,18,60,.14)}
+
+  /* ---------- 피부관리 인체·피부 구조 도식 ---------- */
+  .figcard{border:1px solid var(--line); border-radius:16px; background:#fff; padding:12px 12px 10px; margin-top:10px}
+  .fighd{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12.5px; color:var(--accent-deep); margin-bottom:4px}
+  .fighd b{font-weight:800}
+  .fighd .tiny{font-weight:500}
+  .figtabs{display:flex; gap:3px; background:#F1F5FB; border-radius:999px; padding:2px}
+  .figtabs button{border:0; background:transparent; font-size:11px; font-weight:800; color:var(--muted); padding:5px 11px; border-radius:999px; font-family:inherit; line-height:1.2}
+  .figtabs button.on{background:#fff; color:var(--accent-deep); box-shadow:0 1px 4px rgba(15,23,42,.12)}
+  .figsvg{display:flex; justify-content:center; padding:2px 0 0}
+  .figsvg svg{display:block; width:100%; max-width:196px; height:auto}
+  .figsvg svg.bodyfig{max-width:126px}
+  .figwrap .figsvg svg{max-width:100%; height:auto}
+  .diagram .ln{fill:none; stroke:#B9C7D9; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round}
+  .diagram .sl{fill:#fff; stroke:#B9C7D9; stroke-width:1.6; stroke-linejoin:round}
+  .diagram .soft{fill:#F4F8FC}
+  .diagram .wh{fill:#fff; stroke:#B9C7D9; stroke-width:1.5}
+  .diagram .zone{fill:transparent; stroke:transparent; stroke-width:1.2; transition:fill .16s, stroke .16s; pointer-events:all; cursor:pointer}
+  .diagram .zone:hover{fill:rgba(190,18,60,.07); stroke:rgba(190,18,60,.3)}
+  .diagram .zone.on{fill:rgba(190,18,60,.18); stroke:rgba(190,18,60,.55)}
+  .diagram.static .zone{cursor:default; pointer-events:none}
+  .diagram.static .zone:hover{fill:transparent; stroke:transparent}
+  .diagram.static .zone.on:hover{fill:rgba(190,18,60,.18); stroke:rgba(190,18,60,.55)}
+  .diagram .figtx{font-size:8.5px; font-weight:700; fill:#5B6B80; font-family:inherit}
+  .diagram .lbtx{font-size:8.5px; font-weight:800; fill:#334155; font-family:inherit}
+  .zonechips{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px}
+  .zonechips button{border:1px solid var(--line); background:#F8FAFD; color:#41546B; font-size:11px; font-weight:700; padding:6px 9px; border-radius:9px; font-family:inherit; line-height:1.2}
+  .zonechips button.on{background:#FFF1F5; border-color:#E8A7BA; color:#9F1239}
+  .fighint{font-size:11px; color:var(--muted); line-height:1.55; margin-top:8px}
+  .figsel{display:flex; flex-wrap:wrap; gap:5px; margin-top:9px}
+  .figsel span{font-size:10.5px; font-weight:800; color:#9F1239; background:#FFF1F5; border:1px solid #F3CDD9; border-radius:999px; padding:4px 8px}
+  .structcap{font-size:11.5px; color:#41546B; line-height:1.55; margin-top:8px}
+  .structcap b{color:#9F1239}
+  .structcap .lay{display:block; margin-top:3px}
+  .structcap .lay.off{color:var(--muted)}
+  .figrow{display:flex; gap:10px; justify-content:space-between; align-items:flex-end; flex-wrap:nowrap}
+  .figrow .figcell{flex:1; min-width:0; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:flex-end}
+  .figrow .figcell svg{height:128px; width:auto; max-width:100%}
+  .figrow .figcell .cap{font-size:10px; color:var(--muted); margin-top:4px}
+  .figwrap{margin-top:12px; border:1px solid var(--line); border-radius:14px; padding:12px; background:#FBFDFF}
+  .figwrap .figttl{font-size:12.5px; font-weight:800; color:var(--accent-deep); margin-bottom:6px}
+  .figwrap .figlist{font-size:11px; color:#41546B; margin-top:8px; line-height:1.5}
   .tsec{border:1px solid var(--line); border-radius:14px; background:#fff; padding:14px; margin-bottom:10px}
   .tsec .hd{display:flex; gap:8px; align-items:center; font-size:13px; font-weight:800; color:var(--accent-deep); margin-bottom:8px}
   .tsec .hd .n{
@@ -386,6 +425,12 @@
     #print-area .sigimg img{max-width:100%; height:64px; object-fit:contain}
     #print-area .p-meta{font-size:8.5px; color:#475569; margin-top:8px; border-top:1px dashed #64748B; padding-top:5px; word-break:break-all}
     #print-area .p-warn{border:1.2px solid #BE123C; padding:6px 8px; font-size:9.5px; margin-top:8px; font-weight:700}
+    #print-area .figrow{display:flex; gap:24px; justify-content:center; align-items:flex-start; margin-top:6px}
+    #print-area .figrow .figcell{flex:1; text-align:center}
+    #print-area .figrow .figcell svg{height:88px; width:auto; max-width:100%}
+    #print-area svg.structfig{display:block; width:100%; max-width:288px; height:auto}
+    #print-area .figrow .figcell .cap{font-size:8px; color:#475569; margin-top:1px}
+    #print-area .p-figline{font-size:9px; margin-top:3px; line-height:1.45}
     #print-area .p-page{page-break-after:always; padding-bottom:6px}
     #print-area .p-page:last-child{page-break-after:auto}
     #print-area .p-head{display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #1E3A5F; padding-bottom:4px}
@@ -698,9 +743,33 @@
           <label>주요 피부 고민 (복수 선택)</label>
           <div class="chips" id="skinConcerns"></div>
         </div>
-        <div class="field">
-          <label>희망 관리 부위</label>
-          <input class="input" id="skinArea" placeholder="예: 얼굴 전체, 볼·코, 등" autocomplete="off" />
+
+        <div class="figcard">
+          <div class="fighd"><b>피부 구조 한눈에 보기</b><span class="tiny muted">고민을 고르면 관련 층이 켜집니다</span></div>
+          <div class="figsvg" id="skinStructSvg"></div>
+          <div class="structcap" id="skinStructCap"></div>
+        </div>
+
+        <div class="field" style="margin-top:16px">
+          <label>희망 관리 부위 <span class="tiny muted" style="font-weight:400">— 그림을 눌러 선택</span></label>
+          <div class="figcard" style="margin-top:0">
+            <div class="fighd"><b>얼굴 · 목 · 데콜테</b><span class="tiny muted">좌·우는 고객 기준</span></div>
+            <div class="figsvg" id="skinFaceSvg"></div>
+            <div class="zonechips" id="skinFaceChips"></div>
+          </div>
+          <div class="figcard">
+            <div class="fighd"><b>바디</b>
+              <div class="figtabs" id="skinBodyTabs">
+                <button type="button" data-bodyview="front" class="on">앞면</button>
+                <button type="button" data-bodyview="back">뒷면</button>
+              </div>
+            </div>
+            <div class="figsvg" id="skinBodySvg"></div>
+            <div class="zonechips" id="skinBodyChips"></div>
+          </div>
+          <div class="figsel" id="skinSelSummary"></div>
+          <input class="input" id="skinArea" placeholder="예: 얼굴 전체, 볼·코, 등" autocomplete="off" style="margin-top:10px" />
+          <div class="fighint">그림에서 부위를 고르면 이 칸에 자동으로 적립됩니다. 예: 얼굴 전체, 턱 여드름 — 직접 덧붙여도 됩니다.</div>
         </div>
         <div class="field">
           <label>현재 사용 중인 기초·기능성 제품, 원장 상담 메모</label>
@@ -1092,8 +1161,8 @@ const COMMON_AGREES = [
     body:'성명, 연락처, 생년월일(선택), 시술 부위 사진을 시술 상담·이력 관리·사후관리 안내·분쟁 대응 증빙 목적으로 수집합니다. 보관 기간은 시술일로부터 {years}년이며, 기간이 지나면 파기합니다. 동의를 거부할 수 있으나 이 경우 시술 진행이 어려울 수 있습니다.' },
   { key:'sensitive', req:true, tag:'필수', title:'민감정보(건강정보) 처리 동의',
     body:'알레르기, 병력, 복용 약물 등 건강 관련 정보를 시술 안전 확인과 사후관리 목적으로 수집·이용합니다. 이 정보는 시술을 위한 목적 외에는 사용하지 않습니다.' },
-  { key:'photo_keep', req:false, tag:'선택', title:'시술 전·후 사진 촬영 및 보관 동의',
-    body:'시술 전·후 상태 기록, 사후관리, 분쟁 대비 증빙을 위해 시술 부위 사진을 촬영·보관합니다. 제3자에게 제공하지 않으며 언제든 철회할 수 있습니다.' },
+  { key:'photo_keep', req:true, tag:'필수', title:'시술 전·후 사진 촬영 및 보관 동의',
+    body:'시술 전·후 상태 기록, 사후관리, 분쟁 대비 증빙을 위해 시술 부위 사진을 촬영·보관합니다. 제3자에게 제공하지 않으며 홍보 목적으로는 별도 동의 없이 사용하지 않습니다. 사진 촬영·보관은 시술 기록의 필수 항목으로, 동의하지 않으면 시술 진행이 어려울 수 있습니다.' },
   { key:'photo_marketing', req:false, tag:'선택', title:'사진 활용(홍보) 동의',
     body:'인스타그램·블로그 등 매장 홍보물에 사진을 활용하는 데 동의합니다. 얼굴이 드러나지 않는 형태로 사용하며, 언제든지 철회할 수 있습니다. 동의하지 않아도 시술에는 영향이 없습니다.' },
   { key:'procedure', req:true, tag:'필수', title:'시술 동의 및 주의사항 확인',
@@ -1108,7 +1177,7 @@ function tattooAgrees(){
     { key:'explain_caution', req:true, tag:'필수', title:'문신행위 전후 이용자가 준수하여야 할 유의사항에 대하여 시술자로부터 충분한 설명을 들었습니다.', body:'24시간 물 접촉 금지, 1~2주 사우나·수영·음주 금지, 딱지 제거 금지, 6개월간 헌혈 제한 등을 안내받았습니다.' },
     { key:'voluntary', req:true, tag:'필수', title:'문신행위는 이용자의 자발적 의사에 따릅니다.', body:'강요나 권유에 의한 것이 아니라 본인의 의사로 결정하였습니다.' },
     { key:'privacy5', req:true, tag:'필수', title:'성명, 연락처 등 개인정보를 수집·이용하는 것에 동의하며, 해당 정보를 관련 법령에 따라 일정 기간(5년) 보관해야 함을 설명 들었습니다.', body:'「문신사법」 제18조에 따라 시술 기록을 5년간 보관하며, 목적 외 사용과 제3자 제공을 하지 않습니다.' },
-    { key:'photo_keep', req:false, tag:'선택', title:'시술 전·후 사진 촬영 및 보관 동의', body:'시술 전·후 상태 기록과 분쟁 대비 증빙 목적으로 시술 부위 사진을 촬영·보관합니다. 언제든 철회할 수 있습니다.' },
+    { key:'photo_keep', req:true, tag:'필수', title:'시술 전·후 사진 촬영 및 보관 동의', body:'시술 전·후 상태 기록과 분쟁 대비 증빙 목적으로 시술 부위 사진을 촬영·보관합니다. 제3자에게 제공하지 않으며 홍보 목적으로는 별도 동의 없이 사용하지 않습니다. 동의하지 않으면 시술 진행이 어려울 수 있습니다.' },
     { key:'photo_marketing', req:false, tag:'선택', title:'사진 활용(홍보) 동의', body:'매장 홍보물에 사진을 활용하는 데 동의합니다. 얼굴이 드러나지 않는 형태로 사용하며, 동의하지 않아도 시술에는 영향이 없습니다.' }
   ];
 }
@@ -1124,7 +1193,7 @@ const TREATMENTS = {
     sub:'금액권·횟수권·패키지 가입 시 작성합니다.'
   },
   skin: {
-    name:'피부관리 · 에스테틱', tag:'상담·시술 동의서', em:'💆‍♀️', minutes:'', tattoo:false, skin:true,
+    name:'피부관리·에스테틱', tag:'상담 차트·동의서', em:'💆‍♀️', minutes:'', tattoo:false, skin:true,
     sub:'피부관리실·에스테틱 상담 차트와 안전 체크 동의서',
     contra:[
       '관리 부위에 상처·화상·감염성 피부질환(헤르페스 등)이 있는 경우',
@@ -1281,6 +1350,178 @@ const SKIN_SAFETY = [
     ph:'예: 어제 등산 후 선번' }
 ];
 
+/* ============================================================
+   피부관리 인체·피부 구조 도식 (SVG)
+   얼굴·목·데콜테 / 바디 앞·뒷면 / 피부 단면(표피·진피·모공·피지선)
+   ============================================================ */
+const FACE_ZONES = [
+  { key:'forehead', label:'이마·T존' },
+  { key:'eyes',     label:'눈가' },
+  { key:'cheekL',   label:'왼쪽 볼·광대' },
+  { key:'cheekR',   label:'오른쪽 볼·광대' },
+  { key:'nose',     label:'코' },
+  { key:'mouth',    label:'입가·턱선' },
+  { key:'neck',     label:'목·데콜테' }
+];
+const BODY_ZONES = {
+  front: [
+    { key:'chest', label:'가슴·데콜테' },
+    { key:'belly', label:'복부·옆구리' },
+    { key:'arms',  label:'팔' },
+    { key:'thigh', label:'허벅지' },
+    { key:'calf',  label:'종아리' }
+  ],
+  back: [
+    { key:'nape',    label:'승모근·목뒤' },
+    { key:'scapula', label:'등·견갑' },
+    { key:'arms',    label:'팔' },
+    { key:'hip',     label:'엉덩이·힙' },
+    { key:'thigh',   label:'허벅지' },
+    { key:'calf',    label:'종아리' }
+  ]
+};
+const BODY_ZONE_LABELS = {};
+['front','back'].forEach(v=> BODY_ZONES[v].forEach(z=>{ BODY_ZONE_LABELS[z.key] = z.label; }));
+
+/* 피부 고민 → 피부 층 */
+const CONCERN_LAYER = {
+  '여드름·트러블':'pore', '모공·피지':'pore',
+  '홍조·열감':'dermis', '탄력·주름':'dermis',
+  '건조·속당김':'epi', '예민·장벽손상':'epi', '기미·색소침착':'epi'
+};
+const LAYER_NAMES = { epi:'표피(각질·장벽)', dermis:'진피(콜라겐·탄력)', pore:'모공·피지선' };
+const LAYER_ROWS = [
+  ['epi',    '표피 — 보습·진정·각질 정돈'],
+  ['dermis', '진피 — 탄력·리프팅·진정'],
+  ['pore',   '모공·피지선 — 압출·피지 조절']
+];
+function skinLayersOf(concerns){
+  const out = [];
+  (concerns||[]).forEach(c=>{ const L = CONCERN_LAYER[c]; if(L && out.indexOf(L)<0) out.push(L); });
+  return out;
+}
+function figWave(x0, x1, y, amp, step){
+  let d = 'M' + x0 + ',' + y, i = 0;
+  for(let x=x0; x+step<=x1; x+=step, i++){
+    d += ' q' + (step/2) + ',' + (i%2 ? -amp : amp) + ' ' + step + ',0';
+  }
+  return d;
+}
+
+/* --- 얼굴·목·데콜테 --- */
+function skinFaceSVG(sel, opt){
+  sel = sel || [];
+  const st = !!(opt && opt.static);
+  const on = k => sel.indexOf(k)>=0 ? ' on' : '';
+  const tap = k => st ? '' : ' data-zone="face:' + k + '"';
+  return '<svg class="diagram facefig' + (st?' static':'') + '" viewBox="0 0 220 250" role="img" aria-label="얼굴·목·데콜테 관리 부위 도식">'
+    + '<path class="sl soft" d="M100,160 C105,168 115,168 120,160 L120,190 C142,196 166,206 184,226 L36,226 C54,206 78,196 100,190 Z"/>'
+    + '<ellipse class="sl soft" cx="61" cy="96" rx="4.5" ry="9"/>'
+    + '<ellipse class="sl soft" cx="159" cy="96" rx="4.5" ry="9"/>'
+    + '<path class="sl" d="M110,26 C86,26 62,48 62,84 C62,108 67,128 80,146 C89,158 100,166 110,166 C120,166 131,158 140,146 C153,128 158,108 158,84 C158,48 134,26 110,26 Z"/>'
+    + '<path class="ln" d="M82,78 C88,73 97,73 102,77"/>'
+    + '<path class="ln" d="M118,77 C123,73 132,73 138,78"/>'
+    + '<path class="wh" d="M82,88 C88,82 97,82 102,88 C97,93 88,93 82,88 Z"/>'
+    + '<path class="wh" d="M118,88 C123,82 132,82 138,88 C132,93 123,93 118,88 Z"/>'
+    + '<path class="ln" d="M110,88 L110,105 C110,109 107,111 105,109 M110,105 C110,109 113,111 115,109"/>'
+    + '<path class="ln" d="M99,132 C104,128 116,128 121,132 C116,137 104,137 99,132 Z"/>'
+    + '<path class="ln" d="M84,206 C94,198 104,196 110,200 C116,196 126,198 136,206"/>'
+    + '<path class="zone' + on('forehead') + '" d="M86,52 C94,45 126,45 134,52 C136,62 134,70 130,74 C119,69 101,69 90,74 C86,70 84,62 86,52 Z"' + tap('forehead') + '/>'
+    + '<ellipse class="zone' + on('eyes') + '" cx="92" cy="88" rx="12.5" ry="8.5"' + tap('eyes') + '/>'
+    + '<ellipse class="zone' + on('eyes') + '" cx="128" cy="88" rx="12.5" ry="8.5"' + tap('eyes') + '/>'
+    + '<ellipse class="zone' + on('cheekR') + '" cx="80" cy="110" rx="13" ry="13.5"' + tap('cheekR') + '/>'
+    + '<ellipse class="zone' + on('cheekL') + '" cx="140" cy="110" rx="13" ry="13.5"' + tap('cheekL') + '/>'
+    + '<path class="zone' + on('nose') + '" d="M105,82 C101,94 105,104 110,105 C115,104 119,94 115,82 Z"' + tap('nose') + '/>'
+    + '<path class="zone' + on('mouth') + '" d="M93,122 C101,117 119,117 127,122 C128,134 121,143 110,145 C99,143 92,134 93,122 Z"' + tap('mouth') + '/>'
+    + '<path class="zone' + on('neck') + '" d="M100,161 C105,169 115,169 120,161 L121,190 C142,196 166,206 184,226 L36,226 C54,206 78,196 99,190 Z"' + tap('neck') + '/>'
+    + '</svg>';
+}
+
+/* --- 바디 앞·뒷면 --- */
+function skinBodySVG(view, sel, opt){
+  sel = sel || [];
+  const v = view === 'back' ? 'back' : 'front';
+  const st = !!(opt && opt.static);
+  const on = k => sel.indexOf(k)>=0 ? ' on' : '';
+  const tap = k => st ? '' : ' data-zone="body:' + k + '"';
+  const head = v === 'back'
+    ? '<circle class="sl soft" cx="80" cy="26" r="17"/><path class="ln" d="M65,22 C70,12 90,12 95,22"/>'
+    : '<circle class="sl" cx="80" cy="26" r="17"/>';
+  const detail = v === 'back'
+    ? '<path class="ln" d="M80,56 L80,158" stroke-dasharray="3 4" stroke="#D5E0EC"/>'
+    : '<path class="ln" d="M68,58 C74,53 86,53 92,58"/><circle class="ln" cx="80" cy="122" r="1.4" stroke="#C9D6E4"/>';
+  const zonesFront = '<path class="zone' + on('chest') + '" d="M60,58 C68,54 92,54 100,58 L102,94 C88,99 72,99 58,94 Z"' + tap('chest') + '/>'
+    + '<path class="zone' + on('belly') + '" d="M58,96 C70,101 90,101 102,96 L103,142 C88,148 72,148 57,142 Z"' + tap('belly') + '/>';
+  const zonesBack = '<path class="zone' + on('nape') + '" d="M72,42 L88,42 C94,54 100,60 106,68 C92,62 68,62 54,68 C60,60 66,54 72,42 Z"' + tap('nape') + '/>'
+    + '<path class="zone' + on('scapula') + '" d="M56,70 C70,64 90,64 104,70 L106,116 C90,122 70,122 54,116 Z"' + tap('scapula') + '/>'
+    + '<path class="zone' + on('hip') + '" d="M55,148 C68,155 92,155 105,148 L105,170 C92,176 68,176 55,170 Z"' + tap('hip') + '/>';
+  return '<svg class="diagram bodyfig' + (st?' static':'') + '" viewBox="0 0 160 300" role="img" aria-label="바디 ' + (v==='back'?'뒷면':'앞면') + ' 관리 부위 도식">'
+    + '<rect class="sl" x="58" y="158" width="21" height="134" rx="10.5"/>'
+    + '<rect class="sl" x="81" y="158" width="21" height="134" rx="10.5"/>'
+    + '<rect class="sl" x="36" y="62" width="14" height="106" rx="7"/>'
+    + '<rect class="sl" x="110" y="62" width="14" height="106" rx="7"/>'
+    + '<path class="sl" d="M73,54 C60,56 50,62 48,74 L44,102 C43,118 46,134 51,148 L55,168 C64,174 96,174 105,168 L109,148 C114,134 117,118 116,102 L112,74 C110,62 100,56 87,54 Z"/>'
+    + '<rect class="sl" x="73" y="40" width="14" height="16" rx="4"/>'
+    + head + detail
+    + (v === 'back' ? zonesBack : zonesFront)
+    + '<rect class="zone' + on('arms') + '" x="36" y="62" width="14" height="106" rx="7"' + tap('arms') + '/>'
+    + '<rect class="zone' + on('arms') + '" x="110" y="62" width="14" height="106" rx="7"' + tap('arms') + '/>'
+    + '<rect class="zone' + on('thigh') + '" x="58" y="160" width="21" height="68" rx="10.5"' + tap('thigh') + '/>'
+    + '<rect class="zone' + on('thigh') + '" x="81" y="160" width="21" height="68" rx="10.5"' + tap('thigh') + '/>'
+    + '<rect class="zone' + on('calf') + '" x="58" y="232" width="21" height="58" rx="10.5"' + tap('calf') + '/>'
+    + '<rect class="zone' + on('calf') + '" x="81" y="232" width="21" height="58" rx="10.5"' + tap('calf') + '/>'
+    + '</svg>';
+}
+
+/* --- 피부 단면(표피·진피·모공·피지선) --- */
+function skinStructSVG(layers, opt){
+  layers = layers || [];
+  const st = !!(opt && opt.static);
+  const on = k => layers.indexOf(k)>=0 ? ' on' : '';
+  const surface = figWave(72, 290, 34, 2.2, 10);
+  const bottom = figWave(72, 290, 118, 2.2, 14);
+  const coll = [88, 104].map(y=>'<path class="ln" d="' + figWave(150, 218, y, 3, 12) + '" stroke="#D3DEEC"/>').join('');
+  const fatcells = [[158,132],[184,140],[210,132],[236,140],[262,132],[282,141]]
+    .map(p=>'<circle class="ln" cx="' + p[0] + '" cy="' + p[1] + '" r="6" stroke="#D8E3F0"/>').join('');
+  return '<svg class="diagram structfig' + (st?' static':'') + '" viewBox="0 0 300 174" role="img" aria-label="피부 단면 구조 도식">'
+    + '<rect x="72" y="34" width="218" height="32" fill="#FDF3F6" stroke="#EED6DF" stroke-width="1"/>'
+    + '<rect x="72" y="66" width="218" height="52" fill="#F8F5FB" stroke="#E3D9EC" stroke-width="1"/>'
+    + '<rect x="72" y="118" width="218" height="34" fill="#F8FBFD" stroke="#D8E3F0" stroke-width="1"/>'
+    + fatcells
+    + '<rect class="zone' + on('epi') + '" x="72" y="34" width="218" height="32"' + (st?'':' data-layer="epi"') + '/>'
+    + '<rect class="zone' + on('dermis') + '" x="72" y="66" width="218" height="52"' + (st?'':' data-layer="dermis"') + '/>'
+    + '<path class="ln" d="' + surface + '"/>'
+    + '<path class="ln" d="M72,66 L290,66"/>'
+    + '<path class="ln" d="' + bottom + '"/>'
+    + coll
+    + '<text class="figtx" x="80" y="55">표피 · 각질·장벽</text>'
+    + '<text class="figtx" x="80" y="97">진피 · 콜라겐·탄력</text>'
+    + '<text class="figtx" x="80" y="139">피하지방</text>'
+    + '<ellipse class="wh" cx="240" cy="34" rx="6.5" ry="2.8"/>'
+    + '<path class="ln" d="M233.5,34 C231,56 232,84 237,100"/>'
+    + '<path class="ln" d="M246.5,34 C249,56 248,84 243,100"/>'
+    + '<path class="ln" d="M237,100 C237,107 243,107 243,100"/>'
+    + '<path class="ln" d="M240,35 L240,104" stroke="#CBD8E6"/>'
+    + '<path class="ln" d="M244,82 C249,80 253,82 256,84"/>'
+    + '<ellipse class="wh" cx="264" cy="86" rx="9" ry="6.5"/>'
+    + '<text class="figtx" x="240" y="166" text-anchor="middle">모공·피지선</text>'
+    + '<rect class="zone' + on('pore') + '" x="231" y="30" width="18" height="80" rx="9"' + (st?'':' data-layer="pore"') + '/>'
+    + '<ellipse class="zone' + on('pore') + '" cx="264" cy="86" rx="12" ry="10"' + (st?'':' data-layer="pore"') + '/>'
+    + '</svg>';
+}
+function skinStructCapHTML(layers, opt){
+  layers = layers || [];
+  const nameList = layers.map(k=>'<b>' + LAYER_NAMES[k] + '</b>').join(' · ');
+  const lead = nameList
+    ? '선택한 고민과 관련된 층: ' + nameList + ' — 이 층을 중심으로 관리합니다.'
+    : (opt && opt.record
+        ? '표피·진피·모공·피지선의 구조와 관리 원리를 함께 안내했습니다.'
+        : '고민을 고르면 관련 층이 켜집니다.');
+  const rows = LAYER_ROWS.map(r=>'<span class="lay' + (layers.indexOf(r[0])>=0 ? '' : ' off') + '">'
+    + (layers.indexOf(r[0])>=0 ? '● ' : '○ ') + r[1] + '</span>').join('');
+  return lead + rows;
+}
+
 const SKIN_AFTERCARE = [
   '48시간 동안 자외선 차단제를 꼼꼼히 바르고 직사광선·태닝을 피해 주세요.',
   '2~3일간 사우나·찜질방·격한 운동·음주를 피해 주세요.',
@@ -1289,17 +1530,17 @@ const SKIN_AFTERCARE = [
   '보습·진정 케어를 이어 가고, 이상 반응이 지속되면 매장에 연락해 주세요.'
 ];
 
-/* 에스테틱 관리 동의 항목 (필수 3 + 선택 2) */
+/* 에스테틱 관리 동의 항목 (필수 4 + 선택 1) */
 function skinAgrees(){
   return [
     { key:'skin_privacy', req:true, tag:'필수', title:'개인정보 수집·이용 동의',
       body:'성명, 연락처, 생년월일(선택), 피부 상태·관리 이력, 관리 전후 사진을 상담·관리 이력 관리·사후관리 안내·분쟁 대응 증빙 목적으로 수집합니다. 보관 기간은 마지막 관리일로부터 {years}년이며, 기간이 지나면 파기합니다. 동의를 거부할 수 있으나 이 경우 관리 진행이 어려울 수 있습니다.' },
     { key:'skin_sensitive', req:true, tag:'필수', title:'민감정보(피부·건강 상태) 처리 동의',
-      body:'알레르기, 복용 약·연고, 최근 시술·병력, 임신·수유 여부 등 건강 관련 정보를 관리 전 안전 확인과 사후관리 목적으로 수집·이용합니다. 이 정보는 관리 목적 외에는 사용하지 않으며, 관리 전후 사진은 선택 동의한 경우에만 촬영합니다.' },
+      body:'알레르기, 복용 약·연고, 최근 시술·병력, 임신·수유 여부 등 건강 관련 정보를 관리 전 안전 확인과 사후관리 목적으로 수집·이용합니다. 이 정보는 관리 목적 외에는 사용하지 않으며, 관리 전후 사진은 기록·증빙 목적으로 촬영하고 홍보에는 별도 동의 없이 사용하지 않습니다.' },
     { key:'skin_procedure', req:true, tag:'필수', title:'에스테틱 관리 안내 확인 및 동의',
       body:'에스테틱 관리는 의료 행위가 아닌 미용 관리이며, 개인의 피부 상태에 따라 결과가 다를 수 있음을 안내받았습니다. 관리 후 일시적인 붉어짐·열감·각질·트러블이 나타날 수 있고, 관리 중 불편하면 즉시 말씀해 주시면 중단·조절합니다.' },
-    { key:'skin_photo_keep', req:false, tag:'선택', title:'관리 전·후 피부 사진 촬영 및 보관 동의',
-      body:'피부 상태 변화 기록, 사후관리, 분쟁 대비 증빙을 위해 관리 부위 사진을 촬영·보관합니다. 제3자에게 제공하지 않으며 언제든 철회할 수 있습니다.' },
+    { key:'skin_photo_keep', req:true, tag:'필수', title:'관리 전·후 피부 사진 촬영 및 보관 동의',
+      body:'피부 상태 변화 기록, 사후관리, 분쟁 대비 증빙을 위해 관리 부위 사진을 촬영·보관합니다. 제3자에게 제공하지 않으며 홍보 목적으로는 별도 동의 없이 사용하지 않습니다. 동의하지 않으면 관리 진행이 어려울 수 있습니다.' },
     { key:'skin_photo_marketing', req:false, tag:'선택', title:'사진 활용(홍보) 동의',
       body:'인스타그램·블로그 등 매장 홍보물에 사진을 활용하는 데 동의합니다. 얼굴이 드러나지 않는 형태로 사용하며, 언제든지 철회할 수 있습니다. 동의하지 않아도 관리에는 영향이 없습니다.' }
   ];
@@ -1646,7 +1887,8 @@ function emptyMembership(){
            start: todayISO(), period:'12', expiry:'', transfer:'', note:'' };
 }
 function emptySkin(){
-  return { kinds:[], skinType:'', concerns:[], area:'', memo:'', safety:{} };
+  return { kinds:[], skinType:'', concerns:[], face:[], body:[], bodyView:'front',
+           area:'', _auto:[], memo:'', safety:{} };
 }
 function applyStepLabels(mode){
   const labels = mode === 'mem'
@@ -1700,7 +1942,10 @@ function startNew(){
 }
 function renderTreatmentGrid(){
   const g = $('#treatmentGrid');
-  g.innerHTML = Object.entries(TREATMENTS).map(([key,t])=>{
+  const ORDER = ['membership','brow','liner','lip','smp','lash','skin','wax','nail'];
+  const keys = ORDER.filter(k=> TREATMENTS[k]).concat(Object.keys(TREATMENTS).filter(k=> ORDER.indexOf(k)<0));
+  g.innerHTML = keys.map(key=>{
+    const t = TREATMENTS[key];
     const sel = state.draft?.treatment===key ? 'sel' : '';
     if(t.membership){
       return `<button class="tcard mem ${sel}" data-t="${key}">
@@ -1715,11 +1960,9 @@ function renderTreatmentGrid(){
     if(t.skin){
       return `<button class="tcard skin ${sel}" data-t="${key}">
         <div class="em">${t.em}</div>
-        <div class="txtw">
-          <div class="nm">${esc(t.name)}</div>
-          <div class="tag">${esc(t.tag)}</div>
-        </div>
-        <div class="stdtag">에스테틱 상담</div>
+        <div class="nm">${esc(t.name)}</div>
+        <div class="tag">${esc(t.tag)}</div>
+        <div class="stdtag">상담·동의</div>
       </button>`;
     }
     return `<button class="tcard ${t.tattoo?'std':''} ${sel}" data-t="${key}">
@@ -1770,16 +2013,92 @@ function renderSkinChips(reset){
   const d = state.draft; if(!d) return;
   if(!d.skin || reset) d.skin = emptySkin();
   const s = d.skin;
+  s.face = s.face || []; s.body = s.body || []; s.bodyView = s.bodyView || 'front';
   const kindsBox = $('#skinKinds'), concBox = $('#skinConcerns');
   if(kindsBox) kindsBox.innerHTML = SKIN_KINDS.map(k=>
     `<button class="chip ${s.kinds.includes(k)?'on':''}" data-kind="${esc(k)}">${esc(k)}</button>`).join('');
   if(concBox) concBox.innerHTML = SKIN_CONCERNS.map(k=>
     `<button class="chip ${s.concerns.includes(k)?'on':''}" data-concern="${esc(k)}">${esc(k)}</button>`).join('');
   if($('#skinType')) $('#skinType').value = s.skinType || '';
+  renderSkinStruct();
+  renderSkinFigures();
   if($('#skinArea')) $('#skinArea').value = s.area || '';
   if($('#skinMemo')) $('#skinMemo').value = s.memo || '';
   syncSkinPreview();
 }
+
+/* 그림 선택 부위의 이름 목록 */
+function diagramAreaLabels(s){
+  const out = [];
+  FACE_ZONES.forEach(z=>{ if((s.face||[]).includes(z.key)) out.push(z.label); });
+  ['front','back'].forEach(v=> BODY_ZONES[v].forEach(z=>{
+    if((s.body||[]).includes(z.key) && out.indexOf(z.label)<0) out.push(z.label);
+  }));
+  return out;
+}
+
+function renderSkinStruct(){
+  const s = state.draft?.skin; if(!s || !$('#skinStructSvg')) return;
+  const layers = skinLayersOf(s.concerns);
+  $('#skinStructSvg').innerHTML = skinStructSVG(layers);
+  $('#skinStructCap').innerHTML = skinStructCapHTML(layers);
+}
+
+function renderSkinFigures(){
+  const s = state.draft?.skin; if(!s || !$('#skinFaceSvg')) return;
+  s.face = s.face || []; s.body = s.body || [];
+  const view = s.bodyView === 'back' ? 'back' : 'front';
+  $('#skinFaceSvg').innerHTML = skinFaceSVG(s.face);
+  $('#skinFaceChips').innerHTML = FACE_ZONES.map(z=>
+    `<button type="button" data-zchip="face:${z.key}" class="${s.face.includes(z.key)?'on':''}">${esc(z.label)}</button>`).join('');
+  $('#skinBodySvg').innerHTML = skinBodySVG(view, s.body);
+  $('#skinBodyChips').innerHTML = BODY_ZONES[view].map(z=>
+    `<button type="button" data-zchip="body:${z.key}" class="${s.body.includes(z.key)?'on':''}">${esc(z.label)}</button>`).join('');
+  $$('#skinBodyTabs button').forEach(b=> b.classList.toggle('on', b.dataset.bodyview === view));
+  const labels = diagramAreaLabels(s);
+  $('#skinSelSummary').innerHTML = labels.length
+    ? labels.map(l=>`<span>${esc(l)}</span>`).join('')
+    : '<span style="color:var(--muted); background:#F4F7FB; border-color:var(--line)">선택한 부위 없음</span>';
+}
+
+/* 그림에서 고른 부위를 '희망 관리 부위' 문구에 반영 (직접 쓴 문구는 지킵니다) */
+function rebuildSkinArea(){
+  const s = state.draft?.skin; if(!s) return;
+  const prev = s._auto || [];
+  const manual = (s.area||'').split(',').map(t=>t.trim()).filter(t=> t && prev.indexOf(t)<0);
+  const auto = diagramAreaLabels(s);
+  s.area = auto.concat(manual).join(', ');
+  s._auto = auto;
+  if($('#skinArea')) $('#skinArea').value = s.area;
+  syncSkinPreview();
+}
+
+function toggleSkinZone(kind, key){
+  const s = state.draft?.skin; if(!s) return;
+  if(kind === 'face'){
+    s.face = s.face || [];
+    const i = s.face.indexOf(key);
+    if(i>=0) s.face.splice(i,1); else s.face.push(key);
+  } else {
+    s.body = s.body || [];
+    const i = s.body.indexOf(key);
+    if(i>=0) s.body.splice(i,1); else s.body.push(key);
+  }
+  rebuildSkinArea();
+  renderSkinFigures();
+}
+
+$('#skinSection').addEventListener('click', e=>{
+  const t = e.target.closest('[data-zone],[data-zchip],[data-bodyview]');
+  if(!t) return;
+  const s = state.draft?.skin; if(!s) return;
+  if(t.dataset.bodyview){ s.bodyView = t.dataset.bodyview; renderSkinFigures(); return; }
+  const raw = t.dataset.zchip || t.dataset.zone;
+  if(!raw) return;
+  const parts = raw.split(':');
+  toggleSkinZone(parts[0], parts[1]);
+});
+
 function syncSkinPreview(){
   const box = $('#skinPreview'); if(!box) return;
   const s = state.draft?.skin || {};
@@ -1808,6 +2127,7 @@ $('#skinConcerns').addEventListener('click', e=>{
   const k = b.dataset.concern, s = state.draft.skin;
   s.concerns = s.concerns.includes(k) ? s.concerns.filter(x=>x!==k) : s.concerns.concat(k);
   b.classList.toggle('on');
+  renderSkinStruct();
   syncSkinPreview();
 });
 $('#skinType').addEventListener('change', e=>{ state.draft.skin.skinType = e.target.value; syncSkinPreview(); });
@@ -2309,7 +2629,7 @@ function renderStep3(){
   if(isSkin){
     $('#agreeTag').textContent = '에스테틱 · 관리 안내 동의';
     $('#tTitle3').textContent = '안내 확인 및 동의';
-    $('#tSub3').textContent = '필수 3개 항목에 동의해야 관리가 진행됩니다. 선택 항목은 동의하지 않아도 괜찮습니다.';
+    $('#tSub3').textContent = `사진 촬영·보관 동의를 포함한 필수 ${skinAgrees().filter(a=>a.req).length}개 항목에 동의해야 관리가 진행됩니다. 홍보 활용 동의는 선택입니다.`;
     $('#skinCareList').innerHTML = SKIN_AFTERCARE.map(x=>`<li>${esc(x)}</li>`).join('');
     const all = skinAgrees().map(a=>Object.assign({}, a, { body:a.body.replace('{years}', state.settings.years) }));
     d._allAgrees = all;
@@ -2320,8 +2640,8 @@ function renderStep3(){
   $('#agreeTag').textContent = isTat ? '서식 제1호 · 문신행위 동의서' : '동의 항목';
   $('#tTitle3').textContent = isTat ? '설명 확인 및 동의' : (t.name + ' 동의 항목');
   $('#tSub3').textContent = isTat
-    ? '시술자에게 아래 항목의 설명을 듣고 이해한 뒤 체크해 주세요. 필수 5개에 동의해야 시술을 진행할 수 있습니다.'
-    : t.sub + ' · 천천히 읽어 보시고 동의 항목을 체크해 주세요.';
+    ? `시술자에게 아래 항목의 설명을 듣고 이해한 뒤 체크해 주세요. 사진 촬영·보관 동의를 포함한 필수 ${tattooAgrees().filter(a=>a.req).length}개에 동의해야 시술을 진행할 수 있습니다.`
+    : t.sub + ' · 사진 촬영·보관 동의를 포함한 필수 항목에 동의해야 진행됩니다.';
 
   $('#careAcc').style.display = 'block';
   $('#careList').innerHTML = (isTat ? AFTERCARE_STD : t.aftercare).map(x=>`<li>${esc(x)}</li>`).join('');
@@ -3007,6 +3327,31 @@ function skinSafetyRows(rec){
   }).join('');
 }
 
+/* 상담 차트 아래에 들어가는 도식 블록 (상세 보기·저장본 공통) */
+function chartFigBlock(rec){
+  const s = rec.skin || {};
+  const face = s.face || [], body = s.body || [];
+  const labels = diagramAreaLabels({ face, body });
+  const layers = skinLayersOf(s.concerns);
+  const frontOn = BODY_ZONES.front.some(z=> body.includes(z.key));
+  const backOn = BODY_ZONES.back.some(z=> body.includes(z.key));
+  const cells = [];
+  if(face.length) cells.push(`<div class="figcell">${skinFaceSVG(face,{static:true})}<div class="cap">얼굴·목·데콜테</div></div>`);
+  if(frontOn) cells.push(`<div class="figcell">${skinBodySVG('front', body, {static:true})}<div class="cap">바디 앞면</div></div>`);
+  if(backOn) cells.push(`<div class="figcell">${skinBodySVG('back', body, {static:true})}<div class="cap">바디 뒷면</div></div>`);
+  return `
+    ${cells.length ? `<div class="figwrap">
+      <div class="figttl">관리 부위 도식</div>
+      <div class="figrow">${cells.join('')}</div>
+      <div class="figlist">선택 부위 · ${labels.map(l=>esc(l)).join(' / ')}</div>
+    </div>` : ''}
+    <div class="figwrap">
+      <div class="figttl">피부 구조 · 고민 연결</div>
+      <div class="figsvg" style="max-width:100%">${skinStructSVG(layers,{static:true})}</div>
+      <div class="structcap">${skinStructCapHTML(layers,{record:true})}</div>
+    </div>`;
+}
+
 function renderSkinDoc(rec, opts, verified){
   const s = rec.skin || {};
   const c = rec.customer || {};
@@ -3050,6 +3395,7 @@ function renderSkinDoc(rec, opts, verified){
         <div class="kv"><div class="k">피부 타입</div><div class="v">${esc(s.skinType||'-')}</div></div>
         <div class="kv"><div class="k">주요 고민</div><div class="v">${esc((s.concerns||[]).join(' · ')||'-')}</div></div>
         <div class="kv"><div class="k">희망 부위</div><div class="v">${esc(s.area||'-')}</div></div>
+        ${chartFigBlock(rec)}
         ${s.memo?`<div class="notice" style="margin-top:10px"><h4>사용 제품 · 상담 메모</h4><div class="small">${esc(s.memo)}</div></div>`:''}
 
         <h4>시술 전 피부·건강 안전 체크</h4>
@@ -3501,6 +3847,29 @@ function membPrintHTML(rec){
 }
 
 /* ---------------- 피부관리·에스테틱 인쇄 (A4) ---------------- */
+function printFigRow(s){
+  s = s || {};
+  const face = s.face || [], body = s.body || [];
+  const labels = diagramAreaLabels({ face, body });
+  const frontOn = BODY_ZONES.front.some(z=> body.includes(z.key));
+  const backOn = BODY_ZONES.back.some(z=> body.includes(z.key));
+  const cells = [];
+  if(face.length) cells.push(`<div class="figcell">${skinFaceSVG(face,{static:true})}<div class="cap">얼굴·목·데콜테</div></div>`);
+  if(frontOn) cells.push(`<div class="figcell">${skinBodySVG('front', body, {static:true})}<div class="cap">바디 앞면</div></div>`);
+  if(backOn) cells.push(`<div class="figcell">${skinBodySVG('back', body, {static:true})}<div class="cap">바디 뒷면</div></div>`);
+  if(!cells.length) return `<div class="p-figline">※ 희망 관리 부위: ${esc(s.area||'-')} (부위 도식 미선택)</div>`;
+  return `<div class="figrow">${cells.join('')}</div>
+    <div class="p-figline">선택 부위: ${labels.map(l=>esc(l)).join(' · ')}</div>`;
+}
+function printStructBlock(s){
+  const layers = skinLayersOf(s.concerns);
+  const lead = layers.length
+    ? '선택한 고민과 관련된 층: ' + layers.map(k=>LAYER_NAMES[k]).join(' · ') + ' — 이 층을 중심으로 관리합니다.'
+    : '표피·진피·모공·피지선의 구조와 관리 원리를 함께 안내했습니다.';
+  return `<h2>2. 피부 구조 이해</h2>
+    <div style="max-width:288px">${skinStructSVG(layers,{static:true})}</div>
+    <div class="p-figline">${esc(lead)}</div>`;
+}
 function skinPrintHTML(rec){
   const s = rec.skin || {};
   const c = rec.customer || {};
@@ -3557,13 +3926,16 @@ function skinPrintHTML(rec){
     </div>
 
     <div class="p-page">
-      ${pHdr(b.name||'', '[에스테틱] 사후관리 안내문', rec.id)}
-      <h2>관리 후 사후관리 (5항목)</h2>
+      ${pHdr(b.name||'', '[에스테틱] 관리 부위·피부 구조 기록 · 사후관리', rec.id)}
+      <h2>1. 관리 부위 도식</h2>
+      ${printFigRow(s)}
+      ${printStructBlock(s)}
+      <h2>3. 관리 후 사후관리 (5항목)</h2>
       <ul class="p-ul">
         ${((rec.aftercare&&rec.aftercare.length)?rec.aftercare:SKIN_AFTERCARE).map(x=>`<li>${esc(x)}</li>`).join('')}
       </ul>
       <div class="li" style="margin-top:6px">이상 반응이 지속되면 매장${b.phone?`(${esc(b.phone)})`:''}으로 연락해 주시고, 필요하면 피부과 진료를 받으세요.</div>
-      <h2>매장 정보</h2>
+      <h2>4. 매장 정보</h2>
       <table>
         <tr><th>상호(명칭)</th><td>${esc(b.name||'')}</td><th>대표자</th><td>${esc(b.owner||'')}</td></tr>
         <tr><th>관리자</th><td>${esc(b.operator||'')}</td><th>연락처</th><td>${esc(b.phone||'')}</td></tr>
