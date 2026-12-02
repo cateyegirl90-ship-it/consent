@@ -3543,17 +3543,8 @@ function skinPrintHTML(rec){
       </table>
       ${yes.length?`<div class="p-warn">※ '예' 응답 ${yes.length}건(${esc(yes.map(q=>q.label).join(', '))}) — 관리 강도 조절 또는 원장 상담 후 진행</div>`:''}
       <div class="li" style="margin-top:6px">※ 위 항목 중 '예'가 있는 경우 원장이 피부 상태를 직접 확인하고 관리 강도·기기·제품을 정한 뒤 진행합니다. 필요하면 관리를 연기할 수 있습니다.</div>
-    </div>
 
-    <div class="p-page">
-      ${pHdr(b.name||'', '[에스테틱] 동의 · 사후관리 안내문', rec.id)}
-      <h2>4. 관리 후 사후관리 (5항목)</h2>
-      <ul class="p-ul">
-        ${((rec.aftercare&&rec.aftercare.length)?rec.aftercare:SKIN_AFTERCARE).map(x=>`<li>${esc(x)}</li>`).join('')}
-      </ul>
-      <div class="li" style="margin-top:6px">이상 반응이 지속되면 매장${b.phone?`(${esc(b.phone)})`:''}으로 연락해 주시고, 필요하면 피부과 진료를 받으세요.</div>
-
-      <h2>5. 동의 항목</h2>
+      <h2>4. 동의 항목</h2>
       ${agreeItems}
       <div class="p-warn" style="margin-top:8px">${esc(SKIN_LEGAL)}</div>
 
@@ -3562,15 +3553,24 @@ function skinPrintHTML(rec){
         <div style="flex:1">이용자(서명) <div class="sigimg"><img src="${rec.signature||''}" alt="이용자 서명" /></div></div>
         <div style="flex:1">관리자(서명 또는 인) <div class="sigimg">${rec.operatorSignature?`<img src="${rec.operatorSignature}" alt="관리자 서명" />`:`<div style="height:64px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700">${esc(rec.operatorName||b.operator||b.owner||'')} (원장명 확인)</div>`}</div></div>
       </div>
+      <div class="p-meta">문서번호 ${esc(rec.id)} · 서명 일시 ${fmtKST(rec.signedAt)} (KST) · 무결성 확인값(${rec.hashAlgo}): ${esc(rec.hash||'')}</div>
+    </div>
 
-      <h2>6. 매장 정보</h2>
+    <div class="p-page">
+      ${pHdr(b.name||'', '[에스테틱] 사후관리 안내문', rec.id)}
+      <h2>관리 후 사후관리 (5항목)</h2>
+      <ul class="p-ul">
+        ${((rec.aftercare&&rec.aftercare.length)?rec.aftercare:SKIN_AFTERCARE).map(x=>`<li>${esc(x)}</li>`).join('')}
+      </ul>
+      <div class="li" style="margin-top:6px">이상 반응이 지속되면 매장${b.phone?`(${esc(b.phone)})`:''}으로 연락해 주시고, 필요하면 피부과 진료를 받으세요.</div>
+      <h2>매장 정보</h2>
       <table>
         <tr><th>상호(명칭)</th><td>${esc(b.name||'')}</td><th>대표자</th><td>${esc(b.owner||'')}</td></tr>
         <tr><th>관리자</th><td>${esc(b.operator||'')}</td><th>연락처</th><td>${esc(b.phone||'')}</td></tr>
         <tr><th>주소</th><td colspan="3">${esc(b.address||'')}</td></tr>
       </table>
       <div class="li" style="margin-top:8px">이 동의서는 관리 전 상담 내용과 안전 확인, 동의를 기록한 것으로, 이용자는 사본 발급을 요청할 수 있습니다.</div>
-      <div class="p-meta">문서번호 ${esc(rec.id)} · 서명 일시 ${fmtKST(rec.signedAt)} (KST) · 무결성 확인값(${rec.hashAlgo}): ${esc(rec.hash||'')}<br/>이 동의서는 ${esc(b.name||'')}에서 ${fmtDate(rec.signedAt)} 발급되었습니다. 보관 기간 ${esc(String(b.years||state.settings.years))}년</div>
+      <div class="p-meta">이 동의서는 ${esc(b.name||'')}에서 ${fmtDate(rec.signedAt)} 발급되었습니다. 문서번호 ${esc(rec.id)} · 보관 기간 ${esc(String(b.years||state.settings.years))}년</div>
     </div>
   </div>`;
 }
