@@ -213,6 +213,7 @@
   .seg button.on[data-yn="아니오"]{background:var(--ok-soft); border-color:#C6EDE4; color:var(--ok)}
   .q .qdetail{margin-top:9px}
   .q.alert-on{border-color:#F5B7C2; background:#FFF6F8}
+  .q.life-on{border-color:#C7D3E4; background:#F6FAFF}
   .q .qalert{font-size:10.5px; font-weight:800; color:var(--warn); margin-top:7px; display:none}
   .q.alert-on .qalert{display:block}
   .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
@@ -343,6 +344,26 @@
   }
   .tcard.skin .stdtag{color:#9F1239; background:#FFF1F2}
   .tcard.skin.sel{background:linear-gradient(135deg,#FFF3F7,#FFE9F0); border-color:#D98BA3; box-shadow:0 6px 18px rgba(190,18,60,.14)}
+
+  /* ---------- 속눈썹 연장 ---------- */
+  .tcard.lashx{
+    background:linear-gradient(135deg,#FFFFFF,#F6F2FF); border-color:#D5CCEE;
+  }
+  .tcard.lashx .stdtag{color:#5B3FA8; background:#F1ECFF}
+  .tcard.lashx.sel{background:linear-gradient(135deg,#F7F3FF,#EDE6FF); border-color:#9C87D6; box-shadow:0 6px 18px rgba(91,63,168,.16)}
+  .chips.curllist{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+  .chips.curllist .chip{
+    display:flex; flex-direction:column; align-items:flex-start; gap:2px;
+    padding:9px 11px; border-radius:12px; text-align:left; line-height:1.3;
+  }
+  .chips.curllist .chip b{font-size:12.5px; font-weight:800}
+  .chips.curllist .chip span{font-size:10.5px; font-weight:500; color:var(--muted)}
+  .chips.curllist .chip.on{border-color:#9C87D6; background:#F1ECFF; color:#4C358F}
+  .chips.curllist .chip.on span{color:#5B3FA8}
+  .lashgroup{margin-top:14px}
+  .lashgroup .ghd{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px}
+  .lashgroup .ghd b{font-size:12.5px; color:var(--accent-deep); font-weight:800}
+  .lashgroup .ghd .tiny{font-weight:500}
 
   /* ---------- 피부관리 인체·피부 구조 도식 ---------- */
   .figcard{border:1px solid var(--line); border-radius:16px; background:#fff; padding:12px 12px 10px; margin-top:10px}
@@ -559,7 +580,7 @@
     <div id="step1">
       <div class="section">
         <h2>받으실 시술을 선택해 주세요</h2>
-        <div class="sub">반영구·두피문신은 「문신 시술 표준 지침」 서식이, 회원권(선불 이용권)은 전용 약관·환불 동의서가, 피부관리·에스테틱은 상담차트·안전 체크 동의서가, 그 밖의 시술은 미용 동의서가 자동 적용됩니다.</div>
+        <div class="sub">반영구·두피문신은 「문신 시술 표준 지침」 서식이, 회원권(선불 이용권)은 전용 약관·환불 동의서가, 피부관리·에스테틱은 상담차트·안전 체크 동의서가, 속눈썹 연장은 연장 상담차트·시술 전 체크 동의서가, 그 밖의 시술은 미용 동의서가 자동 적용됩니다.</div>
         <div class="tgrid" id="treatmentGrid"></div>
       </div>
 
@@ -778,6 +799,52 @@
         <div class="mprev" id="skinPreview">관리 종류와 피부 타입을 고르면 상담 요약이 여기에 정리됩니다.</div>
       </div>
 
+      <!-- 속눈썹 연장 전용 상담 차트 -->
+      <div class="section" id="lashSection" style="display:none; margin-top:16px">
+        <h2>속눈썹 연장 상담 차트 <span class="pill brand">연장 전용</span></h2>
+        <div class="sub">원하는 디자인을 고르면 아래에 상담 요약이 정리됩니다. 원장 추천으로 진행해도 됩니다.</div>
+        <div class="field">
+          <label>속눈썹 연장 경험 <span class="req">*</span></label>
+          <div class="chips" id="lashExp">
+            <button type="button" class="chip" data-exp="유">유 · 경험 있어요</button>
+            <button type="button" class="chip" data-exp="무">무 · 처음이에요</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>원장 추천 디자인 상담 희망</label>
+          <div class="chips" id="lashConsult">
+            <button type="button" class="chip" data-consult="네">네, 상담을 원해요</button>
+            <button type="button" class="chip" data-consult="아니요">아니요, 원하는 스타일이 있어요</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>컬 선택 <span class="req">*</span> <span class="tiny muted" style="font-weight:400">— 복수 선택(믹스) 가능</span></label>
+          <div class="chips curllist" id="lashCurls"></div>
+        </div>
+        <div class="field">
+          <label>두께 선택 <span class="req">*</span></label>
+          <div class="chips" id="lashThick"></div>
+        </div>
+        <div class="field">
+          <label>길이 선택 <span class="req">*</span> <span class="tiny muted" style="font-weight:400">— 중복 선택 가능</span></label>
+          <div class="chips" id="lashLengths"></div>
+          <div class="fnote">예: 앞 10mm · 뒤 12mm처럼 구간을 나눠 고를 수 있습니다.</div>
+        </div>
+        <div class="field">
+          <label>시술 디자인 및 추가 옵션</label>
+          <div class="chips" id="lashDesign"></div>
+        </div>
+        <div class="field">
+          <label>할인 및 멤버십</label>
+          <div class="chips" id="lashDiscount"></div>
+        </div>
+        <div class="field">
+          <label>원장 메모 (길이 구간·디자인 등)</label>
+          <textarea class="input" id="lashMemo" placeholder="예: 앞 10mm·중간 11mm·뒤 12mm, 눈꼬리 C컬 / 3주 뒤 리터치 예약"></textarea>
+        </div>
+        <div class="mprev" id="lashPreview">경험·컬·두께·길이를 고르면 상담 요약이 여기에 정리됩니다.</div>
+      </div>
+
       <div class="section tattoo-only" style="display:none; margin-top:16px" id="minorBox">
         <h2>미성년자 보호자 동의 <span class="pill warn">법 제22조</span></h2>
         <div class="sub">만 19세 미만은 보호자 동의 없이 시술할 수 없습니다.</div>
@@ -857,6 +924,25 @@
           <div id="skinSafeAlerts"></div>
         </div>
       </div>
+      <div id="lashCheckWrap" style="display:none">
+        <div class="section" style="margin-top:14px">
+          <div class="softcard" style="display:flex; gap:8px; align-items:center; justify-content:space-between; margin-top:0">
+            <div>13개 항목(시술 전 확인 9 · 생활습관 4) 모두 답해 주세요. 해당되면 <b>예</b>를 누르고 메모를 남겨 주세요.</div>
+            <button class="btn tiny-btn" id="btnLashAllNo" style="flex:0 0 auto">모두 '아니오'로</button>
+          </div>
+        </div>
+        <div class="section" style="margin-top:14px">
+          <div class="lashgroup">
+            <div class="ghd"><b>1. 시술 전 확인</b><span class="tiny muted">'예'가 있으면 원장 확인 후 진행</span></div>
+            <div id="lashCheckList"></div>
+          </div>
+          <div class="lashgroup">
+            <div class="ghd"><b>2. 생활습관 참고</b><span class="tiny muted">유지력·말림 방향 안내에 반영</span></div>
+            <div id="lashLifeList"></div>
+          </div>
+          <div id="lashCheckAlerts"></div>
+        </div>
+      </div>
       <div class="section" id="precautionSection" style="margin-top:18px">
         <details class="acc">
           <summary>시술 전 확인해야 할 금기사항</summary>
@@ -897,6 +983,16 @@
             <div class="tiny" style="font-weight:800; color:var(--accent-deep); margin:4px 0 4px">관리 후 사후관리</div>
             <ul id="skinCareList"></ul>
             <div class="softcard" style="margin-top:10px">이상 반응이 지속되면 매장으로 연락해 주세요. 필요하면 피부과 진료를 권합니다.</div>
+          </div>
+        </details>
+        <details class="acc" id="lashCareAcc" style="display:none">
+          <summary>유지·사후관리 안내문 다시 보기</summary>
+          <div class="body">
+            <div class="tiny" style="font-weight:800; color:#5B3FA8; margin:4px 0 4px">속눈썹 탈락 주기·유지력 안내</div>
+            <ul id="lashNoticeList"></ul>
+            <div class="tiny" style="font-weight:800; color:var(--accent-deep); margin:10px 0 4px">사후관리</div>
+            <ul id="lashCareList"></ul>
+            <div class="softcard" style="margin-top:10px">붓기·발적·가려움이 지속되거나 눈이 충혈되면 매장으로 연락해 주세요. 필요하면 안과 진료를 권합니다.</div>
           </div>
         </details>
       </div>
@@ -1090,6 +1186,9 @@
    - 문신(반영구·두피문신): 보건복지부·KHEPI 「문신 시술 표준 지침(2026.7.)」
      서식 제1호(동의서) · 제2호(기록지) · 제3호(미성년자) · 제4호(건강상태)
    - 속눈썹펌·왁싱·네일: 기존 미용 동의서
+   - 속눈썹 연장: 연장 전용 상담차트(컬·두께·길이·옵션) + 시술 전 체크·생활습관·유지력 동의서
+   - 피부관리·에스테틱: 상담차트 + 안전 체크 동의서
+   - 회원권(선불 이용권): 약관·환불·노쇼 동의서
    단일 파일 / localStorage / Canvas 전자서명 / 인쇄(PDF)
    ============================================================ */
 const DB_KEY = 'yeoni_consent_records_v1';
@@ -1264,7 +1363,7 @@ const TREATMENTS = {
   },
   lash: {
     name:'속눈썹펌', tag:'속눈썹', em:'🦋', minutes:'약 60분', tattoo:false,
-    sub:'속눈썹펌·속눈썹 연장 공통',
+    sub:'속눈썹펌 전용 (연장은 👁️ 속눈썹 연장)',
     contra:[
       '임신 초기이거나 눈 주위에 염증·다래끼가 있는 경우',
       '최근 1개월 내 라식·라섹 등 눈 수술을 받은 경우',
@@ -1280,6 +1379,22 @@ const TREATMENTS = {
       '유지 기간은 약 4~6주이며 개인차가 있습니다.'
     ],
     extra:['시술 후 24시간 동안 물·화장을 하지 않겠습니다.','펌 유지 기간(약 4~6주)과 개인차를 안내받았습니다.']
+  },
+  eyelash: {
+    name:'속눈썹 연장', tag:'연장·상담차트', em:'👁️', minutes:'약 2시간', tattoo:false, lashExt:true,
+    sub:'속눈썹 연장 전용 상담 차트 · 시술 전 체크 · 동의서',
+    contra:[
+      '눈 주위에 염증·다래끼·눈꺼풀 피부염이 있는 경우',
+      '결막염·안구화상·심한 안구건조증 등 눈 질환으로 치료 중인 경우',
+      '라식·라섹 등 시력교정 수술 후 1년이 지나지 않은 경우',
+      '쌍꺼풀 수술 후 실밥을 제거하지 않은 경우',
+      '아이라인 반영구 시술 후 탈각기간이 지나지 않은 경우',
+      '이마·애교 필러·보톡스 시술 후 몰딩기간이 지나지 않은 경우',
+      '피부 잡티제거·레이저 시술 후 1개월이 지나지 않은 경우',
+      '속눈썹 펌 후 1~2개월이 지나지 않은 경우',
+      '글루·테이프·화장품 알레르기 반응이 있었던 경우',
+      '임신 중이거나 항암 치료 중인 경우'
+    ]
   },
   wax: {
     name:'왁싱', tag:'제모', em:'🪶', minutes:'약 30~60분', tattoo:false,
@@ -1549,6 +1664,97 @@ function skinAgrees(){
 const SKIN_LEGAL = '본인은 위 피부관리(에스테틱) 관리가 의료 행위가 아닌 미용 관리임을 안내받았으며, 관리의 방법·사용 제품·기기, 관리 후 발생할 수 있는 일시적 피부 반응과 사후관리 방법을 설명 듣고 이해하였습니다. 이에 자발적인 의사로 위 관리와 개인정보 수집·이용에 동의합니다.';
 
 /* ============================================================
+   속눈썹 연장 상담 차트 · 시술 전 체크 · 동의서
+   여니뷰티 기존 상담지(컬 5종·두께·길이·디자인 옵션)와
+   타샵 참고 상담지(생활습관·눈 관련 경과 체크)를 통합
+   ============================================================ */
+const LASH_CURLS = [
+  { k:'J컬',  d:'자연스럽고 차분한 컬' },
+  { k:'JC컬', d:'자연스러우면서 은은한 컬' },
+  { k:'C컬',  d:'또렷하고 가장 인기 있는 컬' },
+  { k:'CC컬', d:'또렷하고 화려한 컬' },
+  { k:'L컬',  d:'눈매를 올려주는 시원한 컬' }
+];
+const LASH_THICK = [
+  { k:'0.10t', d:'자연스러운 느낌' },
+  { k:'0.15t', d:'가장 많이 선택' },
+  { k:'0.20t', d:'또렷하고 풍성한 느낌' }
+];
+const LASH_LENGTHS = ['8mm','9mm','10mm','11mm','12mm','13mm'];
+const LASH_DESIGN = [
+  '기본모','숱추가 150%','숱추가 200%','숱추가 300%',
+  '플랫모 (가볍고 편안한 착용감)','브라운모 (부드러운 인상)','에어모 (가벼운 특수모)','언더래쉬 연장(또는 정리)'
+];
+const LASH_DISCOUNTS = ['첫 방문','멤버십 가입','후기 이벤트 참여'];
+
+/* 시술 전 확인 (9문항) — '예'는 원장 확인·상담 필요 */
+const LASH_CHECK = [
+  { key:'perm', label:'최근 속눈썹 펌',
+    q:'최근 1~2개월 안에 속눈썹 펌을 받았습니다.', ph:'예: 3주 전 우드펌' },
+  { key:'allergy', label:'알레르기·비염·아토피',
+    q:'알레르기, 비염, 아토피 등 알레르기 질환이 있습니다.', ph:'예: 아토피, 꽃가루 알레르기' },
+  { key:'lasik', label:'라식·라섹 등 시력교정 수술',
+    q:'라식·라섹 등 시력교정 수술을 받은 적이 있습니다. (1년 미만은 시술을 연기합니다)', ph:'예: 2024년 3월 라식' },
+  { key:'reaction', label:'화장품·연장 후 이상 반응',
+    q:'화장품 사용이나 속눈썹 연장 후 불편함·이상 반응을 경험한 적이 있습니다.', ph:'예: 글루 접촉 후 붓기' },
+  { key:'eye_disease', label:'눈 질환·안구건조증',
+    q:'결막염·안구화상·심한 안구건조증 등 눈 질환이 있거나 치료 중입니다.', ph:'예: 안구건조증 안약 사용 중' },
+  { key:'double_eyelid', label:'쌍꺼풀 수술 실밥',
+    q:'쌍꺼풀 수술을 받고 실밥을 아직 제거하지 않았습니다.', ph:'예: 지난주 수술' },
+  { key:'eyeliner', label:'아이라인 반영구 탈각기간',
+    q:'아이라인 반영구 시술을 받아 탈각기간이 지나지 않았습니다.', ph:'예: 2주 전 시술' },
+  { key:'filler', label:'필러·보톡스 몰딩기간',
+    q:'이마·애교 필러·보톡스 시술 후 몰딩기간(약 2주)이 지나지 않았습니다.', ph:'예: 3일 전 보톡스' },
+  { key:'laser', label:'잡티제거·레이저 1개월',
+    q:'피부 잡티제거·레이저 시술 후 1개월이 지나지 않았습니다.', ph:'예: 2주 전 토닝' }
+];
+/* 생활습관 참고 (4문항) — 유지력·말림 방향 안내에 반영 */
+const LASH_LIFE = [
+  { key:'watery', label:'눈 시림·눈물', q:'눈이 시리고 눈물이 자주 나는 편입니다.' },
+  { key:'weak', label:'속눈썹 약함·잘 빠짐', q:'속눈썹이 약하고 잘 빠지는 편입니다.' },
+  { key:'rub', label:'눈 비비는 습관', q:'눈을 자주 비비는 습관이 있습니다.' },
+  { key:'side', label:'옆으로 누워 자기', q:'옆으로 누워 자는 습관이 있습니다.' }
+];
+
+const LASH_AFTERCARE = [
+  '시술 후 4~6시간은 물·스팀·사우나를 피하고, 세안할 때 눈 주변은 조심히 씻어 주세요.',
+  '오일 프리(오일 성분 없는) 클렌저·리무버를 사용해 주세요. 오일은 글루를 녹여 연장모가 빨리 빠집니다.',
+  '눈을 비비거나 연장모를 잡아당기지 말고, 잘 때는 가능하면 똑바로 누워 주세요.',
+  '마스카라·아이라이너는 되도록 피하고, 필요하면 오일 프리 제품을 사용해 주세요.',
+  '속눈썹 전용 브러시로 결을 정리하고, 속눈썹 영양제를 함께 쓰면 도움이 됩니다.',
+  '리터치(보충)는 2~3주 사이가 가장 좋고, 4~6주가 지나면 전체 탈락이 반복됩니다.',
+  '붓기·발적·가려움이 지속되거나 눈이 충혈되면 바로 매장에 알려 주세요.'
+];
+
+const LASH_NOTICE = [
+  '속눈썹은 4~6주 주기로 빠졌다 자라기를 반복하며, 하루에도 몇 가닥씩 자연 탈락합니다(전체 모량의 20~30%가 주기적으로 반복 탈락).',
+  '탈락 속도는 유전·건강·계절·생활습관(눈 비비기, 옆으로 자기, 세안 습관)에 따라 개인차가 큽니다.',
+  '따라서 유지력은 보장되는 시술이 아니며, 유지 기간이 짧다는 이유로는 환불이 되지 않습니다.',
+  '참고 사진·상담 디자인과 100% 동일하게 나오지는 않습니다. 눈매·모량·모질 차이로 다르게 표현되며, 피드백을 반영해 다음 방문에서 맞춰 가는 과정입니다.',
+  '이로 인한 불만족·재시술·환불은 받아들여지지 않습니다.'
+];
+
+/* 속눈썹 연장 동의 항목 (필수 5 + 선택 1) */
+function lashAgrees(){
+  return [
+    { key:'lash_privacy', req:true, tag:'필수', title:'개인정보 수집·이용 동의',
+      body:'성명, 연락처, 생년월일, 속눈썹·눈 상태와 시술 이력, 시술 전후 사진을 상담·시술 이력 관리·사후관리 안내·분쟁 대응 증빙 목적으로 수집합니다. 보관 기간은 마지막 시술일로부터 {years}년이며, 기간이 지나면 파기합니다. 동의를 거부할 수 있으나 이 경우 시술 진행이 어려울 수 있습니다.' },
+    { key:'lash_retention', req:true, tag:'필수', title:'속눈썹 탈락 주기·유지력 안내 확인',
+      body:'속눈썹은 4~6주 주기로 빠졌다 자라기를 반복하고, 전체 모량의 20~30%가 주기적으로 탈락합니다. 탈락 속도는 모 상태·관리·생활습관에 따라 개인차가 있어 유지력은 보장되는 시술이 아님을 안내받았으며, 유지 기간이 짧다는 이유로는 환불되지 않음을 확인했습니다.' },
+    { key:'lash_design', req:true, tag:'필수', title:'참고 사진·디자인 결과 차이 안내 확인',
+      body:'참고 사진과 상담 디자인이 100% 동일하게 시술되지는 않습니다. 눈매·모량·모질 차이로 다르게 표현되며, 피드백을 반영해 맞춰 가는 과정임을 안내받았습니다. 이로 인한 불만족·재시술·환불은 받아들여지지 않음을 확인했습니다.' },
+    { key:'lash_aftercare', req:true, tag:'필수', title:'사후관리 안내 확인',
+      body:'시술 후 4~6시간 물·스팀을 피하고, 오일 프리 클렌징을 사용하며, 눈을 비비지 않기, 리터치 시기(2~3주)와 속눈썹 영양제 관리 방법을 안내받았습니다.' },
+    { key:'lash_photo_keep', req:true, tag:'필수', title:'시술 전·후 사진 촬영 및 보관 동의',
+      body:'시술 전·후 상태 기록, 사후관리, 분쟁 대비 증빙을 위해 시술 부위(눈) 사진을 촬영·보관합니다. 시술 부위만 촬영하며 얼굴 전체·신체는 촬영하지 않습니다. 제3자에게 제공하지 않으며 홍보 목적으로는 별도 동의 없이 사용하지 않습니다. 동의하지 않으면 시술 진행이 어려울 수 있습니다.' },
+    { key:'lash_photo_marketing', req:false, tag:'선택', title:'사진 활용(홍보) 동의',
+      body:'인스타그램·블로그 등 매장 홍보물에 사진을 활용하는 데 동의합니다. 얼굴이 드러나지 않게 시술 부위 중심으로 사용하며, 언제든지 철회할 수 있습니다. 동의하지 않아도 시술에는 영향이 없습니다.' }
+  ];
+}
+
+const LASH_LEGAL = '본인은 속눈썹 연장 시술의 탈락 주기(4~6주)와 개인차, 참고 사진과 결과가 100% 동일하지 않을 수 있음, 사후관리 방법을 충분히 설명 듣고 이해하였으며, 유지력은 보장되는 시술이 아니고 이로 인한 환불이 되지 않음을 확인했습니다. 이에 자발적인 의사로 시술과 개인정보 수집·이용에 동의합니다.';
+
+/* ============================================================
    회원권(선불 이용권) 동의서 — 약관 · 환불 · 노쇼 기준
    「방문판매 등에 관한 법률」 계속거래 해지 기준과
    공정거래위원회 「소비자분쟁해결기준」을 참고해 작성
@@ -1746,7 +1952,22 @@ function canonicalV4(rec){
     operatorConfirmType: rec.operatorConfirmType || ''
   });
 }
+/* 속눈썹 연장(서식 없음) 확인값 — 연장 상담 차트·시술 전 체크·생활습관·동의·서명 */
+function canonicalV5(rec){
+  return JSON.stringify({
+    v: 5,
+    id: rec.id, treatment: rec.treatment,
+    lash: rec.lash || null,
+    customer: rec.customer || null,
+    agrees: (rec.agrees||[]).map(a=>({ key:a.key, req:a.req, checked:a.checked })),
+    signedAt: rec.signedAt,
+    signature: rec.signature || '',
+    operatorSignature: rec.operatorSignature || '',
+    operatorConfirmType: rec.operatorConfirmType || ''
+  });
+}
 function canonicalFor(rec){
+  if((rec.formVersion||0) >= 5) return canonicalV5(rec);
   if((rec.formVersion||0) >= 4) return canonicalV4(rec);
   if((rec.formVersion||0) >= 3) return canonicalV3(rec);
   if((rec.formVersion||0) >= 2) return canonicalOf(rec);
@@ -1861,7 +2082,9 @@ function renderList(q){
       ? '<span class="pill brand" style="font-size:9.5px">회원권</span>'
       : (r.skin
           ? '<span class="pill brand" style="font-size:9.5px">피부관리</span>'
-          : ((r.formVersion>=2 && r.isTattoo) ? '<span class="pill brand" style="font-size:9.5px">표준 서식</span>' : ''));
+          : (r.lash
+              ? '<span class="pill brand" style="font-size:9.5px">속눈썹 연장</span>'
+              : ((r.formVersion>=2 && r.isTattoo) ? '<span class="pill brand" style="font-size:9.5px">표준 서식</span>' : '')));
     return `<button class="rec" data-id="${r.id}">
       <div class="avatar">${esc(initial)}</div>
       <div class="mid">
@@ -1890,12 +2113,18 @@ function emptySkin(){
   return { kinds:[], skinType:'', concerns:[], face:[], body:[], bodyView:'front',
            area:'', _auto:[], memo:'', safety:{} };
 }
+function emptyLash(){
+  return { exp:'', consult:'', curls:[], thickness:'', lengths:[], design:[], discount:[],
+           memo:'', check:{}, life:{} };
+}
 function applyStepLabels(mode){
   const labels = mode === 'mem'
     ? ['1 회원권·이용자','2 약관 안내','3 약관 동의','4 서명']
     : (mode === 'skin'
         ? ['1 관리·이용자','2 피부 안전 체크','3 안내·동의','4 서명']
-        : ['1 시술·이용자','2 건강상태','3 설명·동의','4 서명']);
+        : (mode === 'lash'
+            ? ['1 연장·이용자','2 시술 전 체크','3 안내·동의','4 서명']
+            : ['1 시술·이용자','2 건강상태','3 설명·동의','4 서명']));
   $$('.steps .step .lb').forEach((el,i)=>{ if(labels[i]) el.textContent = labels[i]; });
 }
 
@@ -1904,6 +2133,7 @@ function startNew(){
     id:null, treatment:null, isTattoo:false,
     membership: emptyMembership(),
     skin: emptySkin(),
+    lash: emptyLash(),
     customer:{ name:'', phone:'', birth:'', gender:'', address:'', memo:'',
                emergency:{ name:'', phone:'', relation:'', relationEtc:'' } },
     procedure:{ site:'', date: todayISO() },
@@ -1918,7 +2148,7 @@ function startNew(){
   state.currentStep = 1; state.sigs = {};
   renderTreatmentGrid();
   ['cusName','cusPhone','cusBirth','cusAddr','procSite','emName','emPhone','emRelationEtc','gdName','gdBirth','gdPhone','gdAddr','cusMemo',
-   'memProduct','memPrice','memUsage','memExpiry','memNote','skinArea','skinMemo'].forEach(id=>{
+   'memProduct','memPrice','memUsage','memExpiry','memNote','skinArea','skinMemo','lashMemo'].forEach(id=>{
     const el = $('#'+id); if(el) el.value='';
   });
   $('#cusGender').value=''; $('#emRelation').value=''; $('#gdRelation').value='';
@@ -1927,8 +2157,10 @@ function startNew(){
   $('#memExpiryWrap').classList.add('hidden');
   $('#memSection').style.display = 'none';
   $('#skinSection').style.display = 'none';
+  $('#lashSection').style.display = 'none';
   $('#memoField').style.display = '';
   renderSkinChips(true);
+  renderLashChips(true);
   applyStepLabels(false);
   syncMemPreview();
   $('#gdDoc1').checked=false; $('#gdDoc2').checked=false; $('#gdDoc3').checked=false;
@@ -1942,7 +2174,7 @@ function startNew(){
 }
 function renderTreatmentGrid(){
   const g = $('#treatmentGrid');
-  const ORDER = ['membership','brow','liner','lip','smp','lash','skin','wax','nail'];
+  const ORDER = ['membership','brow','liner','lip','smp','lash','eyelash','skin','wax','nail'];
   const keys = ORDER.filter(k=> TREATMENTS[k]).concat(Object.keys(TREATMENTS).filter(k=> ORDER.indexOf(k)<0));
   g.innerHTML = keys.map(key=>{
     const t = TREATMENTS[key];
@@ -1965,6 +2197,14 @@ function renderTreatmentGrid(){
         <div class="stdtag">상담·동의</div>
       </button>`;
     }
+    if(t.lashExt){
+      return `<button class="tcard lashx ${sel}" data-t="${key}">
+        <div class="em">${t.em}</div>
+        <div class="nm">${esc(t.name)}</div>
+        <div class="tag">${esc(t.tag)}</div>
+        <div class="stdtag">연장 전용</div>
+      </button>`;
+    }
     return `<button class="tcard ${t.tattoo?'std':''} ${sel}" data-t="${key}">
       <div class="em">${t.em}</div>
       <div class="nm">${esc(t.name)}</div>
@@ -1985,27 +2225,32 @@ function selectTreatment(key){
   renderTreatmentGrid();
   const mem = !!t.membership;
   const isSkin = !!t.skin;
+  const isLash = !!t.lashExt;
   $('#tattooBanner').style.display = t.tattoo ? 'block' : 'none';
   $$('.tattoo-only').forEach(el=> el.style.display = t.tattoo ? '' : 'none');
   $('#reqBirth').style.display = t.tattoo ? 'inline' : 'none';
   $('#reqGender').style.display = t.tattoo ? 'inline' : 'none';
   $('#memSection').style.display = mem ? '' : 'none';
   $('#skinSection').style.display = isSkin ? '' : 'none';
-  $('#memoField').style.display = (mem || isSkin) ? 'none' : '';
-  applyStepLabels(mem ? 'mem' : (isSkin ? 'skin' : false));
+  $('#lashSection').style.display = isLash ? '' : 'none';
+  $('#memoField').style.display = (mem || isSkin || isLash) ? 'none' : '';
+  applyStepLabels(mem ? 'mem' : (isSkin ? 'skin' : (isLash ? 'lash' : false)));
   $('#custSub').textContent = mem
     ? '회원권 발급·잔여 확인에 필요한 정보만 받습니다.'
     : (t.tattoo
         ? '「문신 시술 표준 지침」 [서식 제1호]에 따라 기록합니다.'
         : (isSkin
             ? '상담 차트와 동의서에 기록되는 정보만 받습니다.'
-            : '동의서에 기록되는 최소한의 정보만 받습니다.'));
+            : (isLash
+                ? '연장 상담 차트에 기록되는 정보만 받습니다.'
+                : '동의서에 기록되는 최소한의 정보만 받습니다.')));
   if(t.tattoo){
     if(!$('#procSite').value) $('#procSite').value = t.site ? (t.site==='두피'?'두피 전체':t.site+' 양쪽') : '';
     updateMinorUI();
   }
   if(mem) syncMemPreview();
   if(isSkin) renderSkinChips();
+  if(isLash) renderLashChips();
 }
 
 /* --- 피부 상담 차트 --- */
@@ -2133,6 +2378,81 @@ $('#skinConcerns').addEventListener('click', e=>{
 $('#skinType').addEventListener('change', e=>{ state.draft.skin.skinType = e.target.value; syncSkinPreview(); });
 $('#skinArea').addEventListener('input', e=>{ state.draft.skin.area = e.target.value.trim(); syncSkinPreview(); });
 $('#skinMemo').addEventListener('input', e=>{ state.draft.skin.memo = e.target.value; });
+
+/* --- 속눈썹 연장 상담 차트 --- */
+function renderLashChips(reset){
+  const d = state.draft; if(!d) return;
+  if(!d.lash || reset) d.lash = emptyLash();
+  const s = d.lash;
+  s.curls = s.curls || []; s.lengths = s.lengths || []; s.design = s.design || []; s.discount = s.discount || [];
+  const curls = $('#lashCurls'), thick = $('#lashThick'), lens = $('#lashLengths'),
+        des = $('#lashDesign'), disc = $('#lashDiscount');
+  if(curls) curls.innerHTML = LASH_CURLS.map(c=>
+    `<button type="button" class="chip ${s.curls.includes(c.k)?'on':''}" data-curl="${esc(c.k)}"><b>${esc(c.k)}</b><span>${esc(c.d)}</span></button>`).join('');
+  if(thick) thick.innerHTML = LASH_THICK.map(c=>
+    `<button type="button" class="chip ${s.thickness===c.k?'on':''}" data-thick="${esc(c.k)}">${esc(c.k)}·${esc(c.d)}</button>`).join('');
+  if(lens) lens.innerHTML = LASH_LENGTHS.map(k=>
+    `<button type="button" class="chip ${s.lengths.includes(k)?'on':''}" data-len="${esc(k)}">${esc(k)}</button>`).join('');
+  if(des) des.innerHTML = LASH_DESIGN.map(k=>
+    `<button type="button" class="chip ${s.design.includes(k)?'on':''}" data-design="${esc(k)}">${esc(k)}</button>`).join('');
+  if(disc) disc.innerHTML = LASH_DISCOUNTS.map(k=>
+    `<button type="button" class="chip ${s.discount.includes(k)?'on':''}" data-disc="${esc(k)}">${esc(k)}</button>`).join('');
+  $$('#lashExp .chip').forEach(b=> b.classList.toggle('on', b.dataset.exp === s.exp));
+  $$('#lashConsult .chip').forEach(b=> b.classList.toggle('on', b.dataset.consult === s.consult));
+  if($('#lashMemo')) $('#lashMemo').value = s.memo || '';
+  syncLashPreview();
+}
+
+function lashDesignLine(s){
+  const parts = [];
+  if((s.curls||[]).length) parts.push(s.curls.join('+'));
+  if(s.thickness) parts.push(s.thickness);
+  if((s.lengths||[]).length) parts.push(s.lengths.join('·'));
+  return parts.join(' · ');
+}
+
+function syncLashPreview(){
+  const box = $('#lashPreview'); if(!box) return;
+  const s = state.draft?.lash || {};
+  if(!s.exp && !(s.curls||[]).length && !s.thickness && !(s.lengths||[]).length){
+    box.innerHTML = '경험·컬·두께·길이를 고르면 상담 요약이 여기에 정리됩니다.';
+    return;
+  }
+  const rows = [
+    ['경험', s.exp === '유' ? '유 · 경험 있어요' : (s.exp === '무' ? '무 · 처음이에요' : '—')],
+    ['상담 희망', s.consult === '네' ? '네, 원장 추천 상담' : (s.consult === '아니요' ? '아니요, 원하는 스타일 있음' : '—')],
+    ['컬', (s.curls||[]).join(' + ') || '—'],
+    ['두께', s.thickness || '—'],
+    ['길이', (s.lengths||[]).length ? s.lengths.join(' · ') : '—'],
+    ['디자인·옵션', (s.design||[]).join(' · ') || '—'],
+    ['할인·멤버십', (s.discount||[]).join(' · ') || '—']
+  ];
+  box.innerHTML = '<div style="font-weight:800; color:#4C358F; margin-bottom:5px">상담 요약</div>'
+    + rows.map(([k,v])=>`<div class="r"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('');
+}
+$('#lashSection').addEventListener('click', e=>{
+  const d = state.draft; if(!d) return;
+  const s = d.lash || (d.lash = emptyLash());
+  const exp = e.target.closest('[data-exp]');
+  if(exp){ s.exp = exp.dataset.exp; renderLashChips(); return; }
+  const cs = e.target.closest('[data-consult]');
+  if(cs){ s.consult = cs.dataset.consult; renderLashChips(); return; }
+  const thick = e.target.closest('[data-thick]');
+  if(thick){ s.thickness = (s.thickness === thick.dataset.thick) ? '' : thick.dataset.thick; renderLashChips(); return; }
+  const curl = e.target.closest('[data-curl]');
+  if(curl){ const k = curl.dataset.curl; s.curls = s.curls.includes(k) ? s.curls.filter(x=>x!==k) : s.curls.concat(k); renderLashChips(); return; }
+  const len = e.target.closest('[data-len]');
+  if(len){ const k = len.dataset.len; s.lengths = s.lengths.includes(k) ? s.lengths.filter(x=>x!==k) : s.lengths.concat(k); renderLashChips(); return; }
+  const des = e.target.closest('[data-design]');
+  if(des){ const k = des.dataset.design; s.design = s.design.includes(k) ? s.design.filter(x=>x!==k) : s.design.concat(k); renderLashChips(); return; }
+  const disc = e.target.closest('[data-disc]');
+  if(disc){ const k = disc.dataset.disc; s.discount = s.discount.includes(k) ? s.discount.filter(x=>x!==k) : s.discount.concat(k); renderLashChips(); return; }
+});
+$('#lashMemo').addEventListener('input', e=>{
+  const d = state.draft; if(!d) return;
+  d.lash = d.lash || emptyLash();
+  d.lash.memo = e.target.value;
+});
 
 /* --- 회원권 입력 도우미 --- */
 function syncMemPreview(){
@@ -2269,6 +2589,20 @@ $('#btnStep1Next').addEventListener('click', ()=>{
     return;
   }
 
+  if(TREATMENTS[d.treatment] && TREATMENTS[d.treatment].lashExt){
+    const s = d.lash || (d.lash = emptyLash());
+    s.memo = $('#lashMemo').value.trim();
+    if(!s.exp){ toast('속눈썹 연장 경험(유/무)을 골라 주세요.'); $('#lashExp').scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    if(!s.curls.length){ toast('원하는 컬을 하나 이상 골라 주세요.'); $('#lashCurls').scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    if(!s.thickness){ toast('모의 두께를 골라 주세요.'); $('#lashThick').scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    if(!s.lengths.length){ toast('모의 길이를 하나 이상 골라 주세요.'); $('#lashLengths').scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    d.customer.memo = '';
+    d.healthList = [];
+    renderStep2();
+    setStep(2);
+    return;
+  }
+
   if(TREATMENTS[d.treatment] && TREATMENTS[d.treatment].membership){
     const m = collectMembership();
     if(!m) return;
@@ -2315,25 +2649,32 @@ $('#btnStep1Next').addEventListener('click', ()=>{
 function renderStep2(){
   const d = state.draft, t = TREATMENTS[d.treatment];
   const isSkin = !!t.skin;
+  const isLash = !!t.lashExt;
   $('#skinSafeWrap').style.display = isSkin ? 'block' : 'none';
-  $('#genericHealthWrap').style.display = isSkin ? 'none' : 'block';
+  $('#lashCheckWrap').style.display = isLash ? 'block' : 'none';
+  $('#genericHealthWrap').style.display = (isSkin || isLash) ? 'none' : 'block';
   if(t.membership){ renderMemTermsStep(); return; }
   const isTat = !!t.tattoo;
-  $('#healthTag').textContent = isSkin ? '에스테틱 · 피부 안전 체크' : (isTat ? '서식 제4호 · 이용자 건강상태 확인서' : '건강 상태 확인');
-  $('#tTitle2').textContent = isSkin ? '시술 전 피부·건강 안전 체크' : (isTat ? '이용자 건강상태 확인서' : '건강 상태 확인');
+  $('#healthTag').textContent = isSkin ? '에스테틱 · 피부 안전 체크'
+    : (isLash ? '속눈썹 연장 · 시술 전 체크' : (isTat ? '서식 제4호 · 이용자 건강상태 확인서' : '건강 상태 확인'));
+  $('#tTitle2').textContent = isSkin ? '시술 전 피부·건강 안전 체크'
+    : (isLash ? '시술 전 체크 & 생활습관 확인' : (isTat ? '이용자 건강상태 확인서' : '건강 상태 확인'));
   $('#tSub2').textContent = isSkin
     ? '해당되는 항목에 예를 누르고 메모를 남겨 주세요. 예가 1개라도 있으면 관리 강도 조절이나 원장 상담 후 진행이 필요합니다.'
-    : (isTat
-        ? '시술 전 건강상태를 확인합니다. 13개 항목 모두 답해 주세요. (「문신 시술 표준 지침」 [서식 제4호])'
-        : '해당되는 항목이 있으면 체크해 주세요. 원장님이 상담에서 다시 확인합니다.');
+    : (isLash
+        ? "해당되는 항목에 예를 눌러 주세요. 시술 전 확인에 '예'가 있으면 제출은 되지만 '원장 확인 필요' 표시가 함께 기록됩니다."
+        : (isTat
+            ? '시술 전 건강상태를 확인합니다. 13개 항목 모두 답해 주세요. (「문신 시술 표준 지침」 [서식 제4호])'
+            : '해당되는 항목이 있으면 체크해 주세요. 원장님이 상담에서 다시 확인합니다.'));
   $('#tattooHealthHead').style.display = isTat ? 'block' : 'none';
   $('#precautionSection').style.display = 'block';
   $('#contraList').innerHTML = (t.contra||[]).map(c=>`<li>${esc(c)}</li>`).join('');
   $('#precautionSection').querySelector('summary').textContent = isTat
     ? '시술 전 확인해야 할 금기사항 (표준 지침)'
-    : (isSkin ? '피부관리 전 확인해야 할 금기사항' : '시술 전 확인해야 할 금기사항');
+    : (isSkin ? '피부관리 전 확인해야 할 금기사항' : (isLash ? '속눈썹 연장 전 확인해야 할 금기사항' : '시술 전 확인해야 할 금기사항'));
 
   if(isSkin) renderSkinSafety();
+  else if(isLash) renderLashCheck();
   else if(isTat) renderHealthForm();
   else renderBeautyHealth();
 }
@@ -2402,6 +2743,108 @@ $('#btnSkinAllNo').addEventListener('click', ()=>{
   d.skin.safety = {};
   SKIN_SAFETY.forEach(q=>{ d.skin.safety[q.key] = { yn:'아니오', detail:'' }; });
   renderSkinSafety();
+  toast("모든 항목을 '아니오'로 표시했습니다.");
+});
+
+/* --- 속눈썹 연장 시술 전 체크 --- */
+function renderLashCheck(){
+  const d = state.draft;
+  if(!d.lash) d.lash = emptyLash();
+  d.lash.check = d.lash.check || {};
+  d.lash.life = d.lash.life || {};
+  const cbox = $('#lashCheckList'), lbox = $('#lashLifeList');
+  if(!cbox || !lbox) return;
+  cbox.innerHTML = LASH_CHECK.map((q,i)=>{
+    const a = d.lash.check[q.key] || {};
+    const yn = a.yn || '';
+    return `<div class="q ${yn==='예'?'alert-on':''}" data-lq="${q.key}">
+      <div class="qn"><span class="no">${i+1}.</span><span>${esc(q.q)}</span></div>
+      <div class="seg">
+        <button type="button" data-yn="예" class="${yn==='예'?'on':''}">예</button>
+        <button type="button" data-yn="아니오" class="${yn==='아니오'?'on':''}">아니오</button>
+      </div>
+      <input class="input qdetail ${yn==='예'?'':'hidden'}" data-ldetail="${q.key}" placeholder="${esc(q.ph||'간단히 적어 주세요')}" value="${esc(a.detail||'')}" />
+    </div>`;
+  }).join('');
+  lbox.innerHTML = LASH_LIFE.map((q,i)=>{
+    const a = d.lash.life[q.key] || {};
+    const yn = a.yn || '';
+    return `<div class="q ${yn==='예'?'life-on':''}" data-llife="${q.key}">
+      <div class="qn"><span class="no">${i+1}.</span><span>${esc(q.q)}</span></div>
+      <div class="seg">
+        <button type="button" data-yn="예" class="${yn==='예'?'on':''}">예</button>
+        <button type="button" data-yn="아니오" class="${yn==='아니오'?'on':''}">아니오</button>
+      </div>
+    </div>`;
+  }).join('');
+  renderLashAlerts();
+}
+function lashYesList(recOrDraft){
+  const ans = recOrDraft?.lash?.check || {};
+  return LASH_CHECK.filter(q=> ans[q.key]?.yn === '예');
+}
+function lashLifeYesList(recOrDraft){
+  const ans = recOrDraft?.lash?.life || {};
+  return LASH_LIFE.filter(q=> ans[q.key]?.yn === '예');
+}
+function renderLashAlerts(){
+  const box = $('#lashCheckAlerts'); if(!box) return;
+  const yes = lashYesList(state.draft);
+  const life = lashLifeYesList(state.draft);
+  let html = '';
+  if(yes.length){
+    html += `<div class="alertcard" id="lashRiskAlert">
+      <div class="hd">⚠️ 시술 전 원장 확인 필요</div>
+      <div class="bd">'예'로 답한 항목이 <b>${yes.length}개</b> 있습니다. 제출은 가능하지만, 시술 전 눈 상태를 직접 확인하고 시술 여부·디자인·글루를 조절해야 합니다. 이 내용은 동의서와 인쇄물에 함께 남습니다.</div>
+      <div class="who">${yes.map(q=>'· '+esc(q.label)).join('<br/>')}</div>
+    </div>`;
+  }else{
+    html += `<div class="softcard" style="background:var(--ok-soft); border-color:#C6EDE4; color:#0F766E; margin-top:10px">✓ 시술 전 확인 항목에 해당하는 내용이 없습니다.</div>`;
+  }
+  if(life.length){
+    html += `<div class="softcard" style="margin-top:10px">생활습관 참고 <b>${life.length}건</b> · ${esc(life.map(q=>q.label).join(', '))} — 유지력·말림 방향 안내에 반영합니다. (시술 제한 사유는 아닙니다)</div>`;
+  }
+  box.innerHTML = html;
+}
+$('#lashCheckList').addEventListener('click', e=>{
+  const seg = e.target.closest('.seg button'); if(!seg) return;
+  const q = seg.closest('[data-lq]'); if(!q) return;
+  const key = q.dataset.lq, val = seg.dataset.yn;
+  const d = state.draft;
+  d.lash.check = d.lash.check || {};
+  d.lash.check[key] = d.lash.check[key] || {};
+  d.lash.check[key].yn = val;
+  $$('.seg button', q).forEach(b=> b.classList.toggle('on', b.dataset.yn === val));
+  const inp = $('[data-ldetail]', q);
+  if(inp) inp.classList.toggle('hidden', val !== '예');
+  q.classList.toggle('alert-on', val === '예');
+  renderLashAlerts();
+});
+$('#lashCheckList').addEventListener('input', e=>{
+  const inp = e.target.closest('[data-ldetail]'); if(!inp) return;
+  const d = state.draft;
+  d.lash.check = d.lash.check || {};
+  d.lash.check[inp.dataset.ldetail] = d.lash.check[inp.dataset.ldetail] || {};
+  d.lash.check[inp.dataset.ldetail].detail = inp.value;
+});
+$('#lashLifeList').addEventListener('click', e=>{
+  const seg = e.target.closest('.seg button'); if(!seg) return;
+  const q = seg.closest('[data-llife]'); if(!q) return;
+  const key = q.dataset.llife, val = seg.dataset.yn;
+  const d = state.draft;
+  d.lash.life = d.lash.life || {};
+  d.lash.life[key] = { yn: val };
+  $$('.seg button', q).forEach(b=> b.classList.toggle('on', b.dataset.yn === val));
+  q.classList.toggle('life-on', val === '예');
+  renderLashAlerts();
+});
+$('#btnLashAllNo').addEventListener('click', ()=>{
+  if(!confirm("13개 항목을 모두 '아니오'로 표시할까요? 해당되는 항목은 다시 '예'로 바꿔 주세요.")) return;
+  const d = state.draft;
+  d.lash.check = {}; d.lash.life = {};
+  LASH_CHECK.forEach(q=>{ d.lash.check[q.key] = { yn:'아니오', detail:'' }; });
+  LASH_LIFE.forEach(q=>{ d.lash.life[q.key] = { yn:'아니오' }; });
+  renderLashCheck();
   toast("모든 항목을 '아니오'로 표시했습니다.");
 });
 
@@ -2573,6 +3016,26 @@ $('#healthList').addEventListener('change', e=>{
 $('#btnStep2Back').addEventListener('click', ()=> setStep(1));
 $('#btnStep2Next').addEventListener('click', ()=>{
   const d = state.draft;
+  if(TREATMENTS[d.treatment] && TREATMENTS[d.treatment].lashExt){
+    const chk = d.lash?.check || {}, life = d.lash?.life || {};
+    const missChk = LASH_CHECK.filter(q=> !chk[q.key]?.yn);
+    if(missChk.length){
+      toast(`시술 전 확인 ${missChk.length}개 항목이 남았습니다. 모두 답해 주세요.`);
+      const el = $(`[data-lq="${missChk[0].key}"]`);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    const missLife = LASH_LIFE.filter(q=> !life[q.key]?.yn);
+    if(missLife.length){
+      toast(`생활습관 ${missLife.length}개 항목이 남았습니다. 모두 답해 주세요.`);
+      const el = $(`[data-llife="${missLife[0].key}"]`);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    renderStep3();
+    setStep(3);
+    return;
+  }
   if(TREATMENTS[d.treatment] && TREATMENTS[d.treatment].skin){
     const ans = d.skin?.safety || {};
     const missing = SKIN_SAFETY.filter(q=> !ans[q.key]?.yn);
@@ -2612,8 +3075,10 @@ $('#btnStep2Next').addEventListener('click', ()=>{
 function renderStep3(){
   const d = state.draft, t = TREATMENTS[d.treatment];
   const isSkin = !!t.skin;
+  const isLash = !!t.lashExt;
   $('#skinCareAcc').style.display = isSkin ? 'block' : 'none';
-  $('#careAcc').style.display = isSkin ? 'none' : 'block';
+  $('#lashCareAcc').style.display = isLash ? 'block' : 'none';
+  $('#careAcc').style.display = (isSkin || isLash) ? 'none' : 'block';
   if(t.membership){
     $('#agreeTag').textContent = '회원권 가입 동의';
     $('#tTitle3').textContent = '회원권 약관 및 환불 규정 동의';
@@ -2634,6 +3099,19 @@ function renderStep3(){
     const all = skinAgrees().map(a=>Object.assign({}, a, { body:a.body.replace('{years}', state.settings.years) }));
     d._allAgrees = all;
     d.aftercare = SKIN_AFTERCARE.slice(); d.siteCare = []; d.emergency = [];
+    renderAgreeList(all);
+    return;
+  }
+  if(isLash){
+    $('#agreeTag').textContent = '속눈썹 연장 · 안내 동의';
+    $('#tTitle3').textContent = '속눈썹 연장 안내 확인 및 동의';
+    $('#tSub3').textContent = `유지력·디자인·사후관리·사진 보관을 포함한 필수 ${lashAgrees().filter(a=>a.req).length}개 항목에 동의해야 시술이 진행됩니다. 홍보 활용 동의는 선택입니다.`;
+    $('#lashNoticeList').innerHTML = LASH_NOTICE.map(x=>`<li>${esc(x)}</li>`).join('');
+    $('#lashCareList').innerHTML = LASH_AFTERCARE.map(x=>`<li>${esc(x)}</li>`).join('');
+    const all = lashAgrees().map(a=>Object.assign({}, a, { body:a.body.replace('{years}', state.settings.years) }));
+    d._allAgrees = all;
+    d.aftercare = LASH_AFTERCARE.slice(); d.notice = LASH_NOTICE.slice();
+    d.siteCare = []; d.emergency = [];
     renderAgreeList(all);
     return;
   }
@@ -2686,6 +3164,8 @@ function renderAgreeList(all){
       <div class="tiny muted" style="margin-top:8px; line-height:1.5">※ ${esc(COPY_NOTICE)}</div>`;
   }else if(t.skin){
     tail = `<div class="legal">${esc(SKIN_LEGAL)}</div>`;
+  }else if(t.lashExt){
+    tail = `<div class="legal">${esc(LASH_LEGAL)}</div>`;
   }
   $('#agreeList').innerHTML = rows + tail;
 }
@@ -2725,6 +3205,7 @@ function renderStep4(){
   const d = state.draft, t = TREATMENTS[d.treatment];
   const mem = !!t.membership;
   const isSkin = !!t.skin;
+  const isLash = !!t.lashExt;
   if(isSkin){
     const s = d.skin || {};
     $('#sumLabel1').textContent = '관리';
@@ -2741,6 +3222,13 @@ function renderStep4(){
     $('#sigOpLb').textContent = '매장(시술자) 서명';
     $('#sumTreatment').textContent = [m.type, m.product].filter(Boolean).join(' · ')
       + (m.usage ? ' · ' + m.usage : '') + (exp ? ' · ' + exp + ' 만료' : '');
+  }else if(isLash){
+    const s = d.lash || {};
+    $('#sumLabel1').textContent = '시술';
+    $('#sumLabel2').textContent = '이용자';
+    $('#sigOpLb').textContent = '시술자(원장) 서명';
+    $('#sumTreatment').textContent = '속눈썹 연장 · ' + (lashDesignLine(s) || '디자인 미선택')
+      + ((s.design||[]).length ? ' · ' + s.design.join(' · ') : '');
   }else{
     $('#sumLabel1').textContent = '시술';
     $('#sumLabel2').textContent = '이용자';
@@ -2755,10 +3243,16 @@ function renderStep4(){
     + (d.isTattoo ? ' · 문신행위 동의서 [서식 제1호]' : '')
     + (mem ? ` · 회원권 약관 및 환불 규정` : '')
     + (isSkin ? ' · 에스테틱 관리 안내' : '')
+    + (isLash ? ' · 속눈썹 연장 안내' : '')
     + (d.health && d.health.requiresOpinion ? ' · <b style="color:var(--warn)">소견서 확인 완료</b>' : '');
   if(isSkin){
     const yesN = skinYesList(d).length;
     $('#sumAgree').innerHTML += `<div style="margin-top:8px" class="tiny muted">안전 체크 ${yesN ? `<b style="color:var(--warn)">예 ${yesN}개 · 관리 강도 조절·상담 필요</b>` : '위험 항목 없음'} · 사후관리 5항목 안내</div>`;
+  }
+  if(isLash){
+    const yesN = lashYesList(d).length;
+    const lifeN = lashLifeYesList(d).length;
+    $('#sumAgree').innerHTML += `<div style="margin-top:8px" class="tiny muted">시술 전 확인 ${yesN ? `<b style="color:var(--warn)">예 ${yesN}개 · 원장 확인 필요</b>` : '해당 없음'} · 생활습관 참고 ${lifeN}건 · 유지·사후관리 안내</div>`;
   }
   if(mem && d.membership){
     const m = d.membership;
@@ -2870,18 +3364,20 @@ $('#btnSubmit').addEventListener('click', async ()=>{
     const id = 'CS-' + signedAt.slice(0,10).replace(/-/g,'') + '-' + String(seq).padStart(3,'0');
     const isMem = !!t.membership;
     const isSkin = !!t.skin;
+    const isLash = !!t.lashExt;
 
     const rec = {
-      formVersion: isMem ? 3 : (isSkin ? 4 : 2),
+      formVersion: isMem ? 3 : (isSkin ? 4 : (isLash ? 5 : 2)),
       id, treatment:d.treatment, treatmentName:t.name,
       isTattoo: !!d.isTattoo,
       membership: isMem ? d.membership : null,
       skin: isSkin ? d.skin : null,
+      lash: isLash ? d.lash : null,
       terms: isMem ? membershipTermsSections(d.membership) : null,
       customer: d.customer,
       procedure: d.procedure,
       minor: d.minor,
-      health: (isMem || isSkin) ? [] : (d.isTattoo ? d.health : d.healthList),
+      health: (isMem || isSkin || isLash) ? [] : (d.isTattoo ? d.health : d.healthList),
       agrees: (d._allAgrees||[]).map(a=>{
         const row = d.agrees.find(x=>x.key===a.key);
         return { key:a.key, title:a.title, req:a.req, tag:a.tag, body:a.body, checked:!!(row && row.checked) };
@@ -2907,11 +3403,13 @@ $('#btnSubmit').addEventListener('click', async ()=>{
       locked: true,
       hashAlgo: (window.crypto && crypto.subtle) ? 'sha256' : 'fnv',
       photos: [],
-      history: [{ at: signedAt, type: isMem?'회원권':(isSkin?'피부관리':'시술'), text: isMem
+      history: [{ at: signedAt, type: isMem?'회원권':(isSkin?'피부관리':(isLash?'속눈썹 연장':'시술')), text: isMem
         ? ((d.membership && d.membership.product) || '회원권') + ' 가입 및 동의서 서명'
         : (isSkin
             ? ((d.skin.kinds||[]).join(' · ') || '피부관리') + ' 상담·동의서 작성 및 서명'
-            : t.name + ' 동의서 작성 및 서명') }]
+            : (isLash
+                ? ('속눈썹 연장 ' + (lashDesignLine(d.lash||{}) || '')) .trim() + ' 상담·동의서 작성 및 서명'
+                : t.name + ' 동의서 작성 및 서명')) }]
     };
     rec.hash = await sha256(canonicalFor(rec));
     state.records.push(rec);
@@ -3029,9 +3527,10 @@ async function renderDoc(rec, opts={}){
   const verified = await verifyRecord(rec);
   if(token !== docRenderToken) return;
   const dt = $('#docTitle');
-  if(dt) dt.textContent = rec.membership ? '회원권 동의서' : (rec.skin ? '피부관리 상담·동의서' : '동의서 상세');
+  if(dt) dt.textContent = rec.membership ? '회원권 동의서' : (rec.skin ? '피부관리 상담·동의서' : (rec.lash ? '속눈썹 연장 상담·동의서' : '동의서 상세'));
   if(rec.membership) renderMembDoc(rec, opts, verified);
   else if(rec.skin) renderSkinDoc(rec, opts, verified);
+  else if(rec.lash) renderLashDoc(rec, opts, verified);
   else if(isStandardRecord(rec)) renderStdDoc(rec, opts, verified);
   else renderLegacyDoc(rec, opts, verified);
 }
@@ -3450,6 +3949,137 @@ function renderSkinDoc(rec, opts, verified){
   bindExtraSections(rec, ()=> renderDoc(rec));
 }
 
+/* --- 속눈썹 연장 상담 동의서 상세 --- */
+function lashCheckRows(rec){
+  const ans = rec.lash?.check || {};
+  return LASH_CHECK.map((q,i)=>{
+    const a = ans[q.key] || {};
+    const yes = a.yn === '예';
+    return `<div class="hitem ${yes?'yes':''}">
+      <span class="mk">${yes?'!':'✓'}</span>
+      <span>${i+1}. ${esc(q.q)}<div class="dt">${esc(a.yn||'미응답')}${yes&&a.detail?' — '+esc(a.detail):''}</div></span>
+    </div>`;
+  }).join('');
+}
+function lashLifeRows(rec){
+  const ans = rec.lash?.life || {};
+  return LASH_LIFE.map((q,i)=>{
+    const a = ans[q.key] || {};
+    const yes = a.yn === '예';
+    return `<div class="hitem ${yes?'yes':''}">
+      <span class="mk">${yes?'!':'✓'}</span>
+      <span>${i+1}. ${esc(q.q)}<div class="dt">${esc(a.yn||'미응답')}</div></span>
+    </div>`;
+  }).join('');
+}
+
+function renderLashDoc(rec, opts, verified){
+  const s = rec.lash || {};
+  const c = rec.customer || {};
+  const b = rec.business || {};
+  const yes = lashYesList(rec);
+  const life = lashLifeYesList(rec);
+  const agreeRows = (rec.agrees||[]).map(a=>`<div class="agree-line ${a.req?'':'opt'}">
+      <span class="mk">${a.checked?'✓':'—'}</span>
+      <span class="t">${esc(a.title)} <span class="tagr" style="font-weight:700">${a.req?'필수':'선택'}</span></span>
+      <span class="tiny muted">${a.checked?'동의':'미동의'}</span>
+    </div>`).join('');
+
+  $('#docBody').innerHTML = `
+    <div class="doc-hero">
+      <div class="okcircle">✓</div>
+      <h2>${opts.justSubmitted ? '상담·동의서가 저장되었습니다' : '속눈썹 연장 상담 · 시술 동의서'}</h2>
+      <p>${opts.justSubmitted ? '서명과 함께 잠겼습니다. 사진과 이력은 뒤에 추가할 수 있습니다.' : '제출된 동의서는 수정 잠금 상태입니다.'}</p>
+      <div style="margin-top:12px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap">
+        <span class="pill lock">🔒 수정 잠금</span>
+        <span class="pill brand">👁️ 속눈썹 연장</span>
+        ${yes.length?'<span class="pill warn">원장 확인 '+yes.length+'건</span>':''}
+        <span class="pill brand">서명 ${fmtKST(rec.signedAt,false)}</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="doc">
+        <div class="doc-head">
+          <div class="shop">${esc(b.name || shopName())}</div>
+          <h3>속눈썹 연장 상담 · 시술 동의서</h3>
+          <div class="no">문서번호 ${esc(rec.id)}</div>
+        </div>
+
+        <h4>고객</h4>
+        <div class="kv"><div class="k">성명</div><div class="v">${esc(c.name||'-')}</div></div>
+        ${c.birth?`<div class="kv"><div class="k">생년월일</div><div class="v">${esc(c.birth)}</div></div>`:''}
+        <div class="kv"><div class="k">연락처</div><div class="v">${esc(c.phone||'-')}</div></div>
+        <div class="kv"><div class="k">작성일시</div><div class="v">${fmtKST(rec.signedAt)}</div></div>
+
+        <h4>속눈썹 연장 상담 차트</h4>
+        <div class="kv"><div class="k">연장 경험</div><div class="v">${s.exp==='유'?'유 · 경험 있어요':(s.exp==='무'?'무 · 처음이에요':'-')}</div></div>
+        <div class="kv"><div class="k">상담 희망</div><div class="v">${s.consult==='네'?'네, 원장 추천 상담':(s.consult==='아니요'?'아니요, 원하는 스타일 있음':'-')}</div></div>
+        <div class="kv"><div class="k">컬</div><div class="v">${esc((s.curls||[]).join(' + ')||'-')}</div></div>
+        <div class="kv"><div class="k">두께</div><div class="v">${esc(s.thickness||'-')}</div></div>
+        <div class="kv"><div class="k">길이</div><div class="v">${esc((s.lengths||[]).join(' · ')||'-')}</div></div>
+        <div class="kv"><div class="k">디자인·옵션</div><div class="v">${esc((s.design||[]).join(' · ')||'-')}</div></div>
+        <div class="kv"><div class="k">할인·멤버십</div><div class="v">${esc((s.discount||[]).join(' · ')||'-')}</div></div>
+        ${s.memo?`<div class="notice" style="margin-top:10px"><h4>원장 메모</h4><div class="small">${esc(s.memo)}</div></div>`:''}
+
+        <h4>시술 전 확인 (9문항)</h4>
+        ${yes.length?`<div class="alertcard" style="margin-top:4px">
+          <div class="hd">⚠️ 시술 전 원장 확인 필요</div>
+          <div class="bd">'예' 응답 <b>${yes.length}개</b> · ${yes.map(q=>esc(q.label)).join(' · ')}</div>
+        </div>`:'<div class="softcard" style="margin-top:4px">✓ 확인된 위험 항목 없음</div>'}
+        <div style="margin-top:10px">${lashCheckRows(rec)}</div>
+
+        <h4>생활습관 참고 (4문항)</h4>
+        ${lashLifeRows(rec)}
+        ${life.length?`<div class="softcard" style="margin-top:8px">생활습관 참고 <b>${life.length}건</b> · ${esc(life.map(q=>q.label).join(', '))} — 유지력·말림 방향 안내에 반영</div>`:''}
+
+        <h4>동의 항목</h4>
+        ${agreeRows}
+        <div class="legal">${esc(LASH_LEGAL)}</div>
+
+        <h4>서명</h4>
+        <div class="sigcols">
+          ${sigBox('이용자 서명 · '+fmtKST(rec.signedAt,false), rec.signature)}
+          <div class="sigbox">${rec.operatorSignature
+            ? `<img src="${rec.operatorSignature}" alt="시술자 서명" />`
+            : `<div style="font-size:15px; font-weight:700; padding:20px 0">${esc(rec.operatorName||b.operator||b.owner||'원장')}</div>`}
+            <div class="stamp">시술자 · ${rec.operatorSignature?'서명':'이름 확인'} · ${fmtKST(rec.signedAt,false)}</div>
+          </div>
+        </div>
+
+        <div class="hashbox"><b>무결성 확인값(${rec.hashAlgo==='sha256'?'SHA-256':'FNV'})</b><br/>${esc(rec.hash||'')}</div>
+        <div class="verify ${verified.ok?'ok':'bad'}">${verified.ok?'🔐 서명 이후 내용이 변경되지 않았습니다':'⚠️ 원본과 확인값이 일치하지 않습니다'}</div>
+      </div>
+    </div>
+
+    <div class="section" style="margin-top:18px">
+      <div class="doc">
+        <h4 style="margin-top:0">속눈썹 탈락 주기·유지력 안내</h4>
+        ${LASH_NOTICE.map((x,i)=>`<div class="agree-line"><span class="mk">${i+1}</span><span class="t">${esc(x)}</span></div>`).join('')}
+        <h4>사후관리 안내</h4>
+        ${((rec.aftercare && rec.aftercare.length) ? rec.aftercare : LASH_AFTERCARE).map((x,i)=>`<div class="agree-line"><span class="mk">${i+1}</span><span class="t">${esc(x)}</span></div>`).join('')}
+        <div class="softcard">붓기·발적·가려움이 지속되거나 눈이 충혈되면 매장${b.phone?`(${esc(b.phone)})`:''}으로 알려 주세요. 필요하면 안과 진료를 권합니다.</div>
+      </div>
+    </div>
+
+    ${extraSections(rec, {histTitle:'상담 · 시술 · 사후관리 이력', histTypes:['리터치','사후관리','상담','메모'], photoLabels:['시술 전','시술 후','리터치'], title:'시술 전·후 눈 사진'})}
+
+    <div class="section" style="margin-top:16px; padding-bottom:10px">
+      <div class="banner" style="padding:0">
+        <div class="in">🔒 <div><b>원본은 잠겨 있습니다.</b> 연장 상담 차트·시술 전 체크·동의 내용은 수정되지 않고 사진·이력만 뒤에 추가됩니다. 인쇄·PDF로 보관하면 상담 이력과 동의의 증빙이 됩니다.</div></div>
+      </div>
+    </div>
+
+    <div class="footnav static">
+      <button class="btn" id="btnDocBack2">목록으로</button>
+      <button class="btn primary" id="btnPrint2">인쇄 · PDF 저장</button>
+    </div>
+  `;
+  $('#btnDocBack2').addEventListener('click', ()=>{ state.currentId=null; renderDashboard(); show('dashboard'); });
+  $('#btnPrint2').addEventListener('click', ()=> printRecord(rec));
+  bindExtraSections(rec, ()=> renderDoc(rec));
+}
+
 /* --- 기존(미용) 기록 상세 --- */
 function renderLegacyDoc(rec, opts, verified){
   const t = TREATMENTS[rec.treatment] || {name:rec.treatmentName||rec.treatment, em:'📄'};
@@ -3541,7 +4171,8 @@ function shrinkImage(file, maxSide=900, quality=0.72){
 function printRecord(rec){
   $('#print-area').innerHTML = rec.membership ? membPrintHTML(rec)
     : (rec.skin ? skinPrintHTML(rec)
-    : (isStandardRecord(rec) ? stdPrintHTML(rec) : legacyPrintHTML(rec)));
+    : (rec.lash ? lashPrintHTML(rec)
+    : (isStandardRecord(rec) ? stdPrintHTML(rec) : legacyPrintHTML(rec))));
   window.print();
 }
 
@@ -3942,6 +4573,87 @@ function skinPrintHTML(rec){
         <tr><th>주소</th><td colspan="3">${esc(b.address||'')}</td></tr>
       </table>
       <div class="li" style="margin-top:8px">이 동의서는 관리 전 상담 내용과 안전 확인, 동의를 기록한 것으로, 이용자는 사본 발급을 요청할 수 있습니다.</div>
+      <div class="p-meta">이 동의서는 ${esc(b.name||'')}에서 ${fmtDate(rec.signedAt)} 발급되었습니다. 문서번호 ${esc(rec.id)} · 보관 기간 ${esc(String(b.years||state.settings.years))}년</div>
+    </div>
+  </div>`;
+}
+
+/* ---------------- 속눈썹 연장 인쇄 (A4) ---------------- */
+function lashPrintHTML(rec){
+  const s = rec.lash || {};
+  const c = rec.customer || {};
+  const b = rec.business || {};
+  const yes = lashYesList(rec);
+  const life = lashLifeYesList(rec);
+  const agreeItems = (rec.agrees||[]).map(a=>
+    `<div class="li"><span class="mk">${a.checked?'☑':'☐'}</span>${esc(a.title)} (${a.req?'필수':'선택'}) — ${a.checked?'동의':'미동의'}</div>`).join('');
+  const chkRow = (q,i,a)=>`<tr><td style="width:22px">${i+1}</td><td>${esc(q.q)}</td><td style="width:130px">${a.yn==='예'?'☑ 예':'☐ 아니오'}${a.yn==='예'&&a.detail?`<br/><span style="font-size:8.5px">${esc(a.detail)}</span>`:''}</td></tr>`;
+  const chkRows = LASH_CHECK.map((q,i)=> chkRow(q, i, (s.check||{})[q.key]||{})).join('');
+  const lifeRows = LASH_LIFE.map((q,i)=> chkRow(q, i, (s.life||{})[q.key]||{})).join('');
+
+  return `
+  <div class="p-doc">
+    <div class="p-page">
+      ${pHdr(b.name||'', '[속눈썹 연장] 상담 차트·시술 동의서', rec.id)}
+      ${(b.address||b.phone)?`<div class="p-sub">${[b.address,b.phone].filter(Boolean).map(x=>esc(x)).join(' · ')}</div>`:''}
+      <h1 style="margin-top:8px; letter-spacing:1px">속눈썹 연장 상담 · 시술 동의서</h1>
+
+      <h2>1. 고객 정보</h2>
+      <table>
+        <tr><th>성명</th><td>${esc(c.name||'')}</td><th>연락처</th><td>${esc(c.phone||'')}</td></tr>
+        <tr><th>생년월일</th><td>${esc(c.birth||'-')}</td><th>작성일시</th><td>${fmtKST(rec.signedAt)} (KST)</td></tr>
+      </table>
+
+      <h2>2. 속눈썹 연장 상담 차트</h2>
+      <table>
+        <tr><th>연장 경험</th><td>${s.exp==='유'?'☑ 유 (경험 있어요)':(s.exp==='무'?'☑ 무 (처음이에요)':'-')}</td>
+            <th>상담 희망</th><td>${s.consult==='네'?'☑ 네 (상담 원해요)':(s.consult==='아니요'?'☑ 아니요 (원하는 스타일 있음)':'-')}</td></tr>
+        <tr><th>컬</th><td>${esc((s.curls||[]).join(' + ')||'-')}</td><th>두께</th><td>${esc(s.thickness||'-')}</td></tr>
+        <tr><th>길이</th><td colspan="3">${esc((s.lengths||[]).join(' · ')||'-')}</td></tr>
+        <tr><th>디자인·옵션</th><td colspan="3">${esc((s.design||[]).join(' · ')||'-')}</td></tr>
+        <tr><th>할인·멤버십</th><td colspan="3">${esc((s.discount||[]).join(' · ')||'-')}</td></tr>
+        <tr><th>원장 메모</th><td colspan="3">${esc(s.memo||'-')}</td></tr>
+      </table>
+
+      <h2>3. 시술 전 확인 결과</h2>
+      ${yes.length?`<div class="p-warn">※ '예' 응답 ${yes.length}건(${esc(yes.map(q=>q.label).join(', '))}) — 시술 전 원장 확인 필요. 제출은 되었으나 시술 여부·디자인·글루 조절을 원장이 결정합니다.</div>`:'<div class="li">☑ 시술 전 확인 항목(9문항) 해당 없음</div>'}
+      <div class="li">생활습관 참고 ${life.length}건${life.length?`: ${esc(life.map(q=>q.label).join(', '))} — 유지력·말림 방향 안내에 반영`:''}</div>
+      <div class="li" style="margin-top:4px">※ 13개 문항 전체 응답은 2면에 기록되어 있습니다.</div>
+
+      <h2>4. 동의 항목</h2>
+      ${agreeItems}
+      <div class="p-warn" style="margin-top:8px">${esc(LASH_LEGAL)}</div>
+
+      <div style="text-align:right; font-size:9.5px; margin-top:8px">${fmtDate(rec.signedAt)}</div>
+      <div class="sigrow">
+        <div style="flex:1">이용자(서명) <div class="sigimg"><img src="${rec.signature||''}" alt="이용자 서명" /></div></div>
+        <div style="flex:1">시술자(서명 또는 인) <div class="sigimg">${rec.operatorSignature?`<img src="${rec.operatorSignature}" alt="시술자 서명" />`:`<div style="height:64px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700">${esc(rec.operatorName||b.operator||b.owner||'')} (원장명 확인)</div>`}</div></div>
+      </div>
+      <div class="p-meta">문서번호 ${esc(rec.id)} · 서명 일시 ${fmtKST(rec.signedAt)} (KST) · 무결성 확인값(${rec.hashAlgo}): ${esc(rec.hash||'')}</div>
+    </div>
+
+    <div class="p-page">
+      ${pHdr(b.name||'', '[속눈썹 연장] 체크 기록 · 유지·사후관리 안내', rec.id)}
+      <h2>1. 시술 전 확인 (9문항)</h2>
+      <table>
+        <tr><th style="width:22px">No</th><th>확인 항목</th><th style="width:130px">응답</th></tr>
+        ${chkRows}
+      </table>
+      <h2>2. 생활습관 참고 (4문항)</h2>
+      <table>
+        <tr><th style="width:22px">No</th><th>확인 항목</th><th style="width:130px">응답</th></tr>
+        ${lifeRows}
+      </table>
+
+      <h2>3. 속눈썹 탈락 주기·유지력 안내</h2>
+      <ul class="p-ul">${LASH_NOTICE.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+
+      <h2>4. 사후관리</h2>
+      <ul class="p-ul">${((rec.aftercare&&rec.aftercare.length)?rec.aftercare:LASH_AFTERCARE).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+
+      <h2>5. 매장 정보</h2>
+      <div class="li">${esc(b.name||'')}${b.owner?` · 대표 ${esc(b.owner)}`:''}${b.operator?` · 시술자 ${esc(b.operator)}`:''}${b.phone?` · ${esc(b.phone)}`:''}${b.address?` · ${esc(b.address)}`:''}</div>
+      <div class="li" style="margin-top:4px">이 동의서는 시술 전 상담 내용·안전 확인·동의를 기록한 것으로, 이용자는 사본 발급을 요청할 수 있습니다.</div>
       <div class="p-meta">이 동의서는 ${esc(b.name||'')}에서 ${fmtDate(rec.signedAt)} 발급되었습니다. 문서번호 ${esc(rec.id)} · 보관 기간 ${esc(String(b.years||state.settings.years))}년</div>
     </div>
   </div>`;
