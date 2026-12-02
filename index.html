@@ -338,6 +338,14 @@
   .tcard.mem .txtw{flex:1; display:flex; flex-direction:column; gap:2px; min-width:0}
   .tcard.mem .stdtag{color:#1D4ED8; background:#EFF6FF}
   .tcard.mem.sel{background:linear-gradient(135deg,#EEF5FF,#E4EEFF)}
+  .tcard.skin{
+    grid-column:1 / -1; flex-direction:row; align-items:center; gap:12px;
+    background:linear-gradient(135deg,#FFFFFF,#FFF6F9); border-color:#EBD0DA;
+  }
+  .tcard.skin .em{font-size:23px}
+  .tcard.skin .txtw{flex:1; display:flex; flex-direction:column; gap:2px; min-width:0}
+  .tcard.skin .stdtag{color:#9F1239; background:#FFF1F2}
+  .tcard.skin.sel{background:linear-gradient(135deg,#FFF3F7,#FFE9F0)}
   .tsec{border:1px solid var(--line); border-radius:14px; background:#fff; padding:14px; margin-bottom:10px}
   .tsec .hd{display:flex; gap:8px; align-items:center; font-size:13px; font-weight:800; color:var(--accent-deep); margin-bottom:8px}
   .tsec .hd .n{
@@ -506,7 +514,7 @@
     <div id="step1">
       <div class="section">
         <h2>받으실 시술을 선택해 주세요</h2>
-        <div class="sub">반영구·두피문신은 「문신 시술 표준 지침」 서식이, 회원권(선불 이용권)은 전용 약관·환불 동의서가, 그 밖의 시술은 미용 동의서가 자동 적용됩니다.</div>
+        <div class="sub">반영구·두피문신은 「문신 시술 표준 지침」 서식이, 회원권(선불 이용권)은 전용 약관·환불 동의서가, 피부관리·에스테틱은 상담차트·안전 체크 동의서가, 그 밖의 시술은 미용 동의서가 자동 적용됩니다.</div>
         <div class="tgrid" id="treatmentGrid"></div>
       </div>
 
@@ -666,6 +674,41 @@
         <div class="mprev" id="memPreview">회원권 정보를 입력하면 만료일과 이용 조건이 여기에 정리됩니다.</div>
       </div>
 
+      <!-- 피부관리 · 에스테틱 전용 상담 차트 -->
+      <div class="section" id="skinSection" style="display:none; margin-top:16px">
+        <h2>피부 상담 차트 <span class="pill brand">에스테틱</span></h2>
+        <div class="sub">관리 종류와 피부 상태를 기록합니다. 다음 방문 때 상담 이력으로 그대로 이어집니다.</div>
+        <div class="field">
+          <label>관리 종류 (복수 선택) <span class="req">*</span></label>
+          <div class="chips" id="skinKinds"></div>
+        </div>
+        <div class="field">
+          <label>피부 타입 <span class="req">*</span></label>
+          <select class="input" id="skinType">
+            <option value="">선택</option>
+            <option value="건성">건성</option>
+            <option value="지성">지성</option>
+            <option value="복합성">복합성</option>
+            <option value="민감성">민감성</option>
+            <option value="정상">정상</option>
+            <option value="잘 모름">잘 모름</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>주요 피부 고민 (복수 선택)</label>
+          <div class="chips" id="skinConcerns"></div>
+        </div>
+        <div class="field">
+          <label>희망 관리 부위</label>
+          <input class="input" id="skinArea" placeholder="예: 얼굴 전체, 볼·코, 등" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label>현재 사용 중인 기초·기능성 제품, 원장 상담 메모</label>
+          <textarea class="input" id="skinMemo" placeholder="예: 레티놀 0.1% 주 3회, 비타민C 세럼 아침 사용 / 3주 전부터 턱 여드름"></textarea>
+        </div>
+        <div class="mprev" id="skinPreview">관리 종류와 피부 타입을 고르면 상담 요약이 여기에 정리됩니다.</div>
+      </div>
+
       <div class="section tattoo-only" style="display:none; margin-top:16px" id="minorBox">
         <h2>미성년자 보호자 동의 <span class="pill warn">법 제22조</span></h2>
         <div class="sub">만 19세 미만은 보호자 동의 없이 시술할 수 없습니다.</div>
@@ -729,9 +772,21 @@
           <button class="btn tiny-btn" id="btnAllNo" style="flex:0 0 auto">모두 '아니오'로</button>
         </div>
       </div>
-      <div class="section" style="margin-top:14px">
+      <div class="section" style="margin-top:14px" id="genericHealthWrap">
         <div id="healthList"></div>
         <div id="healthAlerts"></div>
+      </div>
+      <div id="skinSafeWrap" style="display:none">
+        <div class="section" style="margin-top:14px">
+          <div class="softcard" style="display:flex; gap:8px; align-items:center; justify-content:space-between; margin-top:0">
+            <div>5개 항목 모두 답해 주세요. 해당되면 <b>예</b>를 누르고 간단한 메모를 남겨 주세요.</div>
+            <button class="btn tiny-btn" id="btnSkinAllNo" style="flex:0 0 auto">모두 '아니오'로</button>
+          </div>
+        </div>
+        <div class="section" style="margin-top:14px">
+          <div id="skinSafeList"></div>
+          <div id="skinSafeAlerts"></div>
+        </div>
       </div>
       <div class="section" id="precautionSection" style="margin-top:18px">
         <details class="acc">
@@ -765,6 +820,14 @@
             <ul id="siteCareList"></ul>
             <div class="tiny" style="font-weight:800; color:var(--warn); margin:10px 0 4px">의료기관 즉시 방문 증상</div>
             <ul id="emgList"></ul>
+          </div>
+        </details>
+        <details class="acc" id="skinCareAcc" style="display:none">
+          <summary>사후관리 안내문 다시 보기 (5항목)</summary>
+          <div class="body">
+            <div class="tiny" style="font-weight:800; color:var(--accent-deep); margin:4px 0 4px">관리 후 사후관리</div>
+            <ul id="skinCareList"></ul>
+            <div class="softcard" style="margin-top:10px">이상 반응이 지속되면 매장으로 연락해 주세요. 필요하면 피부과 진료를 권합니다.</div>
           </div>
         </details>
       </div>
@@ -1060,6 +1123,20 @@ const TREATMENTS = {
     name:'회원권 동의서', tag:'선불 회원권·이용권', em:'💳', minutes:'', tattoo:false, membership:true,
     sub:'금액권·횟수권·패키지 가입 시 작성합니다.'
   },
+  skin: {
+    name:'피부관리 · 에스테틱', tag:'상담·시술 동의서', em:'💆‍♀️', minutes:'', tattoo:false, skin:true,
+    sub:'피부관리실·에스테틱 상담 차트와 안전 체크 동의서',
+    contra:[
+      '관리 부위에 상처·화상·감염성 피부질환(헤르페스 등)이 있는 경우',
+      '최근 2주 내 레이저·필링·MTS 등 자극적인 시술을 받은 경우',
+      '이소트레티노인(로아큐탄) 복용 중이거나 복용 후 6개월이 지나지 않은 경우',
+      '스테로이드 연고·경구약을 장기간 사용 중인 경우',
+      '관리 부위에 심한 여드름·습진·아토피가 급성으로 올라온 경우',
+      '임신·수유 중이거나 켈로이드 체질인 경우',
+      '심장박동기·금속 보형물이 있어 전기·고주파 기기 사용이 어려운 경우',
+      '최근 강한 자외선 노출·선번·일광화상이 있는 경우'
+    ]
+  },
   brow: {
     name:'반영구 눈썹', tag:'문신·반영구', em:'✏️', minutes:'약 2시간', tattoo:true, site:'눈썹',
     sub:'눈썹 반영구 · 「문신 시술 표준 지침」 서식 적용',
@@ -1171,6 +1248,64 @@ const TREATMENTS = {
     extra:['시술 후 손톱 상태 변화(얇아짐 등)가 생길 수 있음을 이해했습니다.']
   }
 };
+
+/* ============================================================
+   피부관리 · 에스테틱 상담·시술 동의서
+   국내 피부관리실·에스테틱 상담 차트와 해외 스파/메디컬 스파의
+   인테이크(skin consultation·intake) 서식을 참고해 작성
+   ============================================================ */
+const SKIN_KINDS = [
+  '여드름·압출','필링·각질','보습·진정','탄력·리프팅','미백·광채',
+  '기기관리(초음파·LED·고주파)','바디·림프 케어'
+];
+const SKIN_CONCERNS = [
+  '여드름·트러블','홍조·열감','건조·속당김','모공·피지','기미·색소침착','탄력·주름','예민·장벽손상'
+];
+
+/* 시술 전 피부·건강 안전 체크 (5문항) */
+const SKIN_SAFETY = [
+  { key:'allergy', label:'알레르기·접촉성 피부염',
+    q:'알레르기나 화장품 접촉성 피부염 이력이 있습니다. (향료, 아스피린/살리실산, 라텍스, 레티놀 등)',
+    ph:'예: 향료 접촉성 피부염' },
+  { key:'meds', label:'피부과 처방 약·연고',
+    q:'최근 피부과 처방 약이나 연고를 사용·복용했습니다. (이소트레티노인/로아큐탄, 레티노이드, 스테로이드, AHA/BHA 등)',
+    ph:'예: 로아큐탄 3개월째' },
+  { key:'procedure', label:'최근 병원·피부과 시술',
+    q:'최근 2주~1개월 안에 병원·피부과 시술을 받았습니다. (레이저, 필링, 보톡스, 필러, MTS 등)',
+    ph:'예: 2주 전 프락셀 레이저' },
+  { key:'condition', label:'임신·수유·켈로이드·전기기기',
+    q:'임신·수유 중이거나, 켈로이드 체질이거나, 심장박동기·금속 보형물이 있습니다. (전기·고주파 기기 관리 시)',
+    ph:'예: 임신 12주 / 켈로이드 체질' },
+  { key:'skin_now', label:'상처·감염·자외선 노출',
+    q:'개방성 상처·감염성 피부질환(헤르페스 등)이 있거나, 최근 강한 자외선 노출·선번이 있었습니다.',
+    ph:'예: 어제 등산 후 선번' }
+];
+
+const SKIN_AFTERCARE = [
+  '48시간 동안 자외선 차단제를 꼼꼼히 바르고 직사광선·태닝을 피해 주세요.',
+  '2~3일간 사우나·찜질방·격한 운동·음주를 피해 주세요.',
+  '1주일간 스크럽·필링제·레티놀·고함량 비타민C 등 자극 제품은 중단해 주세요.',
+  '올라온 각질·트러블은 억지로 뜯거나 손으로 만지지 마세요.',
+  '보습·진정 케어를 이어 가고, 이상 반응이 지속되면 매장에 연락해 주세요.'
+];
+
+/* 에스테틱 관리 동의 항목 (필수 3 + 선택 2) */
+function skinAgrees(){
+  return [
+    { key:'skin_privacy', req:true, tag:'필수', title:'개인정보 수집·이용 동의',
+      body:'성명, 연락처, 생년월일(선택), 피부 상태·관리 이력, 관리 전후 사진을 상담·관리 이력 관리·사후관리 안내·분쟁 대응 증빙 목적으로 수집합니다. 보관 기간은 마지막 관리일로부터 {years}년이며, 기간이 지나면 파기합니다. 동의를 거부할 수 있으나 이 경우 관리 진행이 어려울 수 있습니다.' },
+    { key:'skin_sensitive', req:true, tag:'필수', title:'민감정보(피부·건강 상태) 처리 동의',
+      body:'알레르기, 복용 약·연고, 최근 시술·병력, 임신·수유 여부 등 건강 관련 정보를 관리 전 안전 확인과 사후관리 목적으로 수집·이용합니다. 이 정보는 관리 목적 외에는 사용하지 않으며, 관리 전후 사진은 선택 동의한 경우에만 촬영합니다.' },
+    { key:'skin_procedure', req:true, tag:'필수', title:'에스테틱 관리 안내 확인 및 동의',
+      body:'에스테틱 관리는 의료 행위가 아닌 미용 관리이며, 개인의 피부 상태에 따라 결과가 다를 수 있음을 안내받았습니다. 관리 후 일시적인 붉어짐·열감·각질·트러블이 나타날 수 있고, 관리 중 불편하면 즉시 말씀해 주시면 중단·조절합니다.' },
+    { key:'skin_photo_keep', req:false, tag:'선택', title:'관리 전·후 피부 사진 촬영 및 보관 동의',
+      body:'피부 상태 변화 기록, 사후관리, 분쟁 대비 증빙을 위해 관리 부위 사진을 촬영·보관합니다. 제3자에게 제공하지 않으며 언제든 철회할 수 있습니다.' },
+    { key:'skin_photo_marketing', req:false, tag:'선택', title:'사진 활용(홍보) 동의',
+      body:'인스타그램·블로그 등 매장 홍보물에 사진을 활용하는 데 동의합니다. 얼굴이 드러나지 않는 형태로 사용하며, 언제든지 철회할 수 있습니다. 동의하지 않아도 관리에는 영향이 없습니다.' }
+  ];
+}
+
+const SKIN_LEGAL = '본인은 위 피부관리(에스테틱) 관리가 의료 행위가 아닌 미용 관리임을 안내받았으며, 관리의 방법·사용 제품·기기, 관리 후 발생할 수 있는 일시적 피부 반응과 사후관리 방법을 설명 듣고 이해하였습니다. 이에 자발적인 의사로 위 관리와 개인정보 수집·이용에 동의합니다.';
 
 /* ============================================================
    회원권(선불 이용권) 동의서 — 약관 · 환불 · 노쇼 기준
@@ -1356,7 +1491,22 @@ function canonicalV3(rec){
     operatorConfirmType: rec.operatorConfirmType || ''
   });
 }
+/* 피부관리·에스테틱(서식 없음) 확인값 — 상담 차트·안전 체크·동의·서명 */
+function canonicalV4(rec){
+  return JSON.stringify({
+    v: 4,
+    id: rec.id, treatment: rec.treatment,
+    skin: rec.skin || null,
+    customer: rec.customer || null,
+    agrees: (rec.agrees||[]).map(a=>({ key:a.key, req:a.req, checked:a.checked })),
+    signedAt: rec.signedAt,
+    signature: rec.signature || '',
+    operatorSignature: rec.operatorSignature || '',
+    operatorConfirmType: rec.operatorConfirmType || ''
+  });
+}
 function canonicalFor(rec){
+  if((rec.formVersion||0) >= 4) return canonicalV4(rec);
   if((rec.formVersion||0) >= 3) return canonicalV3(rec);
   if((rec.formVersion||0) >= 2) return canonicalOf(rec);
   return canonicalLegacy(rec);
@@ -1468,7 +1618,9 @@ function renderList(q){
     const initial = (r.customer?.name||'?').slice(0,1);
     const std = (r.membership)
       ? '<span class="pill brand" style="font-size:9.5px">회원권</span>'
-      : ((r.formVersion>=2 && r.isTattoo) ? '<span class="pill brand" style="font-size:9.5px">표준 서식</span>' : '');
+      : (r.skin
+          ? '<span class="pill brand" style="font-size:9.5px">피부관리</span>'
+          : ((r.formVersion>=2 && r.isTattoo) ? '<span class="pill brand" style="font-size:9.5px">표준 서식</span>' : ''));
     return `<button class="rec" data-id="${r.id}">
       <div class="avatar">${esc(initial)}</div>
       <div class="mid">
@@ -1493,10 +1645,15 @@ function emptyMembership(){
   return { type:'', product:'', price:'', payMethod:'', usage:'',
            start: todayISO(), period:'12', expiry:'', transfer:'', note:'' };
 }
-function applyStepLabels(mem){
-  const labels = mem
+function emptySkin(){
+  return { kinds:[], skinType:'', concerns:[], area:'', memo:'', safety:{} };
+}
+function applyStepLabels(mode){
+  const labels = mode === 'mem'
     ? ['1 회원권·이용자','2 약관 안내','3 약관 동의','4 서명']
-    : ['1 시술·이용자','2 건강상태','3 설명·동의','4 서명'];
+    : (mode === 'skin'
+        ? ['1 관리·이용자','2 피부 안전 체크','3 안내·동의','4 서명']
+        : ['1 시술·이용자','2 건강상태','3 설명·동의','4 서명']);
   $$('.steps .step .lb').forEach((el,i)=>{ if(labels[i]) el.textContent = labels[i]; });
 }
 
@@ -1504,6 +1661,7 @@ function startNew(){
   state.draft = {
     id:null, treatment:null, isTattoo:false,
     membership: emptyMembership(),
+    skin: emptySkin(),
     customer:{ name:'', phone:'', birth:'', gender:'', address:'', memo:'',
                emergency:{ name:'', phone:'', relation:'', relationEtc:'' } },
     procedure:{ site:'', date: todayISO() },
@@ -1518,7 +1676,7 @@ function startNew(){
   state.currentStep = 1; state.sigs = {};
   renderTreatmentGrid();
   ['cusName','cusPhone','cusBirth','cusAddr','procSite','emName','emPhone','emRelationEtc','gdName','gdBirth','gdPhone','gdAddr','cusMemo',
-   'memProduct','memPrice','memUsage','memExpiry','memNote'].forEach(id=>{
+   'memProduct','memPrice','memUsage','memExpiry','memNote','skinArea','skinMemo'].forEach(id=>{
     const el = $('#'+id); if(el) el.value='';
   });
   $('#cusGender').value=''; $('#emRelation').value=''; $('#gdRelation').value='';
@@ -1526,7 +1684,9 @@ function startNew(){
   $('#memStart').value = todayISO();
   $('#memExpiryWrap').classList.add('hidden');
   $('#memSection').style.display = 'none';
+  $('#skinSection').style.display = 'none';
   $('#memoField').style.display = '';
+  renderSkinChips(true);
   applyStepLabels(false);
   syncMemPreview();
   $('#gdDoc1').checked=false; $('#gdDoc2').checked=false; $('#gdDoc3').checked=false;
@@ -1552,6 +1712,16 @@ function renderTreatmentGrid(){
         <div class="stdtag">금액·횟수권</div>
       </button>`;
     }
+    if(t.skin){
+      return `<button class="tcard skin ${sel}" data-t="${key}">
+        <div class="em">${t.em}</div>
+        <div class="txtw">
+          <div class="nm">${esc(t.name)}</div>
+          <div class="tag">${esc(t.tag)}</div>
+        </div>
+        <div class="stdtag">에스테틱 상담</div>
+      </button>`;
+    }
     return `<button class="tcard ${t.tattoo?'std':''} ${sel}" data-t="${key}">
       <div class="em">${t.em}</div>
       <div class="nm">${esc(t.name)}</div>
@@ -1571,24 +1741,78 @@ function selectTreatment(key){
   state.draft.isTattoo = !!t.tattoo;
   renderTreatmentGrid();
   const mem = !!t.membership;
+  const isSkin = !!t.skin;
   $('#tattooBanner').style.display = t.tattoo ? 'block' : 'none';
   $$('.tattoo-only').forEach(el=> el.style.display = t.tattoo ? '' : 'none');
   $('#reqBirth').style.display = t.tattoo ? 'inline' : 'none';
   $('#reqGender').style.display = t.tattoo ? 'inline' : 'none';
   $('#memSection').style.display = mem ? '' : 'none';
-  $('#memoField').style.display = mem ? 'none' : '';
-  applyStepLabels(mem);
+  $('#skinSection').style.display = isSkin ? '' : 'none';
+  $('#memoField').style.display = (mem || isSkin) ? 'none' : '';
+  applyStepLabels(mem ? 'mem' : (isSkin ? 'skin' : false));
   $('#custSub').textContent = mem
     ? '회원권 발급·잔여 확인에 필요한 정보만 받습니다.'
     : (t.tattoo
         ? '「문신 시술 표준 지침」 [서식 제1호]에 따라 기록합니다.'
-        : '동의서에 기록되는 최소한의 정보만 받습니다.');
+        : (isSkin
+            ? '상담 차트와 동의서에 기록되는 정보만 받습니다.'
+            : '동의서에 기록되는 최소한의 정보만 받습니다.'));
   if(t.tattoo){
     if(!$('#procSite').value) $('#procSite').value = t.site ? (t.site==='두피'?'두피 전체':t.site+' 양쪽') : '';
     updateMinorUI();
   }
   if(mem) syncMemPreview();
+  if(isSkin) renderSkinChips();
 }
+
+/* --- 피부 상담 차트 --- */
+function renderSkinChips(reset){
+  const d = state.draft; if(!d) return;
+  if(!d.skin || reset) d.skin = emptySkin();
+  const s = d.skin;
+  const kindsBox = $('#skinKinds'), concBox = $('#skinConcerns');
+  if(kindsBox) kindsBox.innerHTML = SKIN_KINDS.map(k=>
+    `<button class="chip ${s.kinds.includes(k)?'on':''}" data-kind="${esc(k)}">${esc(k)}</button>`).join('');
+  if(concBox) concBox.innerHTML = SKIN_CONCERNS.map(k=>
+    `<button class="chip ${s.concerns.includes(k)?'on':''}" data-concern="${esc(k)}">${esc(k)}</button>`).join('');
+  if($('#skinType')) $('#skinType').value = s.skinType || '';
+  if($('#skinArea')) $('#skinArea').value = s.area || '';
+  if($('#skinMemo')) $('#skinMemo').value = s.memo || '';
+  syncSkinPreview();
+}
+function syncSkinPreview(){
+  const box = $('#skinPreview'); if(!box) return;
+  const s = state.draft?.skin || {};
+  if(!(s.kinds||[]).length && !s.skinType && !(s.concerns||[]).length){
+    box.innerHTML = '관리 종류와 피부 타입을 고르면 상담 요약이 여기에 정리됩니다.';
+    return;
+  }
+  const rows = [
+    ['관리', (s.kinds||[]).join(', ') || '—'],
+    ['피부 타입', s.skinType || '—'],
+    ['고민', (s.concerns||[]).join(', ') || '—'],
+    ['부위', s.area || '—']
+  ];
+  box.innerHTML = '<div style="font-weight:800; color:var(--accent-deep); margin-bottom:5px">상담 요약</div>'
+    + rows.map(([k,v])=>`<div class="r"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('');
+}
+$('#skinKinds').addEventListener('click', e=>{
+  const b = e.target.closest('.chip'); if(!b) return;
+  const k = b.dataset.kind, s = state.draft.skin;
+  s.kinds = s.kinds.includes(k) ? s.kinds.filter(x=>x!==k) : s.kinds.concat(k);
+  b.classList.toggle('on');
+  syncSkinPreview();
+});
+$('#skinConcerns').addEventListener('click', e=>{
+  const b = e.target.closest('.chip'); if(!b) return;
+  const k = b.dataset.concern, s = state.draft.skin;
+  s.concerns = s.concerns.includes(k) ? s.concerns.filter(x=>x!==k) : s.concerns.concat(k);
+  b.classList.toggle('on');
+  syncSkinPreview();
+});
+$('#skinType').addEventListener('change', e=>{ state.draft.skin.skinType = e.target.value; syncSkinPreview(); });
+$('#skinArea').addEventListener('input', e=>{ state.draft.skin.area = e.target.value.trim(); syncSkinPreview(); });
+$('#skinMemo').addEventListener('input', e=>{ state.draft.skin.memo = e.target.value; });
 
 /* --- 회원권 입력 도우미 --- */
 function syncMemPreview(){
@@ -1711,6 +1935,20 @@ $('#btnStep1Next').addEventListener('click', ()=>{
   };
   d.procedure = { site: $('#procSite').value.trim(), date: $('#procDate').value.trim() || todayISO() };
 
+  if(TREATMENTS[d.treatment] && TREATMENTS[d.treatment].skin){
+    const s = d.skin || (d.skin = emptySkin());
+    s.area = $('#skinArea').value.trim();
+    s.memo = $('#skinMemo').value.trim();
+    s.skinType = $('#skinType').value;
+    if(!s.kinds.length){ toast('관리 종류를 하나 이상 골라 주세요.'); $('#skinKinds').scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    if(!s.skinType){ toast('피부 타입을 선택해 주세요.'); $('#skinType').focus(); return; }
+    d.customer.memo = '';
+    d.healthList = [];
+    renderStep2();
+    setStep(2);
+    return;
+  }
+
   if(TREATMENTS[d.treatment] && TREATMENTS[d.treatment].membership){
     const m = collectMembership();
     if(!m) return;
@@ -1756,21 +1994,96 @@ $('#btnStep1Next').addEventListener('click', ()=>{
 /* ---------------- step2 : 건강상태 ---------------- */
 function renderStep2(){
   const d = state.draft, t = TREATMENTS[d.treatment];
+  const isSkin = !!t.skin;
+  $('#skinSafeWrap').style.display = isSkin ? 'block' : 'none';
+  $('#genericHealthWrap').style.display = isSkin ? 'none' : 'block';
   if(t.membership){ renderMemTermsStep(); return; }
   const isTat = !!t.tattoo;
-  $('#healthTag').textContent = isTat ? '서식 제4호 · 이용자 건강상태 확인서' : '건강 상태 확인';
-  $('#tTitle2').textContent = isTat ? '이용자 건강상태 확인서' : '건강 상태 확인';
-  $('#tSub2').textContent = isTat
-    ? '시술 전 건강상태를 확인합니다. 13개 항목 모두 답해 주세요. (「문신 시술 표준 지침」 [서식 제4호])'
-    : '해당되는 항목이 있으면 체크해 주세요. 원장님이 상담에서 다시 확인합니다.';
+  $('#healthTag').textContent = isSkin ? '에스테틱 · 피부 안전 체크' : (isTat ? '서식 제4호 · 이용자 건강상태 확인서' : '건강 상태 확인');
+  $('#tTitle2').textContent = isSkin ? '시술 전 피부·건강 안전 체크' : (isTat ? '이용자 건강상태 확인서' : '건강 상태 확인');
+  $('#tSub2').textContent = isSkin
+    ? '해당되는 항목에 예를 누르고 메모를 남겨 주세요. 예가 1개라도 있으면 관리 강도 조절이나 원장 상담 후 진행이 필요합니다.'
+    : (isTat
+        ? '시술 전 건강상태를 확인합니다. 13개 항목 모두 답해 주세요. (「문신 시술 표준 지침」 [서식 제4호])'
+        : '해당되는 항목이 있으면 체크해 주세요. 원장님이 상담에서 다시 확인합니다.');
   $('#tattooHealthHead').style.display = isTat ? 'block' : 'none';
   $('#precautionSection').style.display = 'block';
-  $('#contraList').innerHTML = t.contra.map(c=>`<li>${esc(c)}</li>`).join('');
-  $('#precautionSection').querySelector('summary').textContent = isTat ? '시술 전 확인해야 할 금기사항 (표준 지침)' : '시술 전 확인해야 할 금기사항';
+  $('#contraList').innerHTML = (t.contra||[]).map(c=>`<li>${esc(c)}</li>`).join('');
+  $('#precautionSection').querySelector('summary').textContent = isTat
+    ? '시술 전 확인해야 할 금기사항 (표준 지침)'
+    : (isSkin ? '피부관리 전 확인해야 할 금기사항' : '시술 전 확인해야 할 금기사항');
 
-  if(isTat) renderHealthForm();
+  if(isSkin) renderSkinSafety();
+  else if(isTat) renderHealthForm();
   else renderBeautyHealth();
 }
+
+/* --- 피부 안전 체크 --- */
+function renderSkinSafety(){
+  const d = state.draft;
+  if(!d.skin) d.skin = emptySkin();
+  d.skin.safety = d.skin.safety || {};
+  const box = $('#skinSafeList'); if(!box) return;
+  box.innerHTML = SKIN_SAFETY.map((q,i)=>{
+    const a = d.skin.safety[q.key] || {};
+    const yn = a.yn || '';
+    return `<div class="q ${yn==='예'?'alert-on':''}" data-sq="${q.key}">
+      <div class="qn"><span class="no">${i+1}.</span><span>${esc(q.q)}</span></div>
+      <div class="seg">
+        <button data-yn="예" class="${yn==='예'?'on':''}">예</button>
+        <button data-yn="아니오" class="${yn==='아니오'?'on':''}">아니오</button>
+      </div>
+      <input class="input qdetail ${yn==='예'?'':'hidden'}" data-sdetail="${q.key}" placeholder="${esc(q.ph||'간단히 적어 주세요')}" value="${esc(a.detail||'')}" />
+    </div>`;
+  }).join('');
+  renderSkinAlerts();
+}
+function skinYesList(recOrDraft){
+  const ans = recOrDraft?.skin?.safety || {};
+  return SKIN_SAFETY.filter(q=> ans[q.key]?.yn === '예');
+}
+function renderSkinAlerts(){
+  const box = $('#skinSafeAlerts'); if(!box) return;
+  const yes = skinYesList(state.draft);
+  if(!yes.length){
+    box.innerHTML = `<div class="softcard" style="background:var(--ok-soft); border-color:#C6EDE4; color:#0F766E; margin-top:10px">✓ 현재 확인된 위험 항목이 없습니다. 적어 주신 상담 내용대로 관리합니다.</div>`;
+    return;
+  }
+  box.innerHTML = `<div class="alertcard" id="skinRiskAlert">
+      <div class="hd">⚠️ 관리 강도 조절 또는 원장 상담 후 진행이 필요합니다</div>
+      <div class="bd">'예'로 답한 항목이 <b>${yes.length}개</b> 있습니다. 피부 상태를 직접 확인하고 관리 강도·기기 사용·제품을 조절하거나, 필요하면 관리를 연기해 주세요. 이 내용은 기록과 인쇄물에 함께 남습니다.</div>
+      <div class="who">${yes.map(q=>'· '+esc(q.label)).join('<br/>')}</div>
+    </div>`;
+}
+$('#skinSafeList').addEventListener('click', e=>{
+  const seg = e.target.closest('.seg button'); if(!seg) return;
+  const q = seg.closest('[data-sq]'); if(!q) return;
+  const key = q.dataset.sq, val = seg.dataset.yn;
+  const d = state.draft;
+  d.skin.safety = d.skin.safety || {};
+  d.skin.safety[key] = d.skin.safety[key] || {};
+  d.skin.safety[key].yn = val;
+  $$('.seg button', q).forEach(b=> b.classList.toggle('on', b.dataset.yn === val));
+  const inp = $('[data-sdetail]', q);
+  if(inp) inp.classList.toggle('hidden', val !== '예');
+  q.classList.toggle('alert-on', val === '예');
+  renderSkinAlerts();
+});
+$('#skinSafeList').addEventListener('input', e=>{
+  const inp = e.target.closest('[data-sdetail]'); if(!inp) return;
+  const key = inp.dataset.sdetail, d = state.draft;
+  d.skin.safety = d.skin.safety || {};
+  d.skin.safety[key] = d.skin.safety[key] || {};
+  d.skin.safety[key].detail = inp.value;
+});
+$('#btnSkinAllNo').addEventListener('click', ()=>{
+  if(!confirm("5개 항목을 모두 '아니오'로 표시할까요? 해당되는 항목은 다시 '예'로 바꿔 주세요.")) return;
+  const d = state.draft;
+  d.skin.safety = {};
+  SKIN_SAFETY.forEach(q=>{ d.skin.safety[q.key] = { yn:'아니오', detail:'' }; });
+  renderSkinSafety();
+  toast("모든 항목을 '아니오'로 표시했습니다.");
+});
 
 function renderMemTermsStep(){
   const d = state.draft, m = d.membership || {};
@@ -1940,6 +2253,19 @@ $('#healthList').addEventListener('change', e=>{
 $('#btnStep2Back').addEventListener('click', ()=> setStep(1));
 $('#btnStep2Next').addEventListener('click', ()=>{
   const d = state.draft;
+  if(TREATMENTS[d.treatment] && TREATMENTS[d.treatment].skin){
+    const ans = d.skin?.safety || {};
+    const missing = SKIN_SAFETY.filter(q=> !ans[q.key]?.yn);
+    if(missing.length){
+      toast(`피부 안전 체크 ${missing.length}개 항목이 남았습니다. 모두 답해 주세요.`);
+      const el = $(`[data-sq="${missing[0].key}"]`);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    renderStep3();
+    setStep(3);
+    return;
+  }
   if(d.isTattoo){
     const ans = d.health.answers || {};
     const missing = HEALTH_FORM.filter(q=> q.type==='multi'
@@ -1965,6 +2291,9 @@ $('#btnStep2Next').addEventListener('click', ()=>{
 /* ---------------- step3 : 설명·동의 ---------------- */
 function renderStep3(){
   const d = state.draft, t = TREATMENTS[d.treatment];
+  const isSkin = !!t.skin;
+  $('#skinCareAcc').style.display = isSkin ? 'block' : 'none';
+  $('#careAcc').style.display = isSkin ? 'none' : 'block';
   if(t.membership){
     $('#agreeTag').textContent = '회원권 가입 동의';
     $('#tTitle3').textContent = '회원권 약관 및 환불 규정 동의';
@@ -1977,6 +2306,17 @@ function renderStep3(){
     return;
   }
   const isTat = !!t.tattoo;
+  if(isSkin){
+    $('#agreeTag').textContent = '에스테틱 · 관리 안내 동의';
+    $('#tTitle3').textContent = '안내 확인 및 동의';
+    $('#tSub3').textContent = '필수 3개 항목에 동의해야 관리가 진행됩니다. 선택 항목은 동의하지 않아도 괜찮습니다.';
+    $('#skinCareList').innerHTML = SKIN_AFTERCARE.map(x=>`<li>${esc(x)}</li>`).join('');
+    const all = skinAgrees().map(a=>Object.assign({}, a, { body:a.body.replace('{years}', state.settings.years) }));
+    d._allAgrees = all;
+    d.aftercare = SKIN_AFTERCARE.slice(); d.siteCare = []; d.emergency = [];
+    renderAgreeList(all);
+    return;
+  }
   $('#agreeTag').textContent = isTat ? '서식 제1호 · 문신행위 동의서' : '동의 항목';
   $('#tTitle3').textContent = isTat ? '설명 확인 및 동의' : (t.name + ' 동의 항목');
   $('#tSub3').textContent = isTat
@@ -2024,6 +2364,8 @@ function renderAgreeList(all){
   }else if(t.tattoo){
     tail = `<div class="legal">${esc(TATTOO_LEGAL)}</div>
       <div class="tiny muted" style="margin-top:8px; line-height:1.5">※ ${esc(COPY_NOTICE)}</div>`;
+  }else if(t.skin){
+    tail = `<div class="legal">${esc(SKIN_LEGAL)}</div>`;
   }
   $('#agreeList').innerHTML = rows + tail;
 }
@@ -2062,7 +2404,16 @@ $('#btnStep3Next').addEventListener('click', ()=>{
 function renderStep4(){
   const d = state.draft, t = TREATMENTS[d.treatment];
   const mem = !!t.membership;
-  if(mem){
+  const isSkin = !!t.skin;
+  if(isSkin){
+    const s = d.skin || {};
+    $('#sumLabel1').textContent = '관리';
+    $('#sumLabel2').textContent = '이용자';
+    $('#sigOpLb').textContent = '관리자(원장) 서명';
+    $('#sumTreatment').textContent = (s.kinds||[]).join(' · ')
+      + (s.skinType ? ' / ' + s.skinType : '')
+      + (s.area ? ' · ' + s.area : '');
+  }else if(mem){
     const m = d.membership || {};
     const exp = memExpiryOf(m);
     $('#sumLabel1').textContent = '회원권';
@@ -2083,7 +2434,12 @@ function renderStep4(){
   $('#sumAgree').innerHTML = `필수 동의 ${okCount}/${req.length} 완료`
     + (d.isTattoo ? ' · 문신행위 동의서 [서식 제1호]' : '')
     + (mem ? ` · 회원권 약관 및 환불 규정` : '')
+    + (isSkin ? ' · 에스테틱 관리 안내' : '')
     + (d.health && d.health.requiresOpinion ? ' · <b style="color:var(--warn)">소견서 확인 완료</b>' : '');
+  if(isSkin){
+    const yesN = skinYesList(d).length;
+    $('#sumAgree').innerHTML += `<div style="margin-top:8px" class="tiny muted">안전 체크 ${yesN ? `<b style="color:var(--warn)">예 ${yesN}개 · 관리 강도 조절·상담 필요</b>` : '위험 항목 없음'} · 사후관리 5항목 안내</div>`;
+  }
   if(mem && d.membership){
     const m = d.membership;
     $('#sumAgree').innerHTML += `<div style="margin-top:8px" class="tiny muted">결제 ${esc(memPriceLabel(m.price)||'—')} · ${esc(m.payMethod||'—')} · ${esc(m.transfer||'—')}</div>`;
@@ -2193,17 +2549,19 @@ $('#btnSubmit').addEventListener('click', async ()=>{
     const seq = state.records.filter(r=> (r.signedAt||'').slice(0,10) === signedAt.slice(0,10)).length + 1;
     const id = 'CS-' + signedAt.slice(0,10).replace(/-/g,'') + '-' + String(seq).padStart(3,'0');
     const isMem = !!t.membership;
+    const isSkin = !!t.skin;
 
     const rec = {
-      formVersion: isMem ? 3 : 2,
+      formVersion: isMem ? 3 : (isSkin ? 4 : 2),
       id, treatment:d.treatment, treatmentName:t.name,
       isTattoo: !!d.isTattoo,
       membership: isMem ? d.membership : null,
+      skin: isSkin ? d.skin : null,
       terms: isMem ? membershipTermsSections(d.membership) : null,
       customer: d.customer,
       procedure: d.procedure,
       minor: d.minor,
-      health: isMem ? [] : (d.isTattoo ? d.health : d.healthList),
+      health: (isMem || isSkin) ? [] : (d.isTattoo ? d.health : d.healthList),
       agrees: (d._allAgrees||[]).map(a=>{
         const row = d.agrees.find(x=>x.key===a.key);
         return { key:a.key, title:a.title, req:a.req, tag:a.tag, body:a.body, checked:!!(row && row.checked) };
@@ -2229,9 +2587,11 @@ $('#btnSubmit').addEventListener('click', async ()=>{
       locked: true,
       hashAlgo: (window.crypto && crypto.subtle) ? 'sha256' : 'fnv',
       photos: [],
-      history: [{ at: signedAt, type: isMem?'회원권':'시술', text: isMem
+      history: [{ at: signedAt, type: isMem?'회원권':(isSkin?'피부관리':'시술'), text: isMem
         ? ((d.membership && d.membership.product) || '회원권') + ' 가입 및 동의서 서명'
-        : t.name + ' 동의서 작성 및 서명' }]
+        : (isSkin
+            ? ((d.skin.kinds||[]).join(' · ') || '피부관리') + ' 상담·동의서 작성 및 서명'
+            : t.name + ' 동의서 작성 및 서명') }]
     };
     rec.hash = await sha256(canonicalFor(rec));
     state.records.push(rec);
@@ -2349,8 +2709,9 @@ async function renderDoc(rec, opts={}){
   const verified = await verifyRecord(rec);
   if(token !== docRenderToken) return;
   const dt = $('#docTitle');
-  if(dt) dt.textContent = rec.membership ? '회원권 동의서' : '동의서 상세';
+  if(dt) dt.textContent = rec.membership ? '회원권 동의서' : (rec.skin ? '피부관리 상담·동의서' : '동의서 상세');
   if(rec.membership) renderMembDoc(rec, opts, verified);
+  else if(rec.skin) renderSkinDoc(rec, opts, verified);
   else if(isStandardRecord(rec)) renderStdDoc(rec, opts, verified);
   else renderLegacyDoc(rec, opts, verified);
 }
@@ -2633,6 +2994,116 @@ function renderMembDoc(rec, opts, verified){
   bindExtraSections(rec, ()=> renderDoc(rec));
 }
 
+/* --- 피부관리·에스테틱 상담 동의서 상세 --- */
+function skinSafetyRows(rec){
+  const ans = rec.skin?.safety || {};
+  return SKIN_SAFETY.map((q,i)=>{
+    const a = ans[q.key] || {};
+    const yes = a.yn === '예';
+    return `<div class="hitem ${yes?'yes':''}">
+      <span class="mk">${yes?'!':'✓'}</span>
+      <span>${i+1}. ${esc(q.q)}<div class="dt">${esc(a.yn||'미응답')}${yes&&a.detail?' — '+esc(a.detail):''}</div></span>
+    </div>`;
+  }).join('');
+}
+
+function renderSkinDoc(rec, opts, verified){
+  const s = rec.skin || {};
+  const c = rec.customer || {};
+  const b = rec.business || {};
+  const yes = skinYesList(rec);
+  const agreeRows = (rec.agrees||[]).map(a=>`<div class="agree-line ${a.req?'':'opt'}">
+      <span class="mk">${a.checked?'✓':'—'}</span>
+      <span class="t">${esc(a.title)} <span class="tagr" style="font-weight:700">${a.req?'필수':'선택'}</span></span>
+      <span class="tiny muted">${a.checked?'동의':'미동의'}</span>
+    </div>`).join('');
+
+  $('#docBody').innerHTML = `
+    <div class="doc-hero">
+      <div class="okcircle">✓</div>
+      <h2>${opts.justSubmitted ? '상담·동의서가 저장되었습니다' : '피부관리 상담 · 시술 동의서'}</h2>
+      <p>${opts.justSubmitted ? '서명과 함께 잠겼습니다. 사진과 이력은 뒤에 추가할 수 있습니다.' : '제출된 동의서는 수정 잠금 상태입니다.'}</p>
+      <div style="margin-top:12px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap">
+        <span class="pill lock">🔒 수정 잠금</span>
+        <span class="pill brand">💆‍️ 피부관리</span>
+        ${yes.length?'<span class="pill warn">안전 체크 '+yes.length+'건</span>':''}
+        <span class="pill brand">서명 ${fmtKST(rec.signedAt,false)}</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="doc">
+        <div class="doc-head">
+          <div class="shop">${esc(b.name || shopName())}</div>
+          <h3>피부관리 상담 · 시술 동의서</h3>
+          <div class="no">문서번호 ${esc(rec.id)}</div>
+        </div>
+
+        <h4>고객</h4>
+        <div class="kv"><div class="k">성명</div><div class="v">${esc(c.name||'-')}</div></div>
+        ${c.birth?`<div class="kv"><div class="k">생년월일</div><div class="v">${esc(c.birth)}</div></div>`:''}
+        <div class="kv"><div class="k">연락처</div><div class="v">${esc(c.phone||'-')}</div></div>
+        <div class="kv"><div class="k">작성일시</div><div class="v">${fmtKST(rec.signedAt)}</div></div>
+
+        <h4>피부 상담 차트</h4>
+        <div class="kv"><div class="k">관리 종류</div><div class="v">${esc((s.kinds||[]).join(' · ')||'-')}</div></div>
+        <div class="kv"><div class="k">피부 타입</div><div class="v">${esc(s.skinType||'-')}</div></div>
+        <div class="kv"><div class="k">주요 고민</div><div class="v">${esc((s.concerns||[]).join(' · ')||'-')}</div></div>
+        <div class="kv"><div class="k">희망 부위</div><div class="v">${esc(s.area||'-')}</div></div>
+        ${s.memo?`<div class="notice" style="margin-top:10px"><h4>사용 제품 · 상담 메모</h4><div class="small">${esc(s.memo)}</div></div>`:''}
+
+        <h4>시술 전 피부·건강 안전 체크</h4>
+        ${yes.length?`<div class="alertcard" style="margin-top:4px">
+          <div class="hd">⚠️ 관리 강도 조절 또는 원장 상담 후 진행 필요</div>
+          <div class="bd">'예' 응답 <b>${yes.length}개</b> · ${yes.map(q=>esc(q.label)).join(' · ')}</div>
+        </div>`:'<div class="softcard" style="margin-top:4px">✓ 확인된 위험 항목 없음</div>'}
+        <div style="margin-top:10px">${skinSafetyRows(rec)}</div>
+
+        <h4>동의 항목</h4>
+        ${agreeRows}
+        <div class="legal">${esc(SKIN_LEGAL)}</div>
+
+        <h4>서명</h4>
+        <div class="sigcols">
+          ${sigBox('이용자 서명 · '+fmtKST(rec.signedAt,false), rec.signature)}
+          <div class="sigbox">${rec.operatorSignature
+            ? `<img src="${rec.operatorSignature}" alt="관리자 서명" />`
+            : `<div style="font-size:15px; font-weight:700; padding:20px 0">${esc(rec.operatorName||b.operator||b.owner||'원장')}</div>`}
+            <div class="stamp">관리자 · ${rec.operatorSignature?'서명':'이름 확인'} · ${fmtKST(rec.signedAt,false)}</div>
+          </div>
+        </div>
+
+        <div class="hashbox"><b>무결성 확인값(${rec.hashAlgo==='sha256'?'SHA-256':'FNV'})</b><br/>${esc(rec.hash||'')}</div>
+        <div class="verify ${verified.ok?'ok':'bad'}">${verified.ok?'🔐 서명 이후 내용이 변경되지 않았습니다':'⚠️ 원본과 확인값이 일치하지 않습니다'}</div>
+      </div>
+    </div>
+
+    <div class="section" style="margin-top:18px">
+      <div class="doc">
+        <h4 style="margin-top:0">사후관리 안내 (5항목)</h4>
+        ${((rec.aftercare && rec.aftercare.length) ? rec.aftercare : SKIN_AFTERCARE).map((x,i)=>`<div class="agree-line"><span class="mk">${i+1}</span><span class="t">${esc(x)}</span></div>`).join('')}
+        <div class="softcard">관리 후 붉어짐·열감·트러블이 3일 이상 지속되거나 물집·진물·고름이 보이면 매장${b.phone?`(${esc(b.phone)})`:''}으로 알려 주세요. 필요하면 피부과 진료를 권합니다.</div>
+      </div>
+    </div>
+
+    ${extraSections(rec, {histTitle:'상담 · 관리 · 사후관리 이력', histTypes:['재방문','사후관리','상담','메모'], photoLabels:['관리 전','관리 후','경과'], title:'관리 전·후 피부 사진'})}
+
+    <div class="section" style="margin-top:16px; padding-bottom:10px">
+      <div class="banner" style="padding:0">
+        <div class="in">🔒 <div><b>원본은 잠겨 있습니다.</b> 상담 차트·안전 체크·동의 내용은 수정되지 않고 사진·이력만 뒤에 추가됩니다. 인쇄·PDF로 보관하면 상담 이력과 동의의 증빙이 됩니다.</div></div>
+      </div>
+    </div>
+
+    <div class="footnav static">
+      <button class="btn" id="btnDocBack2">목록으로</button>
+      <button class="btn primary" id="btnPrint2">인쇄 · PDF 저장</button>
+    </div>
+  `;
+  $('#btnDocBack2').addEventListener('click', ()=>{ state.currentId=null; renderDashboard(); show('dashboard'); });
+  $('#btnPrint2').addEventListener('click', ()=> printRecord(rec));
+  bindExtraSections(rec, ()=> renderDoc(rec));
+}
+
 /* --- 기존(미용) 기록 상세 --- */
 function renderLegacyDoc(rec, opts, verified){
   const t = TREATMENTS[rec.treatment] || {name:rec.treatmentName||rec.treatment, em:'📄'};
@@ -2723,7 +3194,8 @@ function shrinkImage(file, maxSide=900, quality=0.72){
 /* ---------------- print / PDF ---------------- */
 function printRecord(rec){
   $('#print-area').innerHTML = rec.membership ? membPrintHTML(rec)
-    : (isStandardRecord(rec) ? stdPrintHTML(rec) : legacyPrintHTML(rec));
+    : (rec.skin ? skinPrintHTML(rec)
+    : (isStandardRecord(rec) ? stdPrintHTML(rec) : legacyPrintHTML(rec)));
   window.print();
 }
 
@@ -3024,6 +3496,81 @@ function membPrintHTML(rec){
       </table>
       <div class="li" style="margin-top:8px">이 약관은 가입 시 이용자에게 안내·교부되었으며, 이용자는 동의서 사본의 발급을 요청할 수 있습니다.</div>
       <div class="p-meta">이 동의서는 ${esc(b.name||'')}에서 ${fmtDate(rec.signedAt)} 발급되었습니다. 문서번호 ${esc(rec.id)}</div>
+    </div>
+  </div>`;
+}
+
+/* ---------------- 피부관리·에스테틱 인쇄 (A4) ---------------- */
+function skinPrintHTML(rec){
+  const s = rec.skin || {};
+  const c = rec.customer || {};
+  const b = rec.business || {};
+  const yes = skinYesList(rec);
+  const ans = s.safety || {};
+  const agreeItems = (rec.agrees||[]).map(a=>
+    `<div class="li"><span class="mk">${a.checked?'☑':'☐'}</span>${esc(a.title)} (${a.req?'필수':'선택'}) — ${a.checked?'동의':'미동의'}</div>`).join('');
+  const safetyRows = SKIN_SAFETY.map((q,i)=>{
+    const a = ans[q.key] || {};
+    const y = a.yn === '예';
+    return `<tr><td style="width:22px">${i+1}</td><td>${esc(q.q)}</td><td style="width:130px">${y?'☑ 예':'☐ 아니오'}${y&&a.detail?`<br/><span style="font-size:8.5px">${esc(a.detail)}</span>`:''}</td></tr>`;
+  }).join('');
+
+  return `
+  <div class="p-doc">
+    <div class="p-page">
+      ${pHdr(b.name||'', '[에스테틱] 피부관리 상담·시술 동의서', rec.id)}
+      ${(b.address||b.phone)?`<div class="p-sub">${esc(b.address||'')}${b.phone?` · ${esc(b.phone)}`:''}</div>`:''}
+      <h1 style="margin-top:8px; letter-spacing:1px">피부관리 상담 · 시술 동의서</h1>
+
+      <h2>1. 고객 정보</h2>
+      <table>
+        <tr><th>성명</th><td>${esc(c.name||'')}</td><th>연락처</th><td>${esc(c.phone||'')}</td></tr>
+        <tr><th>생년월일</th><td>${esc(c.birth||'-')}</td><th>작성일시</th><td>${fmtKST(rec.signedAt)} (KST)</td></tr>
+      </table>
+
+      <h2>2. 피부 상담 차트</h2>
+      <table>
+        <tr><th>관리 종류</th><td colspan="3">${esc((s.kinds||[]).join(', ')||'-')}</td></tr>
+        <tr><th>피부 타입</th><td>${esc(s.skinType||'-')}</td><th>희망 부위</th><td>${esc(s.area||'-')}</td></tr>
+        <tr><th>주요 고민</th><td colspan="3">${esc((s.concerns||[]).join(', ')||'-')}</td></tr>
+        <tr><th>사용 제품·상담 메모</th><td colspan="3">${esc(s.memo||'-')}</td></tr>
+      </table>
+
+      <h2>3. 시술 전 피부·건강 안전 체크</h2>
+      <table>
+        <tr><th style="width:22px">No</th><th>확인 항목</th><th style="width:130px">응답</th></tr>
+        ${safetyRows}
+      </table>
+      ${yes.length?`<div class="p-warn">※ '예' 응답 ${yes.length}건(${esc(yes.map(q=>q.label).join(', '))}) — 관리 강도 조절 또는 원장 상담 후 진행</div>`:''}
+      <div class="li" style="margin-top:6px">※ 위 항목 중 '예'가 있는 경우 원장이 피부 상태를 직접 확인하고 관리 강도·기기·제품을 정한 뒤 진행합니다. 필요하면 관리를 연기할 수 있습니다.</div>
+    </div>
+
+    <div class="p-page">
+      ${pHdr(b.name||'', '[에스테틱] 동의 · 사후관리 안내문', rec.id)}
+      <h2>4. 관리 후 사후관리 (5항목)</h2>
+      <ul class="p-ul">
+        ${((rec.aftercare&&rec.aftercare.length)?rec.aftercare:SKIN_AFTERCARE).map(x=>`<li>${esc(x)}</li>`).join('')}
+      </ul>
+      <div class="li" style="margin-top:6px">이상 반응이 지속되면 매장${b.phone?`(${esc(b.phone)})`:''}으로 연락해 주시고, 필요하면 피부과 진료를 받으세요.</div>
+
+      <h2>5. 동의 항목</h2>
+      ${agreeItems}
+      <div class="p-warn" style="margin-top:8px">${esc(SKIN_LEGAL)}</div>
+
+      <div style="text-align:right; font-size:9.5px; margin-top:8px">${fmtDate(rec.signedAt)}</div>
+      <div class="sigrow">
+        <div style="flex:1">이용자(서명) <div class="sigimg"><img src="${rec.signature||''}" alt="이용자 서명" /></div></div>
+        <div style="flex:1">관리자(서명 또는 인) <div class="sigimg">${rec.operatorSignature?`<img src="${rec.operatorSignature}" alt="관리자 서명" />`:`<div style="height:64px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700">${esc(rec.operatorName||b.operator||b.owner||'')} (원장명 확인)</div>`}</div></div>
+      </div>
+
+      <h2>6. 매장 정보</h2>
+      <table>
+        <tr><th>상호(명칭)</th><td>${esc(b.name||'')}</td><th>대표자</th><td>${esc(b.owner||'')}</td></tr>
+        <tr><th>관리자</th><td>${esc(b.operator||'')}</td><th>연락처</th><td>${esc(b.phone||'')}</td></tr>
+        <tr><th>주소</th><td colspan="3">${esc(b.address||'')}</td></tr>
+      </table>
+      <div class="li" style="margin-top:8px">이 동의서는 관리 전 상담 내용과 안전 확인, 동의를 기록한 것으로, 이용자는 사본 발급을 요청할 수 있습니다.</div>
+      <div class="p-meta">문서번호 ${esc(rec.id)} · 서명 일시 ${fmtKST(rec.signedAt)} (KST) · 무결성 확인값(${rec.hashAlgo}): ${esc(rec.hash||'')}<br/>이 동의서는 ${esc(b.name||'')}에서 ${fmtDate(rec.signedAt)} 발급되었습니다. 보관 기간 ${esc(String(b.years||state.settings.years))}년</div>
     </div>
   </div>`;
 }
